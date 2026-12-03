@@ -1167,5 +1167,59 @@
     "sizes": [
       832
     ]
+  },
+  "finos/command": {
+    "w": 2880,
+    "h": 1800,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "finos/decision": {
+    "w": 2880,
+    "h": 1800,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "finos/ask": {
+    "w": 2880,
+    "h": 1800,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "finos/challenge": {
+    "w": 1176,
+    "h": 1395,
+    "sizes": [
+      960
+    ]
+  },
+  "finos/caveat": {
+    "w": 1176,
+    "h": 1060,
+    "sizes": [
+      960
+    ]
+  },
+  "finos/approvals-preview": {
+    "w": 2336,
+    "h": 990,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "finos/approvals-highrisk": {
+    "w": 2336,
+    "h": 436,
+    "sizes": [
+      1600,
+      960
+    ]
   }
 }

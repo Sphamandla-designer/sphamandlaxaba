@@ -199,6 +199,15 @@ const work = (ctx) => `
           ${player(ctx, p)}
         </article>`; }).join('')}
       </div>
+      <article class="concept" aria-labelledby="p-finos">
+        <div class="concept__text">
+          <p class="concept__k"><span>Concept</span>Self-initiated · not client work</p>
+          <p id="p-finos" role="heading" aria-level="3" class="concept__name">FINOS</p>
+          <p class="concept__desc">A personal financial operating system that explains what changed, shows its reasoning and confidence, and never applies a change without your approval.</p>
+          <p class="pj__acts">${btn(caseUrl(ctx, 'finos'), 'View case study<span class="sr"> for FINOS</span>', { tone: 'paper' })}${btn(url(ctx, 'prototypes/finos.html'), 'Open prototype<span class="sr"> for FINOS (opens in a new tab)</span>', { tone: 'line', attrs: 'target="_blank" rel="noopener"' })}</p>
+        </div>
+        <div class="concept__media">${img(ctx, 'mockups/finos', 'FINOS dashboard concept shown on a laptop', { sizes: '(min-width: 900px) 560px, 100vw' })}</div>
+      </article>
     </div>
   </section>`;
 

@@ -21,6 +21,13 @@ nothing missing is presented as fact. Supply the item, replace the
 - [ ] **GEMIS case study: a statement from the business manager** — set TESTIMONIAL in case-gemis.mjs; nothing renders until then.
 - [ ] **GEMIS case study: retrospective usability study results** — add to STUDY_RESULTS in case-gemis.mjs once the study has run.
 
+## FINOS
+
+- [ ] **FINOS: why you started the project, and when**
+- [ ] **FINOS: your process before the prototype — research, references, sketches, iterations**
+- [ ] **FINOS: the tools used to design and build the prototype**
+- [ ] **FINOS: a new homepage mockup image — the current one shows the pre-audit dashboard**
+
 ## ManaGEM ERP
 
 - [ ] **ManaGEM: publication clearance for the other nine original screenshots** — only the three navigation crops are approved; the nine remain unused.
