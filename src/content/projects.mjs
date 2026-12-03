@@ -40,6 +40,19 @@ export const projects = [
     pageTitle: 'GEMIS Brand & Digital Experience Design — Case Study | Sphamandla Xaba',
     description: 'How Sphamandla Xaba led the UX strategy, brand identity, design system and website design for GEM Information Systems, a South African software company, from discovery to implementation support.',
   },
+  {
+    slug: 'finos',
+    name: 'FINOS',
+    category: 'Self-initiated concept · AI UX · Personal finance',
+    status: { label: 'Concept · interactive prototype', kind: 'concept' },
+    title: 'A money app that shows its working.',
+    summary: 'A self-initiated concept for a personal financial operating system that explains its reasoning, states its confidence and never acts without approval.',
+    role: 'Product designer (self-initiated)',
+    platform: 'Responsive web app',
+    cover: { key: 'finos/command', alt: 'The FINOS Command Center' },
+    pageTitle: 'FINOS — AI UX Concept for Personal Finance | Sphamandla Xaba',
+    description: 'A self-initiated concept by Sphamandla Xaba: a personal financial operating system designed around trust — visible reasoning, stated confidence, named data gaps and risk-tiered agent approvals.',
+  },
 ];
 
 export const moreWork = [

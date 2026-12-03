@@ -21,6 +21,7 @@ import notfound from './pages/notfound.mjs';
 import managem from './content/case-managem.mjs';
 import wastemart from './content/case-wastemart.mjs';
 import gemis from './content/case-gemis.mjs';
+import finos from './content/case-finos.mjs';
 import managemFull from './content/case-managem-full.mjs';
 import managemDs from './content/managem-ds-page.mjs';
 
@@ -34,7 +35,7 @@ const depthOf = (path) => path.split('/').length - 1;
 
 // ------------------------------------------------------------------ pages
 
-const caseContent = { managem, wastemart, gemis };
+const caseContent = { managem, wastemart, gemis, finos };
 const casePages = projects.map((p) => ({
   path: `work/${p.slug}/index.html`,
   page: p.name,
