@@ -128,6 +128,7 @@ const legacy = {
   'gemis-studio.html': 'https://sphamandla-designer.github.io/gemis-site/studio/',
   'wastemart-proto.html': 'prototypes/wastemart.html',
   'ManaGem.html': 'prototypes/managem.html',
+  'finos.html': 'prototypes/finos.html',
 };
 for (const [from, to] of Object.entries(legacy)) {
   const target = /^https?:/.test(to) ? to : '../'.repeat(depthOf(from)) + to;

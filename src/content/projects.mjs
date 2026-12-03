@@ -52,7 +52,7 @@ export const moreWork = [
   {
     name: 'FINOS',
     note: 'Self-initiated concept for a personal financial operating system.',
-    href: null,
+    href: 'prototypes/finos.html',
     image: { key: 'mockups/finos', alt: 'FINOS dashboard concept shown on a laptop' },
   },
 ];
