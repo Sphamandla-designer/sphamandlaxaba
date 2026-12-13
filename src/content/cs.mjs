@@ -179,7 +179,7 @@ export const tiles = (items, heading = 'At a glance') => `
 export const chain = (stages, shared, { label = 'Process', caption = '' } = {}) => `
   <figure class="cx-chain" data-reveal>
     <ol class="cx-chain__steps" role="list" aria-label="${esc(label)}">${stages.map((s) => Array.isArray(s)
-      ? `<li class="cx-chain__fork"><span>${s.map(esc).join('</span><span class="cx-chain__or">or</span><span>')}</span></li>`
+      ? `<li class="cx-chain__fork"><span>${s.map((x) => `<span>${esc(x)}</span>`).join('<span class="sr-only"> or </span>')}</span></li>`
       : `<li><span>${esc(s)}</span></li>`).join('')}</ol>
     <div class="cx-chain__shared"><p>Shared records</p><ul role="list">${shared.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
     ${caption ? `<figcaption>${caption}</figcaption>` : ''}
@@ -213,7 +213,7 @@ export const bullets = (items) => `
  */
 export const triptych = (ctx, id, items, caption = '') => `
   <figure class="cx-tri" data-tri id="${id}">
-    <div class="cx-tri__tabs" hidden>${items.map((it, i) => `<button type="button" data-tri-go="${i}" aria-controls="${id}-${i}"${i ? '' : ' aria-current="true"'}>${esc(it.label)}</button>`).join('')}</div>
+    <div class="cx-tri__tabs" hidden>${items.map((it, i) => `<button type="button" data-tri-go="${i}" aria-controls="${id}-${i}"${i ? '' : ' aria-current="true"'}${it.short ? ` aria-label="${esc(it.label)}"` : ''}>${esc(it.short || it.label)}</button>`).join('')}</div>
     <ol class="cx-tri__row" role="list" tabindex="0" aria-label="${esc(caption || 'Three versions side by side')}">${items.map((it, i) => `
       <li class="cx-tri__item" id="${id}-${i}" data-reveal style="--i:${i}">
         <p class="cx-tri__label">${esc(it.label)}</p>
@@ -251,13 +251,17 @@ export const beforeAfter = (ctx, id, before, after, { label = 'Choose a version'
     { id: 'after', label: 'After', html: shot(ctx, after[0], after[1], { cap: after[2] || '', src: 'Prototype · demo data', frame: 'browser', sizes }) },
   ], { cls: 'cx-tabs--ba' });
 
-/** A four-step flow with a screen per step. steps: [{ key, alt, title, text }] */
+/** A four-step flow: each screen with its step and caption underneath (2×2 on desktop). steps: [{ key, alt, title, text }] */
 export const stepper = (ctx, steps, label = 'Steps') => `
   <ol class="cx-stepper" role="list" aria-label="${esc(label)}">${steps.map((s, i) => `
     <li data-reveal style="--i:${i}">
-      <p class="cx-stepper__n"><span aria-hidden="true">${pad(i + 1)}</span><strong>${s.title}</strong></p>
-      <p class="cx-stepper__t">${s.text}</p>
-      ${shot(ctx, s.key, s.alt, { frame: 'crop', sizes: '(min-width: 1100px) 300px, (min-width: 768px) 45vw, 92vw' })}
+      <figure class="cx-stepper__fig">
+        <a class="cx-shot__frame zoom" href="${full(ctx, s.key)}" data-zoom data-caption="${esc(`${pad(i + 1)} ${s.title}: ${s.text}`)}" aria-label="Enlarge: ${esc(s.alt)}">${img(ctx, s.key, s.alt, { sizes: '(min-width: 768px) 46vw, 92vw' })}</a>
+        <figcaption>
+          <p class="cx-stepper__n"><span aria-hidden="true">${pad(i + 1)}</span><strong>${s.title}</strong></p>
+          <p class="cx-stepper__t">${s.text}</p>
+        </figcaption>
+      </figure>
     </li>`).join('')}
   </ol>`;
 

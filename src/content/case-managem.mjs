@@ -23,7 +23,6 @@ import {
 
 const PROTO = 'prototypes/managem.html';
 const DEMO = 'Prototype · demo data';
-const VID = 'assets/video/managem/';
 const mg = (ctx, key, alt, o = {}) => shot(ctx, `managem/${key}`, alt, { src: DEMO, ...o });
 
 const TOC = [
@@ -70,6 +69,7 @@ export default {
         ['Role', 'Product Designer (UX/UI)'],
         ['Team', 'Manager, full-stack developer, AI strategist, tester'],
         ['Platform', 'Web app, desktop'],
+        ['Timeline', 'September 2026 – November 2026 · two design rounds'],
         ['Status', status('Design approved · in development', 'progress')],
       ],
       visual: mg(ctx, 'r2-dashboard', 'The round 2 ManaGEM dashboard: a sidebar in six groups, four headline figures each compared with the previous period, a sales summary, monthly performance against targets and current project cards', { frame: 'browser', bar: 'ManaGEM · Dashboard', cap: 'Round 2: six groups that follow the job.', eager: true, sizes: '(min-width: 1100px) 760px, 92vw' }),
@@ -135,9 +135,9 @@ export default {
 
     ${scanSec('navigation', { label: 'Navigation', title: 'Two rounds to a sidebar that follows the job', lead: 'Round 1 made everything visible. Round 2 organised it around the job: 15 destinations instead of 24, with none of the original features lost.' },
       `${triptych(ctx, 'nav-tri', [
-        { key: 'managem/nav-original-sales', alt: 'The original sidebar with the Sales module expanded into a long list of pages', label: 'Original · by module', cap: '12 modules; Sales alone opens into 13 pages.' },
-        { key: 'managem/mg-sidebar', alt: 'The round 1 sidebar: every page visible under five headings, Core, Customers, Sales, Operations and Admin', label: 'Round 1 · by heading', cap: 'Every page visible under five headings.' },
-        { key: 'managem/r2-sidebar-owner', alt: 'The round 2 sidebar: Home, Sell, Deliver, Stock, Money and Insights', label: 'Round 2 · by job', cap: 'Six groups in the order of a job.' },
+        { key: 'managem/nav-original-sales', alt: 'The original sidebar with the Sales module expanded into a long list of pages', label: 'Original · by module', short: 'Original', cap: '12 modules; Sales alone opens into 13 pages.' },
+        { key: 'managem/mg-sidebar', alt: 'The round 1 sidebar: every page visible under five headings, Core, Customers, Sales, Operations and Admin', label: 'Round 1 · by heading', short: 'Round 1', cap: 'Every page visible under five headings.' },
+        { key: 'managem/r2-sidebar-owner', alt: 'The round 2 sidebar: Home, Sell, Deliver, Stock, Money and Insights', label: 'Round 2 · by job', short: 'Round 2', cap: 'Six groups in the order of a job.' },
       ], 'Same features, three structures: by module, by heading, by job.')}
       <div class="cx-rounds">
         <div data-reveal style="--i:0">
@@ -163,7 +163,7 @@ export default {
         ['Stock', 'Products, Inventory', 'Factory, operations'],
         ['Money', 'Invoices, Debtors', 'Finance'],
         ['Insights', 'Reports, Targets', 'Owner, sales manager'],
-      ], { label: 'Round 2 navigation groups' })}
+      ], { label: 'Round 2 navigation groups', cls: 'cx-table-wrap--compact' })}
       <h3 class="cx-h3">Three changes made the sidebar shorter without removing anything</h3>
       ${numbered([
         ['Setup moved out of daily work.', 'Quote templates, master data, users and roles, team, company and integrations now live in a Settings menu.'],
@@ -206,7 +206,7 @@ export default {
       </div>`)}
 
     ${scanSec('dashboard', { label: 'Dashboard', title: 'Dashboard: what is happening, and is it on track', lead: 'The original dashboard showed enquiries, quotes, sales and opportunities with little context. I added what a manager needs to judge them.' },
-      `${stage(mg(ctx, 'r2-dashboard', 'The round 2 dashboard: four headline figures with comparisons, a date picker, a sales summary, monthly performance against targets and current project cards', { frame: 'browser', bar: 'ManaGEM · Dashboard', cap: 'Same figures, now with comparison, targets and job status.', sizes: wide }))}
+      `${stage(mg(ctx, 'r2-dashboard-detail', 'Detail of the round 2 dashboard: four headline figures, each compared with the previous period, above cards for current projects showing status, progress, foreman and due date', { cap: 'Each figure against the previous period, and every live job’s status at a glance.', sizes: wide }))}
       ${bullets([
         'Each figure is compared with the previous period, with the direction marked.',
         'A date picker sets the period for the whole page.',
@@ -274,7 +274,7 @@ export default {
         ['Find a customer’s invoice', 'Find the overdue amount', 'Check a site job', 'Start a quote', 'Check stock'],
         'The sessions focus on the riskiest decision, the renamed pages, and on whether people find search without being told.')}`)}
 
-    ${scanSec('outcome', { label: 'Outcome', title: 'Design approved; core development underway', lead: 'The same features in six groups, six roles and one record per job.' },
+    ${scanSec('outcome', { label: 'Outcome', title: 'Design approved; core development underway', lead: 'The design is approved and core development is underway. The Take-On prototype is complete.' },
       `${table(['Area', 'Outcome'], [
         ['Navigation', '12 expanding modules → 6 groups and 15 pages; setup moved to Settings'],
         ['Roles', '6 roles, each with its own navigation and permissions'],
@@ -284,23 +284,12 @@ export default {
         ['Design system', 'Approved and adopted by GEMIS for the product, Take-On and the marketing site'],
         ['Onboarding', 'Take-On prototype complete'],
         ['Delivery', 'Design approved; core development underway'],
-      ], { label: 'Outcome by area' })}`, { tone: 'band' })}
+      ], { label: 'Outcome by area' })}
+      ${prose('After release, I will track time to find records, overdue follow-ups in My tasks, onboarding time and corrections needed during Take-On, each against the current product.')}`, { tone: 'band' })}
 
-    <section class="cx-film" aria-label="Product film">
-      <div class="wrap">
-        <figure class="cx-film__fig" data-reveal>
-          <video controls muted playsinline preload="none" width="1280" height="720" poster="${url(ctx, `${VID}film-poster-1280.webp`)}" aria-label="ManaGEM product film showing the round 1 dashboard, navigation and invoicing screens">
-            <source src="${url(ctx, `${VID}film-640.mp4`)}" type="video/mp4" media="(max-width: 767px)">
-            <source src="${url(ctx, `${VID}film-1280.mp4`)}" type="video/mp4">
-          </video>
-          <figcaption>ManaGEM product film, featuring the round 1 interface. Its promotional lines are GEMIS marketing, not results of this project.</figcaption>
-        </figure>
-      </div>
-    </section>
 
-    ${scanSec('learned', { label: 'Status', title: 'What I learned', lead: 'The design is approved and core development is underway. The Take-On prototype is complete.' },
-      `${prose('After release, I will track time to find records, overdue follow-ups in My tasks, onboarding time and corrections needed during Take-On, each against the current product.')}
-      ${lessons([
+    ${scanSec('learned', { label: 'Reflection', title: 'What I learned' },
+      `${lessons([
         ['The safe version teaches you what the right version is.', 'Round 1 made everything visible but left the old structure in place. Putting it in front of my manager, and auditing it myself, showed that visibility wasn’t the problem; the structure was.'],
         ['In an ERP, the record matters more than the menu.', 'Once each job had one record holding its quote, inspections, invoices and warranty, most of the old pages no longer needed a place in the sidebar.'],
         ['Renaming has a cost.', 'Clearer names help new users, but existing clients pay for them. I would test the new names with existing clients earlier, before the structure was settled.'],

@@ -38,7 +38,7 @@
         <div class="cx-hero__text">
           <p class="cx-summary">ManaGEM is the enterprise resource planning (ERP) system about 30 businesses use to run every job, from the first enquiry to the final payment. Its navigation had grown to 12 modules, each opening into long lists of pages. I redesigned it in two rounds into six groups that follow the job, gave each role a view of only the work it does, and designed an AI-assisted onboarding flow for new clients.</p>
           <div class="cx-actions"><a class="cx-btn cx-btn--primary" href="../../prototypes/managem.html" target="_blank" rel="noopener"><span>Try the prototype</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a class="cx-btn" href="../../work/managem/design-system/"><span>Design system</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-          <dl class="cx-facts cx-hero__facts"><div><dt>Role</dt><dd>Product Designer (UX/UI)</dd></div><div><dt>Team</dt><dd>Manager, full-stack developer, AI strategist, tester</dd></div><div><dt>Platform</dt><dd>Web app, desktop</dd></div><div><dt>Status</dt><dd><span class="status status--progress"><span class="status__mark" aria-hidden="true"></span>Design approved · in development</span></dd></div></dl>
+          <dl class="cx-facts cx-hero__facts"><div><dt>Role</dt><dd>Product Designer (UX/UI)</dd></div><div><dt>Team</dt><dd>Manager, full-stack developer, AI strategist, tester</dd></div><div><dt>Platform</dt><dd>Web app, desktop</dd></div><div><dt>Timeline</dt><dd>September 2026 – November 2026 · two design rounds</dd></div><div><dt>Status</dt><dd><span class="status status--progress"><span class="status__mark" aria-hidden="true"></span>Design approved · in development</span></dd></div></dl>
         </div>
         <div class="cx-hero__visual"><figure class="cx-shot cx-shot--browser">
     <a class="cx-shot__frame zoom" href="../../assets/images/managem/r2-dashboard-1600.webp" data-zoom data-caption="Round 2: six groups that follow the job." aria-label="Enlarge: The round 2 ManaGEM dashboard: a sidebar in six groups, four headline figures each compared with the previous period, a sales summary, monthly performance against targets and current project cards"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i><b>ManaGEM · Dashboard</b></span><img src="../../assets/images/managem/r2-dashboard-1600.webp" srcset="../../assets/images/managem/r2-dashboard-1600.webp 1600w, ../../assets/images/managem/r2-dashboard-960.webp 960w" sizes="(min-width: 1100px) 760px, 92vw" width="1600" height="1000" alt="The round 2 ManaGEM dashboard: a sidebar in six groups, four headline figures each compared with the previous period, a sales summary, monthly performance against targets and current project cards" fetchpriority="high" decoding="async"></a>
@@ -75,7 +75,7 @@
       </header>
       <div class="cx-scan__body">
   <figure class="cx-chain" data-reveal>
-    <ol class="cx-chain__steps" role="list" aria-label="The life of a job in ManaGEM"><li><span>Enquiry</span></li><li><span>Quote</span></li><li class="cx-chain__fork"><span>Site job</span><span class="cx-chain__or">or</span><span>Factory build</span></li><li><span>Stock</span></li><li><span>Invoice</span></li><li><span>Payment</span></li></ol>
+    <ol class="cx-chain__steps" role="list" aria-label="The life of a job in ManaGEM"><li><span>Enquiry</span></li><li><span>Quote</span></li><li class="cx-chain__fork"><span><span>Site job</span><span class="sr-only"> or </span><span>Factory build</span></span></li><li><span>Stock</span></li><li><span>Invoice</span></li><li><span>Payment</span></li></ol>
     <div class="cx-chain__shared"><p>Shared records</p><ul role="list"><li>Customers</li><li>Products</li><li>Staff</li></ul></div>
     <figcaption>Six stages, with customers, products and staff as the shared records underneath.</figcaption>
   </figure>
@@ -165,7 +165,7 @@
       </header>
       <div class="cx-scan__body">
   <figure class="cx-tri" data-tri id="nav-tri">
-    <div class="cx-tri__tabs" hidden><button type="button" data-tri-go="0" aria-controls="nav-tri-0" aria-current="true">Original · by module</button><button type="button" data-tri-go="1" aria-controls="nav-tri-1">Round 1 · by heading</button><button type="button" data-tri-go="2" aria-controls="nav-tri-2">Round 2 · by job</button></div>
+    <div class="cx-tri__tabs" hidden><button type="button" data-tri-go="0" aria-controls="nav-tri-0" aria-current="true" aria-label="Original · by module">Original</button><button type="button" data-tri-go="1" aria-controls="nav-tri-1" aria-label="Round 1 · by heading">Round 1</button><button type="button" data-tri-go="2" aria-controls="nav-tri-2" aria-label="Round 2 · by job">Round 2</button></div>
     <ol class="cx-tri__row" role="list" tabindex="0" aria-label="Same features, three structures: by module, by heading, by job.">
       <li class="cx-tri__item" id="nav-tri-0" data-reveal style="--i:0">
         <p class="cx-tri__label">Original · by module</p>
@@ -207,7 +207,7 @@
         </div>
       </div>
       
-  <div class="cx-table-wrap" data-reveal>
+  <div class="cx-table-wrap cx-table-wrap--compact" data-reveal>
     <table class="cx-table">
       <caption class="sr-only">Round 2 navigation groups</caption>
       <thead><tr><th scope="col">Group</th><th scope="col">Pages</th><th scope="col">Who uses it most</th></tr></thead>
@@ -314,9 +314,9 @@
       </header>
       <div class="cx-scan__body">
   <div class="cx-stage cx-stage--screen">
-    <div class="cx-stage__in"><figure class="cx-shot cx-shot--browser">
-    <a class="cx-shot__frame zoom" href="../../assets/images/managem/r2-dashboard-1600.webp" data-zoom data-caption="Same figures, now with comparison, targets and job status." aria-label="Enlarge: The round 2 dashboard: four headline figures with comparisons, a date picker, a sales summary, monthly performance against targets and current project cards"><span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i><b>ManaGEM · Dashboard</b></span><img src="../../assets/images/managem/r2-dashboard-1600.webp" srcset="../../assets/images/managem/r2-dashboard-1600.webp 1600w, ../../assets/images/managem/r2-dashboard-960.webp 960w" sizes="(min-width: 1200px) 1040px, 92vw" width="1600" height="1000" alt="The round 2 dashboard: four headline figures with comparisons, a date picker, a sales summary, monthly performance against targets and current project cards" loading="lazy" decoding="async"></a>
-    <figcaption><span>Same figures, now with comparison, targets and job status.</span><small>Prototype · demo data</small></figcaption>
+    <div class="cx-stage__in"><figure class="cx-shot cx-shot--plain">
+    <a class="cx-shot__frame zoom" href="../../assets/images/managem/r2-dashboard-detail-1600.webp" data-zoom data-caption="Each figure against the previous period, and every live job’s status at a glance." aria-label="Enlarge: Detail of the round 2 dashboard: four headline figures, each compared with the previous period, above cards for current projects showing status, progress, foreman and due date"><img src="../../assets/images/managem/r2-dashboard-detail-1600.webp" srcset="../../assets/images/managem/r2-dashboard-detail-1600.webp 1600w, ../../assets/images/managem/r2-dashboard-detail-960.webp 960w" sizes="(min-width: 1200px) 1040px, 92vw" width="1600" height="785" alt="Detail of the round 2 dashboard: four headline figures, each compared with the previous period, above cards for current projects showing status, progress, foreman and due date" loading="lazy" decoding="async"></a>
+    <figcaption><span>Each figure against the previous period, and every live job’s status at a glance.</span><small>Prototype · demo data</small></figcaption>
   </figure></div>
     
   </div>
@@ -403,36 +403,40 @@
       
   <ol class="cx-stepper" role="list" aria-label="The four steps of Take-On">
     <li data-reveal style="--i:0">
-      <p class="cx-stepper__n"><span aria-hidden="true">01</span><strong>Upload</strong></p>
-      <p class="cx-stepper__t">One drop zone per document type, so the system knows what each file should contain.</p>
-      <figure class="cx-shot cx-shot--crop">
-    <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-04-upload-1600.webp" data-zoom data-caption="Take-On upload step with one drop zone per document type" aria-label="Enlarge: Take-On upload step with one drop zone per document type"><img src="../../assets/images/managem/to-04-upload-1600.webp" srcset="../../assets/images/managem/to-04-upload-1600.webp 1600w, ../../assets/images/managem/to-04-upload-960.webp 960w" sizes="(min-width: 1100px) 300px, (min-width: 768px) 45vw, 92vw" width="1600" height="1000" alt="Take-On upload step with one drop zone per document type" loading="lazy" decoding="async"></a>
-    
-  </figure>
+      <figure class="cx-stepper__fig">
+        <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-04-upload-1600.webp" data-zoom data-caption="01 Upload: One drop zone per document type, so the system knows what each file should contain." aria-label="Enlarge: Take-On upload step with one drop zone per document type"><img src="../../assets/images/managem/to-04-upload-1600.webp" srcset="../../assets/images/managem/to-04-upload-1600.webp 1600w, ../../assets/images/managem/to-04-upload-960.webp 960w" sizes="(min-width: 768px) 46vw, 92vw" width="1600" height="1000" alt="Take-On upload step with one drop zone per document type" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <p class="cx-stepper__n"><span aria-hidden="true">01</span><strong>Upload</strong></p>
+          <p class="cx-stepper__t">One drop zone per document type, so the system knows what each file should contain.</p>
+        </figcaption>
+      </figure>
     </li>
     <li data-reveal style="--i:1">
-      <p class="cx-stepper__n"><span aria-hidden="true">02</span><strong>Extract</strong></p>
-      <p class="cx-stepper__t">AI reads the files and builds draft records.</p>
-      <figure class="cx-shot cx-shot--crop">
-    <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-05-extraction-1600.webp" data-zoom data-caption="Take-On extraction step, processing each document in turn" aria-label="Enlarge: Take-On extraction step, processing each document in turn"><img src="../../assets/images/managem/to-05-extraction-1600.webp" srcset="../../assets/images/managem/to-05-extraction-1600.webp 1600w, ../../assets/images/managem/to-05-extraction-960.webp 960w" sizes="(min-width: 1100px) 300px, (min-width: 768px) 45vw, 92vw" width="1600" height="1000" alt="Take-On extraction step, processing each document in turn" loading="lazy" decoding="async"></a>
-    
-  </figure>
+      <figure class="cx-stepper__fig">
+        <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-05-extraction-1600.webp" data-zoom data-caption="02 Extract: AI reads the files and builds draft records." aria-label="Enlarge: Take-On extraction step, processing each document in turn"><img src="../../assets/images/managem/to-05-extraction-1600.webp" srcset="../../assets/images/managem/to-05-extraction-1600.webp 1600w, ../../assets/images/managem/to-05-extraction-960.webp 960w" sizes="(min-width: 768px) 46vw, 92vw" width="1600" height="1000" alt="Take-On extraction step, processing each document in turn" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <p class="cx-stepper__n"><span aria-hidden="true">02</span><strong>Extract</strong></p>
+          <p class="cx-stepper__t">AI reads the files and builds draft records.</p>
+        </figcaption>
+      </figure>
     </li>
     <li data-reveal style="--i:2">
-      <p class="cx-stepper__n"><span aria-hidden="true">03</span><strong>Review</strong></p>
-      <p class="cx-stepper__t">A validation summary, then each record with its source and missing fields. Duplicates offer merge, keep both or discard.</p>
-      <figure class="cx-shot cx-shot--crop">
-    <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-07-duplicate-1600.webp" data-zoom data-caption="Take-On review step showing a possible duplicate with merge, keep both and discard" aria-label="Enlarge: Take-On review step showing a possible duplicate with merge, keep both and discard"><img src="../../assets/images/managem/to-07-duplicate-1600.webp" srcset="../../assets/images/managem/to-07-duplicate-1600.webp 1600w, ../../assets/images/managem/to-07-duplicate-960.webp 960w" sizes="(min-width: 1100px) 300px, (min-width: 768px) 45vw, 92vw" width="1600" height="1000" alt="Take-On review step showing a possible duplicate with merge, keep both and discard" loading="lazy" decoding="async"></a>
-    
-  </figure>
+      <figure class="cx-stepper__fig">
+        <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-07-duplicate-1600.webp" data-zoom data-caption="03 Review: A validation summary, then each record with its source and missing fields. Duplicates offer merge, keep both or discard." aria-label="Enlarge: Take-On review step showing a possible duplicate with merge, keep both and discard"><img src="../../assets/images/managem/to-07-duplicate-1600.webp" srcset="../../assets/images/managem/to-07-duplicate-1600.webp 1600w, ../../assets/images/managem/to-07-duplicate-960.webp 960w" sizes="(min-width: 768px) 46vw, 92vw" width="1600" height="1000" alt="Take-On review step showing a possible duplicate with merge, keep both and discard" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <p class="cx-stepper__n"><span aria-hidden="true">03</span><strong>Review</strong></p>
+          <p class="cx-stepper__t">A validation summary, then each record with its source and missing fields. Duplicates offer merge, keep both or discard.</p>
+        </figcaption>
+      </figure>
     </li>
     <li data-reveal style="--i:3">
-      <p class="cx-stepper__n"><span aria-hidden="true">04</span><strong>Confirm</strong></p>
-      <p class="cx-stepper__t">The GEMIS team checks the data and the client signs a final declaration before anything goes live.</p>
-      <figure class="cx-shot cx-shot--crop">
-    <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-10-declaration-1600.webp" data-zoom data-caption="Take-On final declaration that the client signs before anything goes live" aria-label="Enlarge: Take-On final declaration that the client signs before anything goes live"><img src="../../assets/images/managem/to-10-declaration-1600.webp" srcset="../../assets/images/managem/to-10-declaration-1600.webp 1600w, ../../assets/images/managem/to-10-declaration-960.webp 960w" sizes="(min-width: 1100px) 300px, (min-width: 768px) 45vw, 92vw" width="1600" height="1000" alt="Take-On final declaration that the client signs before anything goes live" loading="lazy" decoding="async"></a>
-    
-  </figure>
+      <figure class="cx-stepper__fig">
+        <a class="cx-shot__frame zoom" href="../../assets/images/managem/to-10-declaration-1600.webp" data-zoom data-caption="04 Confirm: The GEMIS team checks the data and the client signs a final declaration before anything goes live." aria-label="Enlarge: Take-On final declaration that the client signs before anything goes live"><img src="../../assets/images/managem/to-10-declaration-1600.webp" srcset="../../assets/images/managem/to-10-declaration-1600.webp 1600w, ../../assets/images/managem/to-10-declaration-960.webp 960w" sizes="(min-width: 768px) 46vw, 92vw" width="1600" height="1000" alt="Take-On final declaration that the client signs before anything goes live" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <p class="cx-stepper__n"><span aria-hidden="true">04</span><strong>Confirm</strong></p>
+          <p class="cx-stepper__t">The GEMIS team checks the data and the client signs a final declaration before anything goes live.</p>
+        </figcaption>
+      </figure>
     </li>
   </ol>
       <p class="cx-pull" data-reveal>The AI never has the final say.</p>
@@ -466,7 +470,7 @@
       <header class="cx-scan__head" data-reveal>
         <p class="cx-label">Outcome</p>
         <h2 class="cx-h2" id="outcome-h">Design approved; core development underway</h2>
-        <p class="cx-lead">The same features in six groups, six roles and one record per job.</p>
+        <p class="cx-lead">The design is approved and core development is underway. The Take-On prototype is complete.</p>
       </header>
       <div class="cx-scan__body">
   <div class="cx-table-wrap" data-reveal>
@@ -475,32 +479,21 @@
       <thead><tr><th scope="col">Area</th><th scope="col">Outcome</th></tr></thead>
       <tbody><tr><th scope="row">Navigation</th><td data-label="Outcome">12 expanding modules → 6 groups and 15 pages; setup moved to Settings</td></tr><tr><th scope="row">Roles</th><td data-label="Outcome">6 roles, each with its own navigation and permissions</td></tr><tr><th scope="row">Records</th><td data-label="Outcome">One record per job and per customer, with tabs for related work</td></tr><tr><th scope="row">Daily work</th><td data-label="Outcome">My tasks gathers everything waiting for action</td></tr><tr><th scope="row">Money</th><td data-label="Outcome">Invoices and Debtors lead with totals, statuses and Sage sync state</td></tr><tr><th scope="row">Design system</th><td data-label="Outcome">Approved and adopted by GEMIS for the product, Take-On and the marketing site</td></tr><tr><th scope="row">Onboarding</th><td data-label="Outcome">Take-On prototype complete</td></tr><tr><th scope="row">Delivery</th><td data-label="Outcome">Design approved; core development underway</td></tr></tbody>
     </table>
-  </div></div>
+  </div>
+      <div class="cx-prose"><p>After release, I will track time to find records, overdue follow-ups in My tasks, onboarding time and corrections needed during Take-On, each against the current product.</p></div></div>
     </div>
   </section>
 
-    <section class="cx-film" aria-label="Product film">
-      <div class="wrap">
-        <figure class="cx-film__fig" data-reveal>
-          <video controls muted playsinline preload="none" width="1280" height="720" poster="../../assets/video/managem/film-poster-1280.webp" aria-label="ManaGEM product film showing the round 1 dashboard, navigation and invoicing screens">
-            <source src="../../assets/video/managem/film-640.mp4" type="video/mp4" media="(max-width: 767px)">
-            <source src="../../assets/video/managem/film-1280.mp4" type="video/mp4">
-          </video>
-          <figcaption>ManaGEM product film, featuring the round 1 interface. Its promotional lines are GEMIS marketing, not results of this project.</figcaption>
-        </figure>
-      </div>
-    </section>
 
     
   <section class="cx-sec cx-scan" id="learned" aria-labelledby="learned-h">
     <div class="wrap">
       <header class="cx-scan__head" data-reveal>
-        <p class="cx-label">Status</p>
+        <p class="cx-label">Reflection</p>
         <h2 class="cx-h2" id="learned-h">What I learned</h2>
-        <p class="cx-lead">The design is approved and core development is underway. The Take-On prototype is complete.</p>
+        
       </header>
-      <div class="cx-scan__body"><div class="cx-prose"><p>After release, I will track time to find records, overdue follow-ups in My tasks, onboarding time and corrections needed during Take-On, each against the current product.</p></div>
-      
+      <div class="cx-scan__body">
   <ul class="cx-lessons" role="list"><li data-reveal style="--i:0"><h3 class="cx-lessons__t">The safe version teaches you what the right version is.</h3><p>Round 1 made everything visible but left the old structure in place. Putting it in front of my manager, and auditing it myself, showed that visibility wasn’t the problem; the structure was.</p></li><li data-reveal style="--i:1"><h3 class="cx-lessons__t">In an ERP, the record matters more than the menu.</h3><p>Once each job had one record holding its quote, inspections, invoices and warranty, most of the old pages no longer needed a place in the sidebar.</p></li><li data-reveal style="--i:2"><h3 class="cx-lessons__t">Renaming has a cost.</h3><p>Clearer names help new users, but existing clients pay for them. I would test the new names with existing clients earlier, before the structure was settled.</p></li></ul></div>
     </div>
   </section>

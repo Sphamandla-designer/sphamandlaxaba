@@ -1290,5 +1290,13 @@
     "sizes": [
       480
     ]
+  },
+  "managem/r2-dashboard-detail": {
+    "w": 1600,
+    "h": 785,
+    "sizes": [
+      1600,
+      960
+    ]
   }
 }
