@@ -2884,3 +2884,158 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.045em; }
   .js .cx--scan [data-fade] { animation: none; }
   .cx-tabs.is-tabbed .cx-tabs__panel, .cx-tri__dots i { transition: none; }
 }
+
+/* 12-case-pro.css */
+/* ==========================================================================
+   Case study as a document (.cx--pro) — first used by ManaGEM.
+
+   Loads after 11-case-scan.css and changes three things:
+   1. One red for attention. --red on light, --red-dk on dark, both 4.5:1+.
+      Red marks only where the eye should land: section numbers, the active
+      section, key figures, takeaway lines, the trade-off, the main action.
+   2. A dark hero and figures band, then the case study on a light page with
+      one ink, two greys and hairlines (Swiss-minimal; no decoration).
+   3. Structure you can scan: a sticky contents list in three parts with the
+      sections beside it (a scrolling strip below 1180px), numbered sections,
+      and a takeaway line under every heading.
+   The light page re-points the site tokens, so every scan-layer component
+   (tables, tabs, chain, stepper…) flips without its own rules.
+   ========================================================================== */
+
+.cx--pro { --red: #d1242f; --red-hover: #b01e28; --red-dk: #ff5a5f; --red-tint: #fdf2f2; --red-line: #f1c9cc; }
+
+/* --- Hero (dark) ----------------------------------------------------------- */
+.cx--pro .cx-hero__title { max-width: 21ch; font: 600 clamp(2.125rem, 1.2rem + 2.8vw, 3.75rem)/1.04 var(--font); letter-spacing: -0.035em; text-transform: none; }
+.cx--pro .cx-kicker { color: var(--red-dk); }
+.cx--pro .cx-kicker::before { content: ''; width: 8px; height: 8px; margin-right: 10px; padding: 0; border-radius: 50%; background: currentColor; }
+.cx--pro .cx-kicker::after { content: none; }
+.cx--pro .cx-btn--primary { background: var(--red); color: #fff; }
+.cx--pro .cx-btn--primary:hover { background: var(--red-hover); color: #fff; }
+.cx--pro .cx-hero__facts dt { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.04em; }
+
+/* Labels: "01 — Context" instead of "(Context)" */
+.cx--pro .cx-label { gap: 0; color: var(--body); letter-spacing: 0.04em; font-size: 0.75rem; }
+.cx--pro .cx-label::before, .cx--pro .cx-label::after { content: none; }
+.cx-label__n { display: inline-flex; align-items: center; color: var(--red); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cx-label__n::after { content: ''; width: 24px; height: 1px; margin: 0 10px; background: currentColor; }
+
+/* Figures band: the numbers carry the red */
+.cx--pro .cx-tiles { background: var(--black); border-top: 0; }
+.cx--pro .cx-tiles .cx-label { color: var(--body); }
+.cx--pro .cx-tiles__grid li { background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); }
+.cx--pro .cx-tiles__n { color: var(--red-dk); }
+.cx--pro .cx-tiles__l { color: var(--ink-80); }
+
+/* --- The light page ---------------------------------------------------------- */
+.cx--pro .cx-doc {
+  --text: #111113; --ink: #111113; --ink-80: #3f3f46; --body: #5f5f66; --mute: #6b6b72;
+  --card: #f4f4f5; --card2: #e9e9ec; --rule: #e4e4e7; --rule2: #d4d4d8; --black: #ffffff;
+  --paper-ink: #ffffff; --primary-focus: #111113; --hairline: var(--rule); --cx-line: var(--rule);
+  --red-on: var(--red);
+  color-scheme: light; background: #fff; color: var(--text);
+}
+.cx-doc__grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(40px, 5vw, 88px); padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+.cx-doc__main { min-width: 0; }
+/* html already has scroll-padding-top: 112px, which clears the site tabs */
+.cx--pro .cx-doc .cx-sec { scroll-margin-top: 0; padding-block: clamp(48px, 5.5vw, 80px); border-top: 1px solid var(--rule); }
+.cx--pro .cx-doc .cx-sec .wrap { padding-inline: 0; }
+.cx--pro .cx-doc .cx-part + .cx-sec { border-top: 0; padding-top: clamp(32px, 3.5vw, 48px); }
+
+/* Contents list (desktop: sticky sidebar) */
+.cx-doc__toc { position: sticky; top: calc(var(--line) + 78px); align-self: start; max-height: calc(100vh - var(--line) - 100px); overflow-y: auto; scrollbar-width: none; }
+.cx-doc__toc::-webkit-scrollbar { display: none; }
+.cx-doc__toc-in { position: relative; }
+.cx-doc__part { margin: 24px 0 6px; font: 600 0.6875rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.cx-doc__part:first-child { margin-top: 0; }
+.cx-doc__toc ol { display: grid; gap: 1px; }
+.cx-doc__toc a { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 10px; border-radius: 6px; font: 500 0.875rem/1.2 var(--font); color: var(--body); text-decoration: none; transition: background-color 150ms ease, color 150ms ease; }
+.cx-doc__toc a span { font: 600 0.6875rem/1 var(--font); font-variant-numeric: tabular-nums; color: var(--mute); }
+.cx-doc__toc a:hover { background: var(--card); color: var(--text); }
+.cx-doc__toc a[aria-current] { background: var(--card); color: var(--text); font-weight: 600; box-shadow: inset 2px 0 0 var(--red); }
+.cx-doc__toc a[aria-current] span { color: var(--red); }
+.cx-doc__toc a:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+/* Reading progress: a red line across the top of the window */
+.cx-doc__bar { position: fixed; z-index: 130; left: 0; top: 0; width: 100%; height: 3px; background: var(--red); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+
+/* Part dividers */
+.cx-part { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: clamp(40px, 5vw, 72px); padding-top: 16px; border-top: 2px solid var(--text); }
+.cx-doc__main > .cx-part:first-child { margin-top: 0; }
+.cx-part__k { font: 700 0.75rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); }
+.cx-part__t { font: 600 1.125rem/1.3 var(--font); letter-spacing: -0.015em; color: var(--text); }
+
+/* Section heads: number, heading, then the takeaway on a red rule */
+.cx--pro .cx-scan__head { gap: 14px; margin-bottom: clamp(28px, 3vw, 40px); }
+.cx--pro .cx-h2 { max-width: 26ch; font: 600 clamp(1.625rem, 1.25rem + 1.2vw, 2.375rem)/1.12 var(--font); letter-spacing: -0.03em; }
+.cx--pro .cx-h3 { font: 600 clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem)/1.25 var(--font); letter-spacing: -0.02em; }
+.cx--pro .cx-lead { max-width: 62ch; padding-left: 16px; border-left: 3px solid var(--red-on, var(--red)); font: 500 clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)/1.5 var(--font); letter-spacing: -0.01em; color: var(--text); }
+.cx--pro .cx-doc .cx-prose, .cx--pro .cx-doc .cx-bul li, .cx--pro .cx-doc .cx-num li { color: var(--ink-80); }
+.cx--pro .cx-scan__body > * + * { margin-top: clamp(28px, 3vw, 40px); }
+.cx--pro .cx-scan__body > .cx-h3 { margin-bottom: -12px; }
+
+/* Lists */
+.cx--pro .cx-bul li::before { background: var(--red); }
+.cx--pro .cx-num__n { color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); font-weight: 700; }
+
+/* Images on white: hairline and a softer shadow */
+.cx--pro .cx-doc .cx-shot__frame { box-shadow: 0 0 0 1px var(--rule2), 0 18px 40px -26px rgba(17, 17, 19, 0.35); }
+.cx--pro .cx-doc .cx-stage { background: var(--card); box-shadow: none; }
+.cx--pro .cx-doc .cx-shot figcaption { color: var(--ink-80); }
+.cx--pro .cx-doc .cx-shot figcaption small { color: var(--mute); }
+
+/* Tables */
+.cx--pro .cx-doc .cx-table thead th { font: 600 0.6875rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.cx--pro .cx-doc .cx-table tbody th { font-weight: 600; }
+
+/* Attention pieces */
+.cx--pro .cx-callout { max-width: 56rem; background: var(--red-tint); box-shadow: inset 3px 0 0 var(--red), inset 0 0 0 1px var(--red-line); }
+.cx--pro .cx-callout__k { color: var(--red); letter-spacing: 0.04em; font-size: 0.75rem; }
+.cx--pro .cx-callout p:last-child { color: var(--text); }
+.cx--pro .cx-pull { max-width: 24ch; padding-left: 20px; border-left: 4px solid var(--red); font: 600 clamp(1.5rem, 1.2rem + 1vw, 2.125rem)/1.15 var(--font); letter-spacing: -0.03em; }
+.cx--pro .cx-nextstep { box-shadow: inset 0 0 0 1px var(--rule2); }
+.cx--pro .cx-nextstep__k { color: var(--red) !important; letter-spacing: 0.04em; font-size: 0.75rem; }
+.cx--pro .cx-nextstep__k::before { background: currentColor; box-shadow: none; }
+.cx--pro .cx-stepper__n span { background: var(--red); color: #fff; }
+.cx--pro .cx-doc .cx-link { color: var(--text); text-decoration-color: var(--red); }
+.cx--pro .cx-doc .cx-link:hover { color: var(--red); }
+
+/* Outcome: the one dark panel on the light page */
+.cx--pro .cx-doc .cx-scan--band {
+  --text: #f2f2f2; --ink-80: #d4d4d8; --body: #a1a1a6; --mute: #a1a1a6; --rule: #2e2e31; --rule2: #3f3f44; --card: #1c1c1f; --black: #111113;
+  --red-on: var(--red-dk);
+  margin-block: clamp(16px, 2vw, 24px); padding: clamp(28px, 4vw, 56px); border-top: 0; border-radius: 16px; background: #111113; color: var(--text);
+}
+.cx--pro .cx-doc .cx-scan--band .cx-label__n { color: var(--red-dk); }
+.cx--pro .cx-doc .cx-scan--band + .cx-sec { border-top: 0; }
+
+/* --- Below 1180px: the contents list becomes a sticky strip ----------------- */
+@media (max-width: 1179px) {
+  .cx-doc__grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+  .cx-doc__toc { position: sticky; z-index: 30; top: calc(var(--line) + 62px); max-height: none; overflow: visible; margin: 0 0 clamp(32px, 5vw, 48px); border-radius: 10px; background: rgba(255, 255, 255, 0.96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--rule), 0 12px 32px -14px rgba(17, 17, 19, 0.35); }
+  .cx-doc__toc-in { display: flex; gap: 4px; overflow-x: auto; padding: 5px; border-radius: 10px; scrollbar-width: none; }
+  .cx--pro .cx-doc .cx-sec { scroll-margin-top: -40px; } /* html: 172px here */
+  .cx-doc__toc-in::-webkit-scrollbar { display: none; }
+  .cx-doc__part { display: none; }
+  .cx-doc__toc ol { display: flex; gap: 4px; }
+  .cx-doc__toc a { min-height: 40px; padding: 0 14px; border-radius: 999px; white-space: nowrap; }
+  .cx-doc__toc a[aria-current] { background: var(--text); color: #fff; box-shadow: none; }
+  .cx-doc__toc a[aria-current] span { color: var(--red-dk); }
+}
+@media (max-width: 767px) {
+  .cx--pro .cx-doc .cx-scan--band { margin-inline: calc(-1 * var(--line) + 12px); padding: 28px 20px; }
+  .cx--pro .cx-lead { padding-left: 14px; }
+  .cx-part__t { font-size: 1rem; }
+}
+@media (max-width: 639px) {
+  .cx--pro .cx-doc .cx-table tr { background: var(--card); box-shadow: none; }
+  .cx--pro .cx-doc .cx-scan--band .cx-table tr { background: #1c1c1f; }
+  .cx--pro .cx-doc .cx-table-wrap--compact .cx-table tr { background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-doc__toc a { transition: none; }
+}
+
+/* Finding → change: the change gets a red arrow */
+.cx--pro .cx-table-wrap--map tbody td::before { content: '→'; margin-right: 10px; font-weight: 600; color: var(--red); }
+@media (max-width: 639px) {
+  .cx--pro .cx-table-wrap--map tbody td::before { content: '→ ' attr(data-label); display: block; margin: 0 0 2px; font: 600 0.75rem/1.3 var(--font); color: var(--red); }
+}

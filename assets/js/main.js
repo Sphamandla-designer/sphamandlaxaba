@@ -148,8 +148,11 @@
       if (idx !== activeIdx) {
         if (activeIdx > -1) chapterLinks[activeIdx].removeAttribute('aria-current');
         activeIdx = idx;
+        // Before the first section, bring the strip back to its start.
+        var strip = chapterNav.querySelector('[data-toc-scroll]');
+        if (idx === -1 && strip && strip.scrollTo) strip.scrollTo({ left: 0 });
         if (idx > -1) {
-          var link = chapterLinks[idx], list = link.closest('ol');
+          var link = chapterLinks[idx], list = link.closest('[data-toc-scroll]') || link.closest('ol');
           link.setAttribute('aria-current', 'true');
           // Keep the active chapter in view inside the horizontally scrolling list.
           var target = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;

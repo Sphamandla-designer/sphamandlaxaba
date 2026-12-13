@@ -136,11 +136,11 @@ export const close = (ctx, next, actions = []) => `
 // Styles: src/styles/11-case-scan.css. Behaviour: assets/js/main.js.
 
 /** A section that leads with a heading and one takeaway line. tone: '' | 'band' */
-export const scanSec = (id, { label, title, lead = '' }, body, { tone = '' } = {}) => `
+export const scanSec = (id, { label, title, lead = '', n = 0 }, body, { tone = '' } = {}) => `
   <section class="cx-sec cx-scan${tone ? ` cx-scan--${tone}` : ''}" id="${id}" aria-labelledby="${id}-h">
     <div class="wrap">
       <header class="cx-scan__head" data-reveal>
-        <p class="cx-label">${label}</p>
+        <p class="cx-label">${n ? `<span class="cx-label__n">${pad(n)}</span>` : ''}${label}</p>
         <h2 class="cx-h2" id="${id}-h">${title}</h2>
         ${lead ? `<p class="cx-lead">${lead}</p>` : ''}
       </header>
@@ -280,3 +280,29 @@ export const nextStep = (k, text, chips, after = '') => `
 /** Lesson cards. items: [title, text] */
 export const lessons = (items) => `
   <ul class="cx-lessons" role="list">${items.map(([t, d], i) => `<li data-reveal style="--i:${i}"><h3 class="cx-lessons__t">${t}</h3><p>${d}</p></li>`).join('')}</ul>`;
+
+/**
+ * A long case study as a document: a sticky contents list grouped into parts
+ * on the left (desktop), the sections on the right. The contents list drives
+ * the active-section marker and a reading-progress line (main.js, data-chapters).
+ * parts: [{ title, items: [[id, label]] }] — numbering runs across parts.
+ */
+export const doc = (parts, body) => {
+  let n = 0;
+  return `
+  <div class="cx-doc">
+    <div class="wrap cx-doc__grid">
+      <nav class="cx-doc__toc" aria-label="Case study sections" data-chapters>
+        <span class="cx-doc__bar" data-progress aria-hidden="true"></span>
+        <div class="cx-doc__toc-in" data-toc-scroll>${parts.map((p) => `
+          <p class="cx-doc__part">${esc(p.title)}</p>
+          <ol role="list">${p.items.map(([id, l]) => `<li><a href="#${id}"><span aria-hidden="true">${pad(++n)}</span>${l}</a></li>`).join('')}</ol>`).join('')}
+        </div>
+      </nav>
+      <div class="cx-doc__main">${body}</div>
+    </div>
+  </div>`;
+};
+
+/** A part divider inside a document: a short line, never a heading (sections own the h2s). */
+export const part = (k, text) => `<div class="cx-part" data-reveal><p class="cx-part__k">${esc(k)}</p><p class="cx-part__t">${esc(text)}</p></div>`;

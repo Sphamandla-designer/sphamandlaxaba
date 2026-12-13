@@ -16,7 +16,7 @@
 import { url, status, todo } from '../layout.mjs';
 import { SRC_TAKEON, DS } from './managem-parts.mjs';
 import {
-  shot, stage, toc, prose, textlink, close,
+  shot, stage, doc, part, prose, textlink, close,
   scanSec, scanHero, tiles, chain, table, numbered, bullets, triptych, tabs,
   stepper, callout, pull, nextStep, lessons,
 } from './cs.mjs';
@@ -25,11 +25,14 @@ const PROTO = 'prototypes/managem.html';
 const DEMO = 'Prototype · demo data';
 const mg = (ctx, key, alt, o = {}) => shot(ctx, `managem/${key}`, alt, { src: DEMO, ...o });
 
-const TOC = [
-  ['problem', 'Problem'], ['role', 'Role'], ['research', 'Research'], ['navigation', 'Navigation'],
-  ['roles', 'Roles'], ['daily', 'Daily work'], ['money', 'Money'], ['system', 'Design system'],
-  ['takeon', 'Take-On'], ['outcome', 'Outcome'],
+// The contents list, in three parts; section numbers run across them.
+const PARTS = [
+  { title: 'The problem', items: [['context', 'Context'], ['problem', 'Problem'], ['role', 'My role'], ['research', 'Research']] },
+  { title: 'The design', items: [['navigation', 'Navigation'], ['roles', 'Roles'], ['daily', 'My tasks'], ['dashboard', 'Dashboard'], ['money', 'Money'], ['system', 'Design system'], ['takeon', 'Take-On']] },
+  { title: 'The result', items: [['testing', 'Testing'], ['outcome', 'Outcome'], ['learned', 'Reflection']] },
 ];
+const NUM = Object.fromEntries(PARTS.flatMap((p) => p.items).map(([id], i) => [id, i + 1]));
+const sec = (id, head, body, o) => scanSec(id, { ...head, n: NUM[id] }, body, o);
 
 const ROLE_TABLE = [
   ['Owner', 'Everything, including settings and users'],
@@ -59,7 +62,7 @@ export default {
     todo(ctx, 'ManaGEM: confirm that the names and contact details in the prototypes are fictitious', '— e.g. Baobab Properties, Tumelo Masilo and the 555 phone numbers in the round 2 captures, Delta Group in the design-system table, and the Take-On sample records.');
 
     return `
-  <article class="cx cx--scan">
+  <article class="cx cx--scan cx--pro">
     ${scanHero(ctx, {
       kicker: 'ManaGEM · ERP redesign · GEMIS',
       title: 'Rebuilding a decade-old ERP around the way contractors actually work',
@@ -83,13 +86,15 @@ export default {
       ['Adopted', 'a design system GEMIS uses beyond this product'],
     ])}
 
-    ${toc(TOC)}
+    ${doc(PARTS, `
 
-    ${scanSec('context', { label: 'Context', title: 'One system for the whole life of a job', lead: 'ManaGEM began around 2015 as a purchased template and grew one module at a time. Today contractors use it from the first enquiry to the final payment.' },
+    ${part('Part 1', 'Why ManaGEM needed a redesign')}
+
+    ${sec('context', { label: 'Context', title: 'One system for the whole life of a job', lead: 'ManaGEM began around 2015 as a purchased template and grew one module at a time. Today contractors use it from the first enquiry to the final payment.' },
       `${chain(['Enquiry', 'Quote', ['Site job', 'Factory build'], 'Stock', 'Invoice', 'Payment'], ['Customers', 'Products', 'Staff'], { label: 'The life of a job in ManaGEM', caption: 'Six stages, with customers, products and staff as the shared records underneath.' })}
       ${prose('Invoices sync with Sage, the clients’ accounting software. This was a redesign of a live product, so I designed within the existing accounting logic and Sage integration.')}`)}
 
-    ${scanSec('problem', { label: 'The problem', title: 'A product only long-time users could find their way around', lead: 'Every module had grown its own menu, and no screen told a new user what needed their attention.' },
+    ${sec('problem', { label: 'The problem', title: 'A product only long-time users could find their way around', lead: 'Every module had grown its own menu, and no screen told a new user what needed their attention.' },
       `<div class="cx-pair">
         <div class="cx-pair__text">
           ${prose(
@@ -115,7 +120,7 @@ export default {
         'Onboarding a new client no longer depends on spreadsheets and back-and-forth emails.',
       ], 'Goals')}`)}
 
-    ${scanSec('role', { label: 'My role', title: 'Product designer on a team of five', lead: 'I owned the research, information architecture, workflows, interface, design system and prototypes.' },
+    ${sec('role', { label: 'My role', title: 'Product designer on a team of five', lead: 'I owned the research, information architecture, workflows, interface, design system and prototypes.' },
       `${table(['Role', 'Responsible for'], [
         ['Me, Product Designer (UX/UI)', 'Research, navigation, workflows, roles, interface, design system, prototypes'],
         ['GEMIS manager', 'Scope, priorities and timeline; reviewed each round and approved the design'],
@@ -125,15 +130,17 @@ export default {
       ], { label: 'The team and what each person was responsible for' })}
       ${prose('I reviewed each workflow with the developer before finalising it. Early on, the team planned to build the new interface in Power BI. Once I set out what the design needed, such as drawers, a collapsible sidebar, live filters and multi-step forms, the team chose a custom frontend instead.')}`)}
 
-    ${scanSec('research', { label: 'Research', title: 'Three findings shaped the work', lead: 'I spoke to six existing clients by phone and, with the manager and developer, reviewed past client complaints and audited the current product.' },
+    ${sec('research', { label: 'Research', title: 'Three findings shaped the work', lead: 'I spoke to six existing clients by phone and, with the manager and developer, reviewed past client complaints and audited the current product.' },
       `${table(['What I found', 'What it changed'], [
         ['Important updates were easy to miss', 'My tasks: one list of everything waiting for action'],
         ['Answering everyday questions meant visiting several pages', 'Totals at the top of lists, and one record per job'],
         ['The menus only made sense once you knew the product', 'Navigation rebuilt around the job'],
-      ], { label: 'Research findings and what each one changed', cls: 'cx-table-wrap--full' })}
+      ], { label: 'Research findings and what each one changed', cls: 'cx-table-wrap--full cx-table-wrap--map' })}
       <p class="cx-method">Clients also asked for clearer invoices and visible feedback when something saves or fails. These calls were short conversations rather than usability tests; moderated sessions are the next step.</p>`)}
 
-    ${scanSec('navigation', { label: 'Navigation', title: 'Two rounds to a sidebar that follows the job', lead: 'Round 1 made everything visible. Round 2 organised it around the job: 15 destinations instead of 24, with none of the original features lost.' },
+    ${part('Part 2', 'What I designed')}
+
+    ${sec('navigation', { label: 'Navigation', title: 'Two rounds to a sidebar that follows the job', lead: 'Round 1 made everything visible. Round 2 organised it around the job: 15 destinations instead of 24, with none of the original features lost.' },
       `${triptych(ctx, 'nav-tri', [
         { key: 'managem/nav-original-sales', alt: 'The original sidebar with the Sales module expanded into a long list of pages', label: 'Original · by module', short: 'Original', cap: '12 modules; Sales alone opens into 13 pages.' },
         { key: 'managem/mg-sidebar', alt: 'The round 1 sidebar: every page visible under five headings, Core, Customers, Sales, Operations and Admin', label: 'Round 1 · by heading', short: 'Round 1', cap: 'Every page visible under five headings.' },
@@ -174,7 +181,7 @@ export default {
       ${prose('I mapped 48 pages from the earlier structure to their new homes, and the prototype redirects each one.')}
       ${callout('The trade-off', 'Some names changed: Projects Module became Site jobs, Stock Control became Inventory, and Debtors Management became Debtors. The new names describe the work, but existing clients have to learn them. That is the riskiest decision in the redesign, so the prototype test checks it directly with existing clients.')}`)}
 
-    ${scanSec('roles', { label: 'Roles', title: 'Everyone sees the work they do', lead: 'I defined six roles, each with its own navigation and permissions, which keeps each sidebar short.' },
+    ${sec('roles', { label: 'Roles', title: 'Everyone sees the work they do', lead: 'I defined six roles, each with its own navigation and permissions, which keeps each sidebar short.' },
       `${prose('A sales rep, a foreman and a bookkeeper use ManaGEM for completely different jobs, but the original menus were organised by module, not by who does the work.')}
       <div class="cx-roles">
         ${tabs('role-tabs', 'Show the sidebar for a role', [
@@ -191,7 +198,7 @@ export default {
         'An owner can use View as to see the product through any role’s eyes. If someone reaches a page their role doesn’t include, the page says so plainly and points back to the dashboard, instead of failing silently.',
       )}`)}
 
-    ${scanSec('daily', { label: 'Daily work', title: 'My tasks: nothing slips through', lead: 'Rather than adding more alerts, I designed one list of everything that needs someone to act, gathered from across the product.' },
+    ${sec('daily', { label: 'Daily work', title: 'My tasks: nothing slips through', lead: 'Rather than adding more alerts, I designed one list of everything that needs someone to act, gathered from across the product.' },
       `<div class="cx-pair cx-pair--wide">
         <div class="cx-pair__text">
           ${prose(
@@ -205,7 +212,7 @@ export default {
         </div>
       </div>`)}
 
-    ${scanSec('dashboard', { label: 'Dashboard', title: 'Dashboard: what is happening, and is it on track', lead: 'The original dashboard showed enquiries, quotes, sales and opportunities with little context. I added what a manager needs to judge them.' },
+    ${sec('dashboard', { label: 'Dashboard', title: 'Dashboard: what is happening, and is it on track', lead: 'The original dashboard showed enquiries, quotes, sales and opportunities with little context. I added what a manager needs to judge them.' },
       `${stage(mg(ctx, 'r2-dashboard-detail', 'Detail of the round 2 dashboard: four headline figures, each compared with the previous period, above cards for current projects showing status, progress, foreman and due date', { cap: 'Each figure against the previous period, and every live job’s status at a glance.', sizes: wide }))}
       ${bullets([
         'Each figure is compared with the previous period, with the direction marked.',
@@ -218,7 +225,7 @@ export default {
         <div class="cx-pair__visual">${mg(ctx, 'r2-search', 'Global search open over the dashboard, with results for one job number grouped as the job, its quote and its invoices', { cap: 'One search for every record, from any page.', sizes: half })}</div>
       </div>`)}
 
-    ${scanSec('money', { label: 'Money', title: 'Money: the answer before the list', lead: 'The new Invoices page answers the finance team’s questions before they scroll.' },
+    ${sec('money', { label: 'Money', title: 'Money: the answer before the list', lead: 'The new Invoices page answers the finance team’s questions before they scroll.' },
       `${prose(
         'The original invoice list was a table of rows. Paid status was a checkbox, Sage was a “Post to Sage” button, and each row carried up to eight action icons.',
         'The only total sat at the bottom of the page, and nothing showed what was overdue.',
@@ -235,7 +242,7 @@ export default {
         <div class="cx-pair__visual">${mg(ctx, 'r2-debtors', 'The round 2 Debtors page: totals for outstanding, overdue and unallocated receipts, then ageing by customer', { cap: 'Debtors leads with the same totals, then ageing by customer.', sizes: half })}</div>
       </div>`)}
 
-    ${scanSec('system', { label: 'Design system', title: 'A design system GEMIS adopted', lead: 'Every screen follows the same rules, and the developer builds from components rather than one-off screens.' },
+    ${sec('system', { label: 'Design system', title: 'A design system GEMIS adopted', lead: 'Every screen follows the same rules, and the developer builds from components rather than one-off screens.' },
       `${prose('Each module had been built at a different time and looked like it. My manager approved the system and GEMIS adopted it. It now underpins the product, Take-On and the ManaGEM marketing site.')}
       <ul class="cx-ds" role="list">
         ${[
@@ -253,7 +260,7 @@ export default {
       ])}
       ${textlink(url(ctx, DS), 'See the full design system')}`)}
 
-    ${scanSec('takeon', { label: 'Take-On', title: 'Take-On: AI-assisted onboarding with a human check on every record', lead: 'AI extracts records from the files a client uploads, while people stay responsible for what goes into the system.' },
+    ${sec('takeon', { label: 'Take-On', title: 'Take-On: AI-assisted onboarding with a human check on every record', lead: 'AI extracts records from the files a client uploads, while people stay responsible for what goes into the system.' },
       `${prose(
         'Setting up a new client meant gathering their customers, products and stock in spreadsheets, then going back and forth until the data was clean.',
         'I designed Take-On, a guided flow for that work. The AI strategist shaped the AI requirements; I designed the flow and interface.',
@@ -268,13 +275,15 @@ export default {
       ${prose('Each record shows where it came from, can be corrected before submission and passes a human check, so a mistake can always be traced. The prototype is complete and in development; processing in the prototype is simulated with sample data.')}
       <p class="cx-method">${SRC_TAKEON}.</p>`)}
 
-    ${scanSec('testing', { label: 'Testing', title: 'Usability testing with clients is the next step', lead: 'The team’s reviews show the prototype works, but not yet whether new users can find their way.' },
+    ${part('Part 3', 'Where it stands')}
+
+    ${sec('testing', { label: 'Testing', title: 'Usability testing with clients is the next step', lead: 'The team’s reviews show the prototype works, but not yet whether new users can find their way.' },
       `${prose('My manager and the developer reviewed each round, and our tester checked navigation, user flows and data synchronisation in the prototype.')}
       ${nextStep('Next step', 'Five moderated sessions with existing clients and people who have never used ManaGEM. Each person does the same five tasks:',
         ['Find a customer’s invoice', 'Find the overdue amount', 'Check a site job', 'Start a quote', 'Check stock'],
         'The sessions focus on the riskiest decision, the renamed pages, and on whether people find search without being told.')}`)}
 
-    ${scanSec('outcome', { label: 'Outcome', title: 'Design approved; core development underway', lead: 'The design is approved and core development is underway. The Take-On prototype is complete.' },
+    ${sec('outcome', { label: 'Outcome', title: 'Design approved; core development underway', lead: 'The design is approved and core development is underway. The Take-On prototype is complete.' },
       `${table(['Area', 'Outcome'], [
         ['Navigation', '12 expanding modules → 6 groups and 15 pages; setup moved to Settings'],
         ['Roles', '6 roles, each with its own navigation and permissions'],
@@ -284,16 +293,17 @@ export default {
         ['Design system', 'Approved and adopted by GEMIS for the product, Take-On and the marketing site'],
         ['Onboarding', 'Take-On prototype complete'],
         ['Delivery', 'Design approved; core development underway'],
-      ], { label: 'Outcome by area' })}
+      ], { label: 'Outcome by area', cls: 'cx-table-wrap--compact' })}
       ${prose('After release, I will track time to find records, overdue follow-ups in My tasks, onboarding time and corrections needed during Take-On, each against the current product.')}`, { tone: 'band' })}
 
 
-    ${scanSec('learned', { label: 'Reflection', title: 'What I learned' },
+    ${sec('learned', { label: 'Reflection', title: 'What I learned' },
       `${lessons([
         ['The safe version teaches you what the right version is.', 'Round 1 made everything visible but left the old structure in place. Putting it in front of my manager, and auditing it myself, showed that visibility wasn’t the problem; the structure was.'],
         ['In an ERP, the record matters more than the menu.', 'Once each job had one record holding its quote, inspections, invoices and warranty, most of the old pages no longer needed a place in the sidebar.'],
         ['Renaming has a cost.', 'Clearer names help new users, but existing clients pay for them. I would test the new names with existing clients earlier, before the structure was settled.'],
       ])}`)}
+    `)}
 
     ${close(ctx, next, [proto, contact])}
   </article>`;

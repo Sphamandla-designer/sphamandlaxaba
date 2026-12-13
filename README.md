@@ -31,7 +31,7 @@ node src/build.mjs
 | The ManaGEM case study's layout and styles | `render()` in `src/content/case-managem.mjs`, `src/styles/04-case-managem.css` |
 | Homepage, About, Contact | `src/pages/*.mjs` |
 | Shared components (buttons, figures, placeholders, header, footer) | `src/layout.mjs`, `src/case.mjs` |
-| Styles and design tokens | `src/styles/01-tokens.css` … `11-case-scan.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
+| Styles and design tokens | `src/styles/01-tokens.css` … `12-case-pro.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
 | Behaviour (image viewer, copy email, case-study motion) | `assets/js/main.js` |
 
 **Adding a case study:** add an entry to `projects.mjs`, create
@@ -103,6 +103,14 @@ blocks of `assets/js/main.js`. `beforeAfter()` is ready but unused until the
 original dashboard and invoice screenshots are cleared for publication.
 `src/content/managem-parts.mjs` holds the older shared ManaGEM pieces used by
 the design-system page.
+
+The page is laid out as a document (`doc()` and `part()` in `cs.mjs`, styles in
+`src/styles/12-case-pro.css`, scoped to `.cx--pro`): a dark hero and figures
+band, then the case study on a light page with a sticky contents list in three
+parts (a floating strip below 1180px), numbered sections and a takeaway line
+under every heading. One red marks what needs attention: `#d1242f` on light
+and `#ff5a5f` on dark, both above 4.5:1. The direction came from the
+ui-ux-pro-max skill in `.claude/skills/` (Swiss minimalism, one accent).
 
 **Prototype.** `prototypes/managem.html` is the round 2 build of the ManaGEM
 repository (`app/tools/build-standalone.cjs` → `app/dist/ManaGEM.html`). The
