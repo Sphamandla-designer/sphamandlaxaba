@@ -206,7 +206,7 @@
   .cx-tri .cx-tri__row { display: flex; justify-content: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 20px 12px; scroll-padding-inline: 20px; scrollbar-width: none; }
   .cx-tri__row::-webkit-scrollbar { display: none; }
   .cx-tri__item { flex: 0 0 min(66vw, 250px); scroll-snap-align: start; }
-  .js .cx--scan .cx-tri__item[data-reveal] { transform: none; }
+  .js .cx--scan .cx-tri__item[data-reveal] { opacity: 1; transform: none; }
   .cx-shot--tri .cx-shot__frame { aspect-ratio: 9 / 25; }
   .cx-tri__tabs:not([hidden]) { display: flex; gap: 2px; margin: 0 20px 16px; padding: 4px; border-radius: 8px; background: var(--black); box-shadow: inset 0 0 0 1px var(--rule2); }
   .cx-tri__tabs button { flex: 1; min-height: 44px; padding: 0 6px; white-space: nowrap; border: 0; border-radius: 5px; background: transparent; color: var(--body); font: 500 0.8125rem/1.15 var(--font); cursor: pointer; }
