@@ -1221,5 +1221,74 @@
       1600,
       960
     ]
+  },
+  "managem/r2-dashboard": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-my-tasks": {
+    "w": 1600,
+    "h": 766,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-invoices": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-debtors": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-job-record": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-search": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-sidebar-owner": {
+    "w": 480,
+    "h": 1800,
+    "sizes": [
+      480
+    ]
+  },
+  "managem/r2-sidebar-salesrep": {
+    "w": 480,
+    "h": 1800,
+    "sizes": [
+      480
+    ]
+  },
+  "managem/r2-sidebar-finance": {
+    "w": 480,
+    "h": 1800,
+    "sizes": [
+      480
+    ]
   }
 }

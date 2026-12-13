@@ -5,6 +5,16 @@ is visible on the page as a dashed “Placeholder — content needed” box, so
 nothing missing is presented as fact. Supply the item, replace the
 `placeholder(...)` / `phInline(...)` call in `src/content/`, and rebuild.
 
+## ManaGEM ERP
+
+- [ ] **ManaGEM: the number of components in the design system** — the Design system section omits the count until it is known.
+- [ ] **ManaGEM: the result of the contrast check** — how many colour pairs failed (including the primary button) before the fix; the Accessibility point stops at "checked against 4.5:1".
+- [ ] **ManaGEM: the cost of the old onboarding** — time per client or rounds of corrections; the Take-On section states the process without a figure.
+- [ ] **ManaGEM: publication clearance for the original dashboard and invoice screenshots** — legacy-dashboard-1600 and legacy-invoices-1600 (redacted). Until cleared, Dashboard and Money show the redesign only; switch on beforeAfter() from cs.mjs once cleared.
+- [ ] **ManaGEM: confirm whether the original client company and its records may be named** — all Take-On captures use "Sample Trading (Pty) Ltd"; the redesign uses generated demo companies.
+- [ ] **ManaGEM: decide on git-history exposure of the unredacted screenshots (commit e0b5bd7) and the deleted root screenshots, public repository** — no history rewrite has been done; it needs explicit authorisation.
+- [ ] **ManaGEM: confirm that the names and contact details in the prototypes are fictitious** — e.g. Baobab Properties, Tumelo Masilo and the 555 phone numbers in the round 2 captures, Delta Group in the design-system table, and the Take-On sample records.
+
 ## WasteMart
 
 - [ ] **WasteMart: design timeline and when development started**
@@ -27,13 +37,3 @@ nothing missing is presented as fact. Supply the item, replace the
 - [ ] **FINOS: your process before the prototype — research, references, sketches, iterations**
 - [ ] **FINOS: the tools used to design and build the prototype**
 - [ ] **FINOS: a new homepage mockup image — the current one shows the pre-audit dashboard**
-
-## ManaGEM ERP
-
-- [ ] **ManaGEM: publication clearance for the other nine original screenshots** — only the three navigation crops are approved; the nine remain unused.
-- [ ] **ManaGEM: publication clearance for the product film and the linked redesign / Take-On prototypes** — none is embedded or linked on the three ManaGEM pages; the raw files are still served from the repository root.
-- [ ] **ManaGEM: confirm whether the original client company and its records may be named** — all Take-On captures and videos use "Sample Trading (Pty) Ltd"; the redesign's company switcher reads "Demo Waterproofing".
-- [ ] **ManaGEM: decide on git-history exposure of the nine unredacted screenshots (commit e0b5bd7, public repository)** — no history rewrite has been done; it needs explicit authorisation.
-- [ ] **ManaGEM: root file "Screenshot 2026-11-21 235617.png" still shows the username** — the published crop removes it; the raw file in the root is still served publicly.
-- [ ] **ManaGEM: confirm that the names and contact details in the redesign and Take-On prototypes are fictitious** — e.g. Delta Group, Alex Carter, Mzansi Construct CC, MST Group, phone numbers and emails in Take-On captures; only the client company was anonymised.
-- [ ] **ManaGEM: confirm the onboarding detail that some prospective clients reportedly disengaged** — used once, as "reportedly", in the full case study.

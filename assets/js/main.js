@@ -264,6 +264,80 @@
     });
   });
 
+  // ------------------------------------------------------ tabs (cs.mjs)
+  // role=tablist with arrow keys, Home and End. Without this script the tab
+  // row stays hidden and every panel shows side by side.
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var list = box.querySelector('[role="tablist"]');
+    if (!list) return;
+    var tabsEls = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = tabsEls.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var select = function (i, focus) {
+      tabsEls.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (panels[j]) panels[j].classList.toggle('is-on', on);
+      });
+      if (focus) tabsEls[i].focus();
+    };
+    list.hidden = false;
+    box.classList.add('is-tabbed');
+    tabsEls.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabsEls.length, k = e.key, to = -1;
+        if (k === 'ArrowRight' || k === 'ArrowDown') to = (i + 1) % n;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') to = (i - 1 + n) % n;
+        else if (k === 'Home') to = 0;
+        else if (k === 'End') to = n - 1;
+        if (to > -1) { e.preventDefault(); select(to, true); }
+      });
+    });
+  });
+
+  // ----------------------------------------------- triptych (cs.mjs)
+  // On phones the row scrolls with snap points; the tab labels jump to an
+  // item and the active label and dot follow the scroll.
+  document.querySelectorAll('[data-tri]').forEach(function (fig) {
+    var row = fig.querySelector('.cx-tri__row');
+    var tabsBox = fig.querySelector('.cx-tri__tabs');
+    var dotsBox = fig.querySelector('.cx-tri__dots');
+    if (!row || !tabsBox || !dotsBox) return;
+    var items = Array.prototype.slice.call(row.children);
+    var btns = Array.prototype.slice.call(tabsBox.querySelectorAll('[data-tri-go]'));
+    var dots = Array.prototype.slice.call(dotsBox.children);
+    tabsBox.hidden = false;
+    dotsBox.hidden = false;
+    var mark = function (i) {
+      btns.forEach(function (b, j) { if (i === j) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      dots.forEach(function (d, j) { d.classList.toggle('is-on', i === j); });
+    };
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        var it = items[i];
+        lock = i;
+        row.scrollTo({ left: it.offsetLeft - items[0].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        mark(i);
+      });
+    });
+    // Items snap to the start; at the end of the row the last one is current.
+    var tick = false, lock = -1, settle;
+    row.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () { lock = -1; }, 160);
+      if (tick || lock > -1) return;
+      tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var x = row.scrollLeft + items[0].offsetLeft, best = 0, dist = Infinity;
+        if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) best = items.length - 1;
+        else items.forEach(function (it, i) { var d = Math.abs(it.offsetLeft - x); if (d < dist) { dist = d; best = i; } });
+        mark(best);
+      });
+    }, { passive: true });
+  });
+
   // ------------------------------------------- ManaGEM design-system board
   // Entrance plays once (.ds-seen). Looping demos run only while the board is
   // on screen (.ds-live) and stop when it leaves. Reduced motion gets the

@@ -130,3 +130,149 @@ export const close = (ctx, next, actions = []) => `
       </a>
     </div>
   </footer>`;
+
+// ---------------------------------------------------------------------------
+// Scan-layer components (added for the ManaGEM rewrite; usable by any case).
+// Styles: src/styles/11-case-scan.css. Behaviour: assets/js/main.js.
+
+/** A section that leads with a heading and one takeaway line. tone: '' | 'band' */
+export const scanSec = (id, { label, title, lead = '' }, body, { tone = '' } = {}) => `
+  <section class="cx-sec cx-scan${tone ? ` cx-scan--${tone}` : ''}" id="${id}" aria-labelledby="${id}-h">
+    <div class="wrap">
+      <header class="cx-scan__head" data-reveal>
+        <p class="cx-label">${label}</p>
+        <h2 class="cx-h2" id="${id}-h">${title}</h2>
+        ${lead ? `<p class="cx-lead">${lead}</p>` : ''}
+      </header>
+      <div class="cx-scan__body">${body}</div>
+    </div>
+  </section>`;
+
+/** Case-study hero: H1 across the top, then text and meta beside the visual. */
+export const scanHero = (ctx, { kicker, title, summary, actions = [], facts = [], visual }) => `
+  <header class="cx-header cx-hero" aria-labelledby="cx-title">
+    <div class="wrap">
+      <a class="cx-back" href="${url(ctx, 'index.html#work')}">${icon.arrow}<span>Selected work</span></a>
+      <p class="cx-kicker">${esc(kicker)}</p>
+      <h1 class="cx-title cx-hero__title" id="cx-title" data-fade>${esc(title)}</h1>
+      <div class="cx-hero__grid">
+        <div class="cx-hero__text">
+          <p class="cx-summary">${summary}</p>
+          ${actions.length ? `<div class="cx-actions">${actions.map(action).join('')}</div>` : ''}
+          <dl class="cx-facts cx-hero__facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        </div>
+        <div class="cx-hero__visual">${visual}</div>
+      </div>
+    </div>
+  </header>`;
+
+/** Figures on a dark band. items: [figure, label] */
+export const tiles = (items, heading = 'At a glance') => `
+  <section class="cx-tiles" aria-labelledby="cx-tiles-h">
+    <div class="wrap">
+      <h2 class="cx-label" id="cx-tiles-h">${heading}</h2>
+      <ul class="cx-tiles__grid" role="list">${items.map(([n, l], i) => `<li data-reveal style="--i:${i}"><span class="cx-tiles__n">${n}</span><span class="cx-tiles__l">${l}</span></li>`).join('')}</ul>
+    </div>
+  </section>`;
+
+/** A process chain. stages: string | string[] (parallel options); shared: string[] */
+export const chain = (stages, shared, { label = 'Process', caption = '' } = {}) => `
+  <figure class="cx-chain" data-reveal>
+    <ol class="cx-chain__steps" role="list" aria-label="${esc(label)}">${stages.map((s) => Array.isArray(s)
+      ? `<li class="cx-chain__fork"><span>${s.map(esc).join('</span><span class="cx-chain__or">or</span><span>')}</span></li>`
+      : `<li><span>${esc(s)}</span></li>`).join('')}</ol>
+    <div class="cx-chain__shared"><p>Shared records</p><ul role="list">${shared.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+    ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+  </figure>`;
+
+/** A real table. Below 640px each row becomes a card labelled by the column heads. */
+export const table = (cols, rows, { label = '', cls = '' } = {}) => `
+  <div class="cx-table-wrap${cls ? ` ${cls}` : ''}" data-reveal>
+    <table class="cx-table">
+      ${label ? `<caption class="sr-only">${esc(label)}</caption>` : ''}
+      <thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map((r) => `<tr>${r.map((c, i) => i === 0
+        ? `<th scope="row">${c}</th>`
+        : `<td data-label="${esc(cols[i])}">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+
+/** A numbered list for real sequences, with a bold lead-in. items: [title, text] | text */
+export const numbered = (items, label) => `
+  <ol class="cx-num" role="list"${label ? ` aria-label="${esc(label)}"` : ''}>${items.map((it, i) => `<li data-reveal style="--i:${i}"><span class="cx-num__n" aria-hidden="true">${i + 1}</span><span>${Array.isArray(it) ? `<strong>${it[0]}</strong> ${it[1]}` : it}</span></li>`).join('')}</ol>`;
+
+/** Plain bullets with an optional bold lead-in. */
+export const bullets = (items) => `
+  <ul class="cx-bul" role="list">${items.map((it) => `<li>${Array.isArray(it) ? `<strong>${it[0]}</strong> ${it[1]}` : it}</li>`).join('')}</ul>`;
+
+/**
+ * Three images at one height, revealed left to right. Below 768px the row
+ * scrolls with snap points, labelled tabs and step dots (never a hidden carousel:
+ * every item stays in the page and in the reading order).
+ * items: [{ key, alt, label, cap }]
+ */
+export const triptych = (ctx, id, items, caption = '') => `
+  <figure class="cx-tri" data-tri id="${id}">
+    <div class="cx-tri__tabs" hidden>${items.map((it, i) => `<button type="button" data-tri-go="${i}" aria-controls="${id}-${i}"${i ? '' : ' aria-current="true"'}>${esc(it.label)}</button>`).join('')}</div>
+    <ol class="cx-tri__row" role="list" tabindex="0" aria-label="${esc(caption || 'Three versions side by side')}">${items.map((it, i) => `
+      <li class="cx-tri__item" id="${id}-${i}" data-reveal style="--i:${i}">
+        <p class="cx-tri__label">${esc(it.label)}</p>
+        ${shot(ctx, it.key, it.alt, { cap: it.cap || '', frame: 'tri', sizes: '(min-width: 768px) 360px, 78vw' })}
+      </li>`).join('')}
+    </ol>
+    <div class="cx-tri__dots" aria-hidden="true" hidden>${items.map((_, i) => `<i${i ? '' : ' class="is-on"'}></i>`).join('')}</div>
+    ${caption ? `<figcaption class="cx-tri__cap">${caption}</figcaption>` : ''}
+  </figure>`;
+
+/**
+ * Tabs (role=tablist, arrow keys, 200ms crossfade). Without JavaScript the
+ * tab row stays hidden and every panel shows side by side with its name.
+ * panels: [{ id, label, html }]
+ */
+export const tabs = (id, label, panels, { cls = '' } = {}) => `
+  <div class="cx-tabs${cls ? ` ${cls}` : ''}" data-tabs id="${id}">
+    <div class="cx-tabs__list" role="tablist" aria-label="${esc(label)}" hidden>${panels.map((p, i) => `<button type="button" role="tab" id="${id}-tab-${p.id}" aria-controls="${id}-panel-${p.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(p.label)}</button>`).join('')}</div>
+    <div class="cx-tabs__panels">${panels.map((p, i) => `
+      <div class="cx-tabs__panel${i === 0 ? ' is-on' : ''}" role="tabpanel" id="${id}-panel-${p.id}" aria-labelledby="${id}-tab-${p.id}" tabindex="0">
+        <p class="cx-tabs__name">${esc(p.label)}</p>
+        ${p.html}
+      </div>`).join('')}
+    </div>
+  </div>`;
+
+/**
+ * Before / after toggle: the tabs pattern with two panels of the same crop and
+ * scale. before/after: [key, alt, caption]. Not used until the original
+ * screenshots are cleared for publication.
+ */
+export const beforeAfter = (ctx, id, before, after, { label = 'Choose a version', sizes = '(min-width: 1200px) 1040px, 92vw' } = {}) =>
+  tabs(id, label, [
+    { id: 'before', label: 'Before', html: shot(ctx, before[0], before[1], { cap: before[2] || '', src: 'Original interface · client data redacted', frame: 'browser', sizes }) },
+    { id: 'after', label: 'After', html: shot(ctx, after[0], after[1], { cap: after[2] || '', src: 'Prototype · demo data', frame: 'browser', sizes }) },
+  ], { cls: 'cx-tabs--ba' });
+
+/** A four-step flow with a screen per step. steps: [{ key, alt, title, text }] */
+export const stepper = (ctx, steps, label = 'Steps') => `
+  <ol class="cx-stepper" role="list" aria-label="${esc(label)}">${steps.map((s, i) => `
+    <li data-reveal style="--i:${i}">
+      <p class="cx-stepper__n"><span aria-hidden="true">${pad(i + 1)}</span><strong>${s.title}</strong></p>
+      <p class="cx-stepper__t">${s.text}</p>
+      ${shot(ctx, s.key, s.alt, { frame: 'crop', sizes: '(min-width: 1100px) 300px, (min-width: 768px) 45vw, 92vw' })}
+    </li>`).join('')}
+  </ol>`;
+
+export const callout = (k, text) => `<aside class="cx-callout" data-reveal><p class="cx-callout__k">${k}</p><p>${text}</p></aside>`;
+export const pull = (text) => `<p class="cx-pull" data-reveal>${text}</p>`;
+
+/** A bordered "Next step" panel with chips. */
+export const nextStep = (k, text, chips, after = '') => `
+  <div class="cx-nextstep" data-reveal>
+    <p class="cx-nextstep__k">${k}</p>
+    <p>${text}</p>
+    <ol class="cx-chips" role="list">${chips.map((c) => `<li>${c}</li>`).join('')}</ol>
+    ${after ? `<p>${after}</p>` : ''}
+  </div>`;
+
+/** Lesson cards. items: [title, text] */
+export const lessons = (items) => `
+  <ul class="cx-lessons" role="list">${items.map(([t, d], i) => `<li data-reveal style="--i:${i}"><h3 class="cx-lessons__t">${t}</h3><p>${d}</p></li>`).join('')}</ul>`;

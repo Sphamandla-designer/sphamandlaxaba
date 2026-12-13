@@ -31,7 +31,7 @@ node src/build.mjs
 | The ManaGEM case study's layout and styles | `render()` in `src/content/case-managem.mjs`, `src/styles/04-case-managem.css` |
 | Homepage, About, Contact | `src/pages/*.mjs` |
 | Shared components (buttons, figures, placeholders, header, footer) | `src/layout.mjs`, `src/case.mjs` |
-| Styles and design tokens | `src/styles/01-tokens.css` … `10-system.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
+| Styles and design tokens | `src/styles/01-tokens.css` … `11-case-scan.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
 | Behaviour (image viewer, copy email, case-study motion) | `assets/js/main.js` |
 
 **Adding a case study:** add an entry to `projects.mjs`, create
@@ -87,24 +87,34 @@ existing routes.
 
 ## ManaGEM case study
 
-Two levels of the same story, plus the design-system documentation:
+One case study, plus the design-system documentation:
 
 | Route | Source | Reading |
 | --- | --- | --- |
-| `work/managem/` | `src/content/case-managem.mjs` | Recruiter overview, 2–3 min — hero, at a glance, challenge, approach, four decisions with before/after evidence, Take-On, redesigned interface, status |
-| `work/managem/full/` | `src/content/case-managem-full.mjs` | Full case study, 7–10 min — context, discovery, existing product, navigation, dashboard, invoices, design system, Take-On, technical direction, status and reflection |
+| `work/managem/` | `src/content/case-managem.mjs` | The case study. Copy comes from `docs/managem-case-study.md` (shortened, nothing added). Built so a skim of the hero, At a glance, each heading and takeaway line, the visuals with their captions and the Outcome table tells the whole story |
+| `work/managem/full/` | — | Redirects to `work/managem/` (the full case study was folded in) |
 | `work/managem/design-system/` | `src/content/managem-ds-page.mjs` | The ManaGEM design system: the user created it, the manager approved it and GEMIS adopted it for the product redesign, Take-On and the landing page. Covers foundations, navigation, components, states, data, forms, responsive and accessibility |
 
-Shared components (screenshots, video, before/after compare, status list,
-workflow diagram) live in `src/content/managem-parts.mjs`; styles in
-`src/styles/04-case-managem.css`.
+The case study uses the scan-layer components at the end of `src/content/cs.mjs`
+(`scanHero`, `tiles`, `chain`, `table`, `triptych`, `tabs`, `beforeAfter`,
+`stepper`, `callout`, `nextStep`, `lessons`) with styles in
+`src/styles/11-case-scan.css` and behaviour in the "tabs" and "triptych"
+blocks of `assets/js/main.js`. `beforeAfter()` is ready but unused until the
+original dashboard and invoice screenshots are cleared for publication.
+`src/content/managem-parts.mjs` holds the older shared ManaGEM pieces used by
+the design-system page.
+
+**Prototype.** `prototypes/managem.html` is the round 2 build of the ManaGEM
+repository (`app/tools/build-standalone.cjs` → `app/dist/ManaGEM.html`). The
+`r2-*` images are captured from it with Playwright at 1440×900, device scale 2,
+signed in with "Try the demo" and switching roles with View as.
 
 **Design system.** `src/content/managem-ds.mjs` renders the ManaGEM design
 system as live, animated components using the redesign's own tokens and
 typefaces (Outfit and JetBrains Mono, self-hosted in `assets/fonts/`, OFL).
 Styles are in `src/styles/05-managem-ds.css`; the animation controller is the
 `[data-ds]` block in `assets/js/main.js`. Loops run only while the board is on
-screen, and reduced-motion users see final static states. The full and design-system routes are
+screen, and reduced-motion users see final static states. The design-system route is
 registered in `extraPages` in `src/build.mjs`. Token values in
 `TOKENS`/`TYPE_SCALE`/`RADII`/`SHADOWS` are read from the prototypes' own
 stylesheets. Document only components and states that exist in a prototype.
@@ -117,12 +127,12 @@ section numerals, tilting screens, the navigation scene and the module band.
 The script only writes CSS variables; scrolling stays native. With reduced
 motion or without JavaScript the pages are static and complete.
 
-**Images.** `assets/images/managem/mg-*`, `ds-*` and `to-*` are captured from
+**Images.** `assets/images/managem/r2-*` (round 2), `mg-*` (round 1), `ds-*` and `to-*` are captured from
 the design prototypes (demo data). Take-On captures and `flow-takeon-*` videos
 are recorded with an init script that replaces the real client name with
 "Sample Trading (Pty) Ltd". `nav-original-*` are the only three original-interface
 screenshots approved for publication (the username is cropped out of
-`nav-original-sales`). `legacy-*` files are no longer referenced. **Never commit
+`nav-original-sales`). `legacy-*` files (redacted) are not referenced until cleared. **Never commit
 unredacted originals** — the repository is public.
 
 **Internal files.** `MANAGEM-CLAIMS-LEDGER.md` maps every public claim to its

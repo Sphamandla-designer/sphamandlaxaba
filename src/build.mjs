@@ -22,7 +22,6 @@ import managem from './content/case-managem.mjs';
 import wastemart from './content/case-wastemart.mjs';
 import gemis from './content/case-gemis.mjs';
 import finos from './content/case-finos.mjs';
-import managemFull from './content/case-managem-full.mjs';
 import managemDs from './content/managem-ds-page.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,18 +47,8 @@ const casePages = projects.map((p) => ({
   render: (ctx) => renderCase(ctx, caseContent[p.slug]),
 }));
 
-// The ManaGEM case study has a second, in-depth reading at its own route.
+// The ManaGEM design system has its own page.
 const extraPages = [
-  {
-    path: 'work/managem/full/index.html',
-    page: 'ManaGEM ERP',
-    navKey: 'work',
-    slug: 'managem',
-    title: 'ManaGEM ERP Redesign — Full Product Design Case Study | Sphamandla Xaba',
-    description: 'The full ManaGEM case study: the original interface, the design problem, workflow analysis, detailed design decisions, interface patterns and the AI-assisted Take-On onboarding concept.',
-    bodyClass: 'page-case page-case--managem page-case--full',
-    render: (ctx) => managemFull.render(ctx),
-  },
   {
     path: 'work/managem/design-system/index.html',
     page: 'ManaGEM ERP',
@@ -130,6 +119,8 @@ const legacy = {
   'wastemart-proto.html': 'prototypes/wastemart.html',
   'ManaGem.html': 'prototypes/managem.html',
   'finos.html': 'prototypes/finos.html',
+  // The ManaGEM full case study was folded into work/managem/.
+  'work/managem/full/index.html': 'work/managem/',
 };
 for (const [from, to] of Object.entries(legacy)) {
   const target = /^https?:/.test(to) ? to : '../'.repeat(depthOf(from)) + to;

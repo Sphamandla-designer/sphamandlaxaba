@@ -44,7 +44,7 @@ const NAV = [
 ];
 
 const PROJECTS = [
-  { slug: 'managem', name: 'ManaGEM', type: 'Enterprise resource planning', role: 'UX/UI and product design', text: 'An established ERP, redesigned so complex workflows are clear and consistent. Includes the Take-On onboarding experience and the landing page.' },
+  { slug: 'managem', name: 'ManaGEM', type: 'Enterprise resource planning', role: 'Product Designer (UX/UI)', text: 'ERP redesign: 12 modules reorganised into six groups that follow the job, six role-based views and a design system GEMIS adopted.' },
   { slug: 'wastemart', name: 'WasteMart', type: 'Mobile application', role: 'Product design', text: 'A driver’s working day in one app: jobs, evidence, sign-off and end of day.' },
   { slug: 'gemis', name: 'GEMIS', type: 'Brand and website design', role: 'UI/UX design lead', text: 'A brand identity, design system and corporate website for a South African software company.' },
 ];

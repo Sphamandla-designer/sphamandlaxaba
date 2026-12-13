@@ -1,10 +1,9 @@
-// Shared building blocks for the two ManaGEM case-study pages:
-//   work/managem/       — the quick, recruiter-first case study (case-managem.mjs)
-//   work/managem/full/  — the full case study (case-managem-full.mjs)
+// Older shared ManaGEM building blocks, used by the design-system page and,
+// for a few constants, by the case study (case-managem.mjs).
 //
-// Evidence rules for both pages:
+// Evidence rules:
 //  - Screenshots and flow videos are captured from the two supplied prototypes
-//    (prototypes/managem.html and "ManaGem Take-On (Standalone).html") and show
+//    (prototypes/managem.html and the Take-On prototype) and show
 //    demo / sample data, never client data.
 //  - The opening film is the ManaGEM product film supplied in the repository;
 //    its promotional lines are GEMIS marketing, not results of this project.
@@ -19,7 +18,6 @@ import { esc, url, img, icon } from '../shared.mjs';
 
 export const SRC_CORE = 'Core redesign prototype · demo data';
 export const SRC_TAKEON = 'Take-On prototype · sample data';
-export const TAKEON_FILE = 'ManaGem%20Take-On%20(Standalone).html';
 export const QUICK = 'work/managem/';
 export const FULL = 'work/managem/full/';
 export const DS = 'work/managem/design-system/';
