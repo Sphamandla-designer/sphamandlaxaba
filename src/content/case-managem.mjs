@@ -16,10 +16,11 @@
 import { url, status, todo } from '../layout.mjs';
 import { SRC_TAKEON, DS } from './managem-parts.mjs';
 import {
-  shot, stage, doc, part, prose, textlink, close,
-  scanSec, scanHero, tiles, chain, table, numbered, bullets, triptych, tabs,
+  shot, stage, prose, textlink,
+  chain, table, numbered, bullets, triptych, tabs,
   stepper, callout, pull, nextStep, lessons,
 } from './cs.mjs';
+import { axHero, axGlance, axChapters, axPart, axSec, axClose } from './cs-ax.mjs';
 
 const PROTO = 'prototypes/managem.html';
 const DEMO = 'Prototype · demo data';
@@ -32,7 +33,9 @@ const PARTS = [
   { title: 'The result', items: [['testing', 'Testing'], ['outcome', 'Outcome'], ['learned', 'Reflection']] },
 ];
 const NUM = Object.fromEntries(PARTS.flatMap((p) => p.items).map(([id], i) => [id, i + 1]));
-const sec = (id, head, body, o) => scanSec(id, { ...head, n: NUM[id] }, body, o);
+const sec = (id, head, body) => axSec(id, { ...head, n: NUM[id] }, body);
+// Chapter links on the tabs' row (AX-Channels layout): the main stops of the story.
+const CHAPTERS = [['problem', 'Problem'], ['research', 'Research'], ['navigation', 'Navigation'], ['roles', 'Roles'], ['dashboard', 'Dashboard'], ['money', 'Money'], ['takeon', 'Take-On'], ['outcome', 'Outcome']];
 
 const ROLE_TABLE = [
   ['Owner', 'Everything, including settings and users'],
@@ -62,10 +65,11 @@ export default {
     todo(ctx, 'ManaGEM: confirm that the names and contact details in the prototypes are fictitious', '— e.g. Baobab Properties, Tumelo Masilo and the 555 phone numbers in the round 2 captures, Delta Group in the design-system table, and the Take-On sample records.');
 
     return `
-  <article class="cx cx--scan cx--pro">
-    ${scanHero(ctx, {
+  <article class="cx cx--scan cx--ax">
+    ${axHero(ctx, {
+      crumb: 'ManaGEM',
       kicker: 'ManaGEM · ERP redesign · GEMIS',
-      title: 'Rebuilding a decade-old ERP around the way contractors actually work',
+      title: ['Rebuilding a decade-old ERP', 'around the way contractors actually work.'],
       summary: 'ManaGEM is the enterprise resource planning (ERP) system about 30 businesses use to run every job, from the first enquiry to the final payment. Its navigation had grown to 12 modules, each opening into long lists of pages. I redesigned it in two rounds into six groups that follow the job, gave each role a view of only the work it does, and designed an AI-assisted onboarding flow for new clients.',
       actions: [proto, ds],
       facts: [
@@ -75,10 +79,10 @@ export default {
         ['Timeline', 'September 2026 – November 2026 · two design rounds'],
         ['Status', status('Design approved · in development', 'progress')],
       ],
-      visual: mg(ctx, 'r2-dashboard', 'The round 2 ManaGEM dashboard: a sidebar in six groups, four headline figures each compared with the previous period, a sales summary, monthly performance against targets and current project cards', { frame: 'browser', bar: 'ManaGEM · Dashboard', cap: 'Round 2: six groups that follow the job.', eager: true, sizes: '(min-width: 1100px) 760px, 92vw' }),
+      visual: mg(ctx, 'r2-dashboard', 'The round 2 ManaGEM dashboard: a sidebar in six groups, four headline figures each compared with the previous period, a sales summary, monthly performance against targets and current project cards', { frame: 'browser', bar: 'ManaGEM · Dashboard', cap: 'Round 2: six groups that follow the job.', eager: true, sizes: '(min-width: 1200px) 1100px, 92vw' }),
     })}
 
-    ${tiles([
+    ${axGlance([
       ['12 → 6', 'expanding modules reorganised into groups that follow the job'],
       ['15', 'pages, with none of the original features lost'],
       ['6', 'roles, each with its own navigation and permissions'],
@@ -86,9 +90,9 @@ export default {
       ['Adopted', 'a design system GEMIS uses beyond this product'],
     ])}
 
-    ${doc(PARTS, `
+    ${axChapters(CHAPTERS)}
 
-    ${part('Part 1', 'Why ManaGEM needed a redesign')}
+    ${axPart({ k: 'Part 1', title: ['Why ManaGEM needed', 'a redesign.'], tone: 'paper' }, `
 
     ${sec('context', { label: 'Context', title: 'One system for the whole life of a job', lead: 'ManaGEM began around 2015 as a purchased template and grew one module at a time. Today contractors use it from the first enquiry to the final payment.' },
       `${chain(['Enquiry', 'Quote', ['Site job', 'Factory build'], 'Stock', 'Invoice', 'Payment'], ['Customers', 'Products', 'Staff'], { label: 'The life of a job in ManaGEM', caption: 'Six stages, with customers, products and staff as the shared records underneath.' })}
@@ -138,7 +142,9 @@ export default {
       ], { label: 'Research findings and what each one changed', cls: 'cx-table-wrap--full cx-table-wrap--map' })}
       <p class="cx-method">Clients also asked for clearer invoices and visible feedback when something saves or fails. These calls were short conversations rather than usability tests; moderated sessions are the next step.</p>`)}
 
-    ${part('Part 2', 'What I designed')}
+    `)}
+
+    ${axPart({ k: 'Part 2', title: ['What I', 'designed.'] }, `
 
     ${sec('navigation', { label: 'Navigation', title: 'Two rounds to a sidebar that follows the job', lead: 'Round 1 made everything visible. Round 2 organised it around the job: 15 destinations instead of 24, with none of the original features lost.' },
       `${triptych(ctx, 'nav-tri', [
@@ -275,7 +281,9 @@ export default {
       ${prose('Each record shows where it came from, can be corrected before submission and passes a human check, so a mistake can always be traced. The prototype is complete and in development; processing in the prototype is simulated with sample data.')}
       <p class="cx-method">${SRC_TAKEON}.</p>`)}
 
-    ${part('Part 3', 'Where it stands')}
+    `)}
+
+    ${axPart({ k: 'Part 3', title: ['Where it', 'stands.'], tone: 'paper' }, `
 
     ${sec('testing', { label: 'Testing', title: 'Usability testing with clients is the next step', lead: 'The team’s reviews show the prototype works, but not yet whether new users can find their way.' },
       `${prose('My manager and the developer reviewed each round, and our tester checked navigation, user flows and data synchronisation in the prototype.')}
@@ -294,7 +302,7 @@ export default {
         ['Onboarding', 'Take-On prototype complete'],
         ['Delivery', 'Design approved; core development underway'],
       ], { label: 'Outcome by area', cls: 'cx-table-wrap--compact' })}
-      ${prose('After release, I will track time to find records, overdue follow-ups in My tasks, onboarding time and corrections needed during Take-On, each against the current product.')}`, { tone: 'band' })}
+      ${prose('After release, I will track time to find records, overdue follow-ups in My tasks, onboarding time and corrections needed during Take-On, each against the current product.')}`)}
 
 
     ${sec('learned', { label: 'Reflection', title: 'What I learned' },
@@ -305,7 +313,7 @@ export default {
       ])}`)}
     `)}
 
-    ${close(ctx, next, [proto, contact])}
+    ${axClose(ctx, next, [proto, contact])}
   </article>`;
   },
 };

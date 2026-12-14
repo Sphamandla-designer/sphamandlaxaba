@@ -28,10 +28,10 @@ node src/build.mjs
 | Project titles, status, summaries, roles, “More work” | `src/content/projects.mjs` |
 | Experience, education, tools | `src/content/experience.mjs` |
 | A case study's sections | `src/content/case-managem.mjs`, `case-wastemart.mjs`, `case-gemis.mjs` |
-| The ManaGEM case study's layout and styles | `render()` in `src/content/case-managem.mjs`, `src/styles/04-case-managem.css` |
+| The ManaGEM case study's layout and styles | `render()` in `src/content/case-managem.mjs`, `src/content/cs-ax.mjs`, `src/styles/13-case-ax.css` |
 | Homepage, About, Contact | `src/pages/*.mjs` |
 | Shared components (buttons, figures, placeholders, header, footer) | `src/layout.mjs`, `src/case.mjs` |
-| Styles and design tokens | `src/styles/01-tokens.css` … `12-case-pro.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
+| Styles and design tokens | `src/styles/01-tokens.css` … `13-case-ax.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
 | Behaviour (image viewer, copy email, case-study motion) | `assets/js/main.js` |
 
 **Adding a case study:** add an entry to `projects.mjs`, create
@@ -104,13 +104,19 @@ original dashboard and invoice screenshots are cleared for publication.
 `src/content/managem-parts.mjs` holds the older shared ManaGEM pieces used by
 the design-system page.
 
-The page is laid out as a document (`doc()` and `part()` in `cs.mjs`, styles in
-`src/styles/12-case-pro.css`, scoped to `.cx--pro`): a dark hero and figures
-band, then the case study on a light page with a sticky contents list in three
-parts (a floating strip below 1180px), numbered sections and a takeaway line
-under every heading. One red marks what needs attention: `#d1242f` on light
-and `#ff5a5f` on dark, both above 4.5:1. The direction came from the
-ui-ux-pro-max skill in `.claude/skills/` (Swiss minimalism, one accent).
+The page uses the AX-Channels design system (axchannels.co.za). Its layout
+pieces are in `src/content/cs-ax.mjs` (`axHero`, `axGlance`, `axChapters`,
+`axPart`, `axSec`, `axClose`) and its styles in `src/styles/13-case-ax.css`,
+scoped to `.cx--ax` and to the ManaGEM page's header (not the design-system
+page): an uppercase hero title with the second clause in red, a facts grid,
+the product on a dark mat, At a glance on hairlines, a sticky chapter bar
+(a scrolling row below 1024px), then three parts that alternate a light
+paper panel (`#f4f4f3`), the dark page and paper again. Labels are AX-Channels
+eyebrows ("(Label)" with a red dot), section heads split title and lead in a
+1.5fr/1fr grid, and buttons have 4px corners. One red marks what needs
+attention: `#e0301e` (signal), `#e4402d` for red text on dark and `#a3190d`
+for red text on paper, all above 4.5:1. `doc()`, `part()` and
+`12-case-pro.css` are no longer used by this page.
 
 **Prototype.** `prototypes/managem.html` is the round 2 build of the ManaGEM
 repository (`app/tools/build-standalone.cjs` → `app/dist/ManaGEM.html`). The

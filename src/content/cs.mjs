@@ -24,7 +24,7 @@ export const pad = (n) => String(n).padStart(2, '0');
 export function shot(ctx, key, alt, { cap = '', src = '', sizes = '(min-width: 1200px) 1040px, 92vw', frame = 'plain', eager = false, bar = '' } = {}) {
   const chrome = frame === 'browser' ? `<span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i>${bar ? `<b>${esc(bar)}</b>` : ''}</span>` : '';
   return `<figure class="cx-shot cx-shot--${frame}">
-    <a class="cx-shot__frame zoom" href="${full(ctx, key)}" data-zoom data-caption="${esc(cap || alt)}" aria-label="Enlarge: ${esc(alt)}">${chrome}${img(ctx, key, alt, { sizes, eager })}</a>
+    <a class="cx-shot__frame zoom" href="${full(ctx, key)}" data-zoom data-caption="${esc(cap || alt)}" aria-label="${bar ? `${esc(bar)}. ` : ''}Enlarge: ${esc(alt)}">${chrome}${img(ctx, key, alt, { sizes, eager })}</a>
     ${cap || src ? `<figcaption>${cap ? `<span>${cap}</span>` : '<span></span>'}${src ? `<small>${esc(src)}</small>` : ''}</figcaption>` : ''}
   </figure>`;
 }
