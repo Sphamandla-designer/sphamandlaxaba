@@ -121,8 +121,10 @@ function header(ctx) {
     .join('');
   return `
   <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
   <nav class="tabs" aria-label="Primary"><ul role="list">${links}</ul></nav>
-  <a class="btn btn--primary tabs-cta" href="${url(ctx, 'contact/')}"${ctx.navKey === 'contact' ? ' aria-current="page"' : ''}><span>Contact me</span>${icon.external}</a>`;
+  <a class="btn btn--primary tabs-cta" href="${url(ctx, 'contact/')}"${ctx.navKey === 'contact' ? ' aria-current="page"' : ''}><span>Contact me</span>${icon.external}</a>
+  </header>`;
 }
 
 function footer(ctx) {
