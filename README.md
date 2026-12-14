@@ -99,8 +99,12 @@ The case study uses the scan-layer components at the end of `src/content/cs.mjs`
 (`scanHero`, `tiles`, `chain`, `table`, `triptych`, `tabs`, `beforeAfter`,
 `stepper`, `callout`, `nextStep`, `lessons`) with styles in
 `src/styles/11-case-scan.css` and behaviour in the "tabs" and "triptych"
-blocks of `assets/js/main.js`. `beforeAfter()` is ready but unused until the
-original dashboard and invoice screenshots are cleared for publication.
+blocks of `assets/js/main.js`. Nine original screens sit beside their
+round 2 versions with `compare()` (styles at the end of `13-case-ax.css`):
+Dashboard and Invoices inline, seven more in the Before & after section's page
+picker. The originals are the redacted `legacy-*` images (client name, contact
+details and figures hidden); the matching `r2-*` captures come from the
+prototype as Owner. `beforeAfter()` (a toggle) is unused.
 `src/content/managem-parts.mjs` holds the older shared ManaGEM pieces used by
 the design-system page.
 

@@ -10,9 +10,8 @@ nothing missing is presented as fact. Supply the item, replace the
 - [ ] **ManaGEM: the number of components in the design system** — the Design system section omits the count until it is known.
 - [ ] **ManaGEM: the result of the contrast check** — how many colour pairs failed (including the primary button) before the fix; the Accessibility point stops at "checked against 4.5:1".
 - [ ] **ManaGEM: the cost of the old onboarding** — time per client or rounds of corrections; the Take-On section states the process without a figure.
-- [ ] **ManaGEM: publication clearance for the original dashboard and invoice screenshots** — legacy-dashboard-1600 and legacy-invoices-1600 (redacted). Until cleared, Dashboard and Money show the redesign only; switch on beforeAfter() from cs.mjs once cleared.
 - [ ] **ManaGEM: confirm whether the original client company and its records may be named** — all Take-On captures use "Sample Trading (Pty) Ltd"; the redesign uses generated demo companies.
-- [ ] **ManaGEM: decide on git-history exposure of the unredacted screenshots (commit e0b5bd7) and the deleted root screenshots, public repository** — no history rewrite has been done; it needs explicit authorisation.
+- [ ] **ManaGEM: decide on the unredacted screenshots in the public repository** — the nine “Screenshot 2026-11-21 …png” files uploaded to the repository root (commit e91d9c1) show the client name, customer and supplier contact details and figures; the page uses the redacted legacy-* copies. Removing them from the current files and rewriting git history (also commit e0b5bd7 and the earlier root screenshots) both need explicit authorisation.
 - [ ] **ManaGEM: confirm that the names and contact details in the prototypes are fictitious** — e.g. Baobab Properties, Tumelo Masilo and the 555 phone numbers in the round 2 captures, Delta Group in the design-system table, and the Take-On sample records.
 
 ## WasteMart

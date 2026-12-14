@@ -1298,5 +1298,61 @@
       1600,
       960
     ]
+  },
+  "managem/r2-customers": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-products": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-suppliers": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-purchase-orders": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-receipts": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-warranties": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
+  },
+  "managem/r2-site-jobs": {
+    "w": 1600,
+    "h": 1000,
+    "sizes": [
+      1600,
+      960
+    ]
   }
 }

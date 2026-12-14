@@ -306,3 +306,16 @@ export const doc = (parts, body) => {
 
 /** A part divider inside a document: a short line, never a heading (sections own the h2s). */
 export const part = (k, text) => `<div class="cx-part" data-reveal><p class="cx-part__k">${esc(k)}</p><p class="cx-part__t">${esc(text)}</p></div>`;
+
+/**
+ * Before and after, side by side (stacked on phones). before/after:
+ * [key, alt, caption]. Each image opens in the viewer. caption: one line for the pair.
+ */
+export const compare = (ctx, { before, after, caption = '', beforeSrc = 'Original interface · client details hidden', afterSrc = 'Prototype · demo data' }) => `
+  <figure class="cx-compare" data-reveal>
+    <div class="cx-compare__grid">
+      <div class="cx-compare__side cx-compare__side--before"><p class="cx-compare__tag">Before</p>${shot(ctx, before[0], before[1], { cap: before[2] || '', src: beforeSrc, sizes: '(min-width: 1100px) 560px, 92vw' })}</div>
+      <div class="cx-compare__side cx-compare__side--after"><p class="cx-compare__tag">After</p>${shot(ctx, after[0], after[1], { cap: after[2] || '', src: afterSrc, sizes: '(min-width: 1100px) 560px, 92vw' })}</div>
+    </div>
+    ${caption ? `<figcaption class="cx-compare__cap">${caption}</figcaption>` : ''}
+  </figure>`;

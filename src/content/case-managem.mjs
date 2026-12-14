@@ -7,9 +7,9 @@
 //  - The five usability sessions are the next step, never described as done.
 //  - Screens are the round 2 prototype (prototypes/managem.html, demo data),
 //    the round 1 sidebar, the approved original navigation crops and the
-//    Take-On prototype (sample data). The other original screenshots are not
-//    cleared yet: Dashboard and Money show the redesign only, and beforeAfter()
-//    in cs.mjs is ready for when they are.
+//    Take-On prototype (sample data), and nine original screens (legacy-*,
+//    client names, contact details and figures hidden) beside their round 2
+//    versions: Dashboard and Money inline, the other seven in Before & after.
 // Scan layer: hero, At a glance, every section heading + takeaway line, the
 // visuals with their captions, and the Outcome table tell the whole story.
 
@@ -17,19 +17,21 @@ import { url, status, todo } from '../layout.mjs';
 import { SRC_TAKEON, DS } from './managem-parts.mjs';
 import {
   shot, stage, prose, textlink,
-  chain, table, numbered, bullets, triptych, tabs,
+  chain, table, numbered, bullets, triptych, tabs, compare,
   stepper, callout, pull, nextStep, lessons,
 } from './cs.mjs';
 import { axHero, axGlance, axChapters, axPart, axSec, axClose } from './cs-ax.mjs';
 
 const PROTO = 'prototypes/managem.html';
 const DEMO = 'Prototype · demo data';
+const L = (key) => `managem/legacy-${key}`;
+const R = (key) => `managem/r2-${key}`;
 const mg = (ctx, key, alt, o = {}) => shot(ctx, `managem/${key}`, alt, { src: DEMO, ...o });
 
 // The contents list, in three parts; section numbers run across them.
 const PARTS = [
   { title: 'The problem', items: [['context', 'Context'], ['problem', 'Problem'], ['role', 'My role'], ['research', 'Research']] },
-  { title: 'The design', items: [['navigation', 'Navigation'], ['roles', 'Roles'], ['daily', 'My tasks'], ['dashboard', 'Dashboard'], ['money', 'Money'], ['system', 'Design system'], ['takeon', 'Take-On']] },
+  { title: 'The design', items: [['navigation', 'Navigation'], ['roles', 'Roles'], ['daily', 'My tasks'], ['dashboard', 'Dashboard'], ['money', 'Money'], ['screens', 'Before & after'], ['system', 'Design system'], ['takeon', 'Take-On']] },
   { title: 'The result', items: [['testing', 'Testing'], ['outcome', 'Outcome'], ['learned', 'Reflection']] },
 ];
 const NUM = Object.fromEntries(PARTS.flatMap((p) => p.items).map(([id], i) => [id, i + 1]));
@@ -59,9 +61,8 @@ export default {
     todo(ctx, 'ManaGEM: the number of components in the design system', '— the Design system section omits the count until it is known.');
     todo(ctx, 'ManaGEM: the result of the contrast check', '— how many colour pairs failed (including the primary button) before the fix; the Accessibility point stops at "checked against 4.5:1".');
     todo(ctx, 'ManaGEM: the cost of the old onboarding', '— time per client or rounds of corrections; the Take-On section states the process without a figure.');
-    todo(ctx, 'ManaGEM: publication clearance for the original dashboard and invoice screenshots', '— legacy-dashboard-1600 and legacy-invoices-1600 (redacted). Until cleared, Dashboard and Money show the redesign only; switch on beforeAfter() from cs.mjs once cleared.');
     todo(ctx, 'ManaGEM: confirm whether the original client company and its records may be named', '— all Take-On captures use "Sample Trading (Pty) Ltd"; the redesign uses generated demo companies.');
-    todo(ctx, 'ManaGEM: decide on git-history exposure of the unredacted screenshots (commit e0b5bd7) and the deleted root screenshots, public repository', '— no history rewrite has been done; it needs explicit authorisation.');
+    todo(ctx, 'ManaGEM: decide on the unredacted screenshots in the public repository', '— the nine “Screenshot 2026-11-21 …png” files uploaded to the repository root (commit e91d9c1) show the client name, customer and supplier contact details and figures; the page uses the redacted legacy-* copies. Removing them from the current files and rewriting git history (also commit e0b5bd7 and the earlier root screenshots) both need explicit authorisation.');
     todo(ctx, 'ManaGEM: confirm that the names and contact details in the prototypes are fictitious', '— e.g. Baobab Properties, Tumelo Masilo and the 555 phone numbers in the round 2 captures, Delta Group in the design-system table, and the Take-On sample records.');
 
     return `
@@ -219,7 +220,11 @@ export default {
       </div>`)}
 
     ${sec('dashboard', { label: 'Dashboard', title: 'Dashboard: what is happening, and is it on track', lead: 'The original dashboard showed enquiries, quotes, sales and opportunities with little context. I added what a manager needs to judge them.' },
-      `${stage(mg(ctx, 'r2-dashboard-detail', 'Detail of the round 2 dashboard: four headline figures, each compared with the previous period, above cards for current projects showing status, progress, foreman and due date', { cap: 'Each figure against the previous period, and every live job’s status at a glance.', sizes: wide }))}
+      `${compare(ctx, {
+        before: [L('dashboard'), 'The original dashboard: four figures with coloured period labels, a daily sales chart, and empty panels for open enquiries, inspection reports and monthly performance', 'Four figures with no comparison, a chart and empty panels.'],
+        after: [R('dashboard'), 'The round 2 dashboard: four figures each compared with the previous period, a sales summary, monthly performance against targets and current project cards', 'Each figure against the previous period, then live jobs.'],
+      })}
+      ${stage(mg(ctx, 'r2-dashboard-detail', 'Detail of the round 2 dashboard: four headline figures, each compared with the previous period, above cards for current projects showing status, progress, foreman and due date', { cap: 'Each figure against the previous period, and every live job’s status at a glance.', sizes: wide }))}
       ${bullets([
         'Each figure is compared with the previous period, with the direction marked.',
         'A date picker sets the period for the whole page.',
@@ -236,7 +241,11 @@ export default {
         'The original invoice list was a table of rows. Paid status was a checkbox, Sage was a “Post to Sage” button, and each row carried up to eight action icons.',
         'The only total sat at the bottom of the page, and nothing showed what was overdue.',
       )}
-      ${stage(mg(ctx, 'r2-invoices', 'The round 2 Invoices page: four totals for the period, a line about invoices that failed or are waiting to sync, filter chips, and rows with a status word and a Sage sync state', { frame: 'browser', bar: 'ManaGEM · Invoices', cap: 'From a grid of checkboxes and buttons to totals, statuses and sync state.', sizes: wide }))}
+      ${compare(ctx, {
+        before: [L('invoices'), 'The original invoice list: a paid checkbox, Post to Sage buttons and up to eight action icons on each row, with the only total at the bottom', 'A paid checkbox, Post to Sage buttons and up to eight icons per row.'],
+        after: [R('invoices'), 'The round 2 Invoices page: four totals for the period, a line about invoices that failed or are waiting to sync, filter chips, and rows with a status word and a Sage sync state', 'Totals first, then a status word and sync state on every row.'],
+        caption: 'From a grid of checkboxes and buttons to totals, statuses and sync state.',
+      })}
       ${bullets([
         ['Four totals first:', 'billed, paid, outstanding and overdue for the chosen period.'],
         ['A status word on every row,', 'such as Paid, Unpaid or Overdue, with colour as support rather than the only signal.'],
@@ -247,6 +256,31 @@ export default {
         <div class="cx-pair__text">${prose('Debtors follows the same pattern: total outstanding, overdue and unallocated receipts at the top, then ageing by customer. The redesign works within the existing accounting logic and Sage integration. What it changes is what people see first.')}</div>
         <div class="cx-pair__visual">${mg(ctx, 'r2-debtors', 'The round 2 Debtors page: totals for outstanding, overdue and unallocated receipts, then ageing by customer', { cap: 'Debtors leads with the same totals, then ageing by customer.', sizes: half })}</div>
       </div>`)}
+
+    ${sec('screens', { label: 'Before & after', title: 'Seven more pages, before and after', lead: 'The same pages in the original product and in round 2. Client details in the originals are hidden.' },
+      tabs('ba-tabs', 'Choose a page', [
+        { id: 'customers', label: 'Customers', html: compare(ctx, {
+          before: [L('customers'), 'The original customer list: three Description columns, separate first and last name columns, and edit and delete buttons on every row', 'Three Description columns and two buttons on every row.'],
+          after: [R('customers'), 'The round 2 Customers page: account type and status as labels, a Sage link and primary contact per row, with Contacts and Warranties as tabs', 'Account type and status as labels; contacts and warranties as tabs.'] }) },
+        { id: 'products', label: 'Products', html: compare(ctx, {
+          before: [L('products'), 'The original product list: more columns than fit on screen, most of them codes, prices and checkboxes', 'More columns than fit on screen, most of them checkboxes.'],
+          after: [R('products'), 'The round 2 Products page: variations, components, kits, price changes and Sage sync as tabs above one product list', 'Variations, components, kits and price changes as tabs on one page.'] }) },
+        { id: 'jobs', label: 'Site jobs', html: compare(ctx, {
+          before: [L('projects'), 'The original projects report: sixteen columns per job, with budget and actual cost and profit side by side', 'Sixteen columns per job.'],
+          after: [R('site-jobs'), 'The round 2 Site jobs page: each job with its customer, area, foreman, dates and progress, with pending, closed and deleted jobs as tabs', 'Foreman, dates and progress; pending, closed and deleted are tabs.'] }) },
+        { id: 'suppliers', label: 'Suppliers', html: compare(ctx, {
+          before: [L('suppliers'), 'The original supplier list: name, contact person, phone numbers and email, with edit and delete buttons on every row', 'Contact details, with two buttons on every row.'],
+          after: [R('suppliers'), 'The round 2 Suppliers page under Inventory: contact, terms, balance and status for each supplier', 'Terms, balance and status beside the contact, under Inventory.'] }) },
+        { id: 'pos', label: 'Purchase orders', html: compare(ctx, {
+          before: [L('purchase-orders'), 'The original purchase order list: totals, VAT and dates, a one-letter Sent column and five buttons per row', 'A one-letter Sent column and five buttons per row.'],
+          after: [R('purchase-orders'), 'The round 2 Purchase Orders page: each order with its supplier, store, items, total and a status word: open, received, partial or cancelled', 'A status word on every order.'] }) },
+        { id: 'receipts', label: 'Receipts', html: compare(ctx, {
+          before: [L('receipts'), 'The original Sage receipts page: a search form with update buttons, then a list of receipts with totals and unallocated amounts', 'A search form first, then the list.'],
+          after: [R('receipts'), 'The round 2 Customer Receipts page: totals for outstanding, overdue and unallocated receipts and statements sent, then the receipts list', 'The totals first, then the list.'] }) },
+        { id: 'warranties', label: 'Warranties', html: compare(ctx, {
+          before: [L('warranties'), 'The original warranty list: start, end and maintenance as plain text', 'Start, end and maintenance as plain text.'],
+          after: [R('warranties'), 'The round 2 Warranties page: totals for active warranties and maintenance due, overdue and expired, then a maintenance status on every warranty', 'Totals for what is due, and a status on every warranty.'] }) },
+      ], { cls: 'cx-tabs--compare' }))}
 
     ${sec('system', { label: 'Design system', title: 'A design system GEMIS adopted', lead: 'Every screen follows the same rules, and the developer builds from components rather than one-off screens.' },
       `${prose('Each module had been built at a different time and looked like it. My manager approved the system and GEMIS adopted it. It now underpins the product, Take-On and the ManaGEM marketing site.')}
