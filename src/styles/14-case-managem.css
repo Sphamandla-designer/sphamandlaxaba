@@ -187,13 +187,6 @@
 /* The chapter bar overlaps the next block by its own height (13-case-ax.css) */
 .mgc .ax-chapters + .mgc-sec { padding-top: calc(clamp(72px, 9vw, 144px) + 64px); }
 
-/* ---------------------------------------------------------------- the designer
-   Full content width, between My role and Research. */
-.mgc .mgc-photo { padding-top: clamp(56px, 7vw, 112px); }
-.mgc .mgc-photo__fig { margin: 0; }
-.mgc .mgc-photo__fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--cx-r, 6px); background: #2a2622; }
-.mgc .mgc-photo__fig figcaption { margin-top: 14px; font: 400 0.875rem/1.5 var(--font); color: var(--body); }
-
 /* ---------------------------------------------------------------- system map
    The life of a job (eight stages) over the information architecture (six
    groups, Settings, three records). Pick a stage to light up where it is

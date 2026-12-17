@@ -8,7 +8,7 @@
 //    round 1 sidebar, the original navigation crop, one redacted original screen
 //    (legacy-invoices: client details hidden) and the Take-On prototype (sample data).
 //  - The laptop is a CSS frame around a real capture, never a rendered mockup.
-// Order: hero, overview, my role, photo, research, the structure, system map, approach, before and
+// Order: hero, overview, my role, research, the structure, system map, approach, before and
 // after, five decisions, design system, where it stands, next case study.
 // Styles: src/styles/13-case-ax.css (shared AX layer) and 14-case-managem.css.
 
@@ -58,22 +58,6 @@ const film = (ctx) => {
           <button class="mgc-film__toggle" type="button" data-video-toggle data-video-label aria-label="Play video" hidden>Play</button>
         </figcaption>
       </figure>`;
-};
-
-/** The designer, between My role and Research. A 3:2 crop of the uploaded photo
- *  ("Spha Xaba.jpg", 720×960); the 1080 and 1440 files are resampled from it. */
-const photo = (ctx) => {
-  const f = (w) => url(ctx, `assets/images/managem/designer-${w}.webp`);
-  return `
-  <section class="mgc-photo" aria-label="The designer">
-    <div class="wrap">
-      <figure class="mgc-photo__fig" data-reveal>
-        <img src="${f(1080)}" srcset="${f(720)} 720w, ${f(1080)} 1080w, ${f(1440)} 1440w" sizes="(min-width: 1280px) 1212px, calc(100vw - 32px)" width="1440" height="960" loading="lazy" decoding="async"
-             alt="Sphamandla Xaba in a black beanie and grey T-shirt, sitting at a laptop">
-        <figcaption>Sphamandla Xaba, product designer (UX/UI) on ManaGEM.</figcaption>
-      </figure>
-    </div>
-  </section>`;
 };
 
 /* The whole system, from the round 2 prototype's own data (prototypes/managem.html:
@@ -257,8 +241,6 @@ export default {
           <p class="mgc-aside">The team first planned to build the new interface in Power BI. Once I set out what the design needed (drawers, a collapsible sidebar, live filters, multi-step forms), they chose a custom frontend instead.</p>
         </div>
       </div>`)}
-
-    ${photo(ctx)}
 
     ${block('research', { label: 'Research', title: ['What clients told me,', 'and what it changed.'], lead: 'Phone calls with six existing clients, plus past complaints and a product audit with the manager and developer. Short conversations, not usability tests.', tone: 'paper' }, `
       ${table(['Finding', 'The problem for users', 'What I designed', 'How we’ll know'], [
