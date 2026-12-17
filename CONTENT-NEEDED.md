@@ -8,11 +8,10 @@ nothing missing is presented as fact. Supply the item, replace the
 ## ManaGEM ERP
 
 - [ ] **ManaGEM: the number of components in the design system** — the Design system section omits the count until it is known.
-- [ ] **ManaGEM: the result of the contrast check** — how many colour pairs failed (including the primary button) before the fix; the Accessibility point stops at "checked against 4.5:1".
-- [ ] **ManaGEM: the cost of the old onboarding** — time per client or rounds of corrections; the Take-On section states the process without a figure.
-- [ ] **ManaGEM: confirm whether the original client company and its records may be named** — all Take-On captures use "Sample Trading (Pty) Ltd"; the redesign uses generated demo companies.
-- [ ] **ManaGEM: decide on the unredacted screenshots in the public repository** — the nine “Screenshot 2026-11-21 …png” files uploaded to the repository root (commit e91d9c1) show the client name, customer and supplier contact details and figures; the page uses the redacted legacy-* copies. Removing them from the current files and rewriting git history (also commit e0b5bd7 and the earlier root screenshots) both need explicit authorisation.
-- [ ] **ManaGEM: confirm that the names and contact details in the prototypes are fictitious** — e.g. Baobab Properties, Tumelo Masilo and the 555 phone numbers in the round 2 captures, Delta Group in the design-system table, and the Take-On sample records.
+- [ ] **ManaGEM: the result of the contrast check** — how many colour pairs failed before the fix; the page says only that every pair is checked against 4.5:1.
+- [ ] **ManaGEM: the results of the five moderated usability sessions** — Where it stands lists them as not done yet until they have run.
+- [ ] **ManaGEM: decide on the unredacted screenshots in git history** — the nine “Screenshot 2026-11-21 …png” files (commit e91d9c1, removed from the current files in 31912a1) show the client name, contact details and figures; the page uses the redacted legacy-* copies. Rewriting git history needs explicit authorisation.
+- [ ] **ManaGEM: confirm that the names and contact details in the prototypes are fictitious** — e.g. Baobab Properties, Tumelo Masilo and the 555 phone numbers in the round 2 captures, and the Take-On sample records.
 
 ## WasteMart
 

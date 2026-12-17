@@ -28,10 +28,10 @@ node src/build.mjs
 | Project titles, status, summaries, roles, “More work” | `src/content/projects.mjs` |
 | Experience, education, tools | `src/content/experience.mjs` |
 | A case study's sections | `src/content/case-managem.mjs`, `case-wastemart.mjs`, `case-gemis.mjs` |
-| The ManaGEM case study's layout and styles | `render()` in `src/content/case-managem.mjs`, `src/content/cs-ax.mjs`, `src/styles/13-case-ax.css` |
+| The ManaGEM case study's layout and styles | `render()` in `src/content/case-managem.mjs` (the concise page, laid out from `ManaGEM case study preview (1).jpg`), `src/content/cs-ax.mjs`, `src/styles/13-case-ax.css` and `14-case-managem.css` |
 | Homepage, About, Contact | `src/pages/*.mjs` |
 | Shared components (buttons, figures, placeholders, header, footer) | `src/layout.mjs`, `src/case.mjs` |
-| Styles and design tokens | `src/styles/01-tokens.css` … `13-case-ax.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
+| Styles and design tokens | `src/styles/01-tokens.css` … `14-case-managem.css` (built into `assets/css/site.css`); the homepage's system is applied site-wide in `10-system.css` |
 | Behaviour (image viewer, copy email, case-study motion) | `assets/js/main.js` |
 
 **Adding a case study:** add an entry to `projects.mjs`, create
