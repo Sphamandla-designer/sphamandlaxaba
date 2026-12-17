@@ -267,6 +267,23 @@
     });
   });
 
+  // ------------------------- ManaGEM before / after switch (case-managem.mjs)
+  // Side by side, before only or after only; the comparison table follows.
+  // Without JavaScript the switch stays hidden and both sides show.
+  document.querySelectorAll('[data-ba]').forEach(function (box) {
+    var sw = box.querySelector('.mgc-ba__switch');
+    var scope = box.closest('section') || box;
+    if (!sw) return;
+    sw.hidden = false;
+    sw.querySelectorAll('[data-ba-show]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var view = btn.getAttribute('data-ba-show');
+        if (view === 'both') scope.removeAttribute('data-view'); else scope.setAttribute('data-view', view);
+        sw.querySelectorAll('[data-ba-show]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      });
+    });
+  });
+
   // ------------------------------------------------------ tabs (cs.mjs)
   // role=tablist with arrow keys, Home and End. Without this script the tab
   // row stays hidden and every panel shows side by side.
