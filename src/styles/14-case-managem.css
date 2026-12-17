@@ -186,3 +186,82 @@
 
 /* The chapter bar overlaps the next block by its own height (13-case-ax.css) */
 .mgc .ax-chapters + .mgc-sec { padding-top: calc(clamp(72px, 9vw, 144px) + 64px); }
+
+/* ---------------------------------------------------------------- the designer
+   Full content width, between My role and Research. */
+.mgc .mgc-photo { padding-top: clamp(56px, 7vw, 112px); }
+.mgc .mgc-photo__fig { margin: 0; }
+.mgc .mgc-photo__fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--cx-r, 6px); background: #2a2622; }
+.mgc .mgc-photo__fig figcaption { margin-top: 14px; font: 400 0.875rem/1.5 var(--font); color: var(--body); }
+
+/* ---------------------------------------------------------------- system map
+   The life of a job (eight stages) over the information architecture (six
+   groups, Settings, three records). Pick a stage to light up where it is
+   worked; pick a role to fade what that role does not get. Static and complete
+   without JS: the role bar stays hidden and nothing is faded. */
+.mgc .mgc-map { display: grid; gap: clamp(40px, 5vw, 64px); }
+.mgc .mgc-map__k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 18px; font: 500 1.0625rem/1.3 var(--font); color: var(--text); }
+.mgc .mgc-map__k span { font-weight: 400; font-size: 0.875rem; color: var(--body); }
+.mgc .mgc-map__bar { display: grid; gap: 14px; padding: 18px; border-radius: var(--cx-r, 6px); background: var(--card); }
+.mgc .mgc-map__bar[hidden] { display: none; }
+.mgc .mgc-map__roles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mgc .mgc-map__lbl { margin-right: 8px; font: 400 0.875rem/1 var(--font); color: var(--body); }
+.mgc .mgc-map__roles button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px var(--rule2); color: var(--text); font: 500 0.875rem/1 var(--font); cursor: pointer; }
+.mgc .mgc-map__roles button:hover { box-shadow: inset 0 0 0 1px var(--text); }
+.mgc .mgc-map__roles button[aria-pressed='true'] { background: var(--text); box-shadow: none; color: #0e0e0f; }
+.mgc .mgc-map__blurb { margin: 0; max-width: 60ch; font: 400 0.9375rem/1.5 var(--font); color: var(--body); }
+
+.mgc .mgc-flow { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
+.mgc .mgc-flow::before { content: ''; position: absolute; left: 22px; right: 22px; top: 21px; height: 1px; background: var(--rule2); }
+.mgc .mgc-flow__st { position: relative; display: grid; align-content: start; gap: 10px; padding-right: 14px; }
+.mgc .mgc-flow__st.is-phase { padding-left: 14px; border-left: 1px dashed var(--rule2); }
+.mgc .mgc-flow__btn { display: grid; justify-items: start; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: 6px; }
+.mgc .mgc-flow__n { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #18181a; box-shadow: inset 0 0 0 1px var(--rule2); font: 600 0.875rem/1 var(--font); color: var(--text); font-variant-numeric: tabular-nums; transition: background 160ms ease, box-shadow 160ms ease; }
+.mgc .mgc-flow__st--money .mgc-flow__n { box-shadow: inset 0 0 0 1px var(--text); }
+.mgc .mgc-flow__name { font: 500 1.0625rem/1.2 var(--font); color: var(--text); }
+.mgc .mgc-flow__ph { font: 400 0.75rem/1 var(--font); color: var(--body); }
+.mgc .mgc-flow__d { margin: 0; font: 400 0.8125rem/1.5 var(--font); color: var(--body); }
+.mgc .mgc-flow__btn:hover .mgc-flow__n { box-shadow: inset 0 0 0 1.5px var(--text); }
+.mgc .mgc-flow__btn:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.mgc .mgc-flow__btn[aria-pressed='true'] .mgc-flow__n { background: var(--signal); box-shadow: none; color: #fff; }
+.mgc .mgc-flow__btn[aria-pressed='true'] .mgc-flow__name { color: var(--signal-text); }
+.mgc .mgc-flow__exit { margin: 18px 0 0; font: 400 0.8125rem/1.5 var(--font); color: var(--body); }
+.mgc .mgc-map__live { min-height: 1.5em; margin: 10px 0 0; font: 500 0.9375rem/1.5 var(--font); color: var(--text); }
+
+.mgc .mgc-ia { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.mgc .mgc-ia__g { display: grid; align-content: start; gap: 6px; padding: 14px 10px 10px; border-radius: var(--cx-r, 6px); background: var(--card); }
+.mgc .mgc-ia__g--set { background: transparent; box-shadow: inset 0 0 0 1px var(--rule2); }
+.mgc .mgc-ia__h { display: flex; align-items: baseline; gap: 8px; margin: 0 4px 6px; font: 500 1rem/1.2 var(--font); color: var(--text); }
+.mgc .mgc-ia__h span { font: 400 0.75rem/1 var(--font); color: var(--body); font-variant-numeric: tabular-nums; }
+.mgc .mgc-ia ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.mgc .mgc-ia__p { display: grid; gap: 8px; padding: 10px; border-radius: 4px; background: #0e0e0f; box-shadow: inset 0 0 0 1px var(--rule); transition: opacity 200ms ease, box-shadow 160ms ease; }
+.mgc .mgc-ia__name { font: 500 0.875rem/1.25 var(--font); color: var(--text); overflow-wrap: anywhere; }
+.mgc .mgc-ia__acc { display: flex; gap: 3px; }
+.mgc .mgc-ia__acc i, .mgc .mgc-ia__legend i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; background: var(--rule); color: var(--body); font: 600 0.625rem/1 var(--font); font-style: normal; }
+.mgc .mgc-ia__acc i.is-on, .mgc .mgc-ia__legend i { background: #2b2b2e; color: var(--text); }
+.mgc .mgc-ia__acc i.is-off { opacity: 0.35; }
+.mgc .mgc-ia__rec { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.mgc .mgc-ia__rec b { flex-basis: 100%; margin-bottom: 2px; font: 500 0.75rem/1.3 var(--font); color: var(--text); }
+.mgc .mgc-ia__rec em { padding: 3px 6px; border-radius: 3px; background: #1d1d20; font: 400 0.6875rem/1.2 var(--font); font-style: normal; color: var(--body); }
+.mgc .mgc-ia__rec em.is-on { background: var(--signal); color: #fff; }
+.mgc .mgc-ia__p.is-hit { box-shadow: inset 0 0 0 2px var(--signal); }
+.mgc .mgc-ia__p.is-out { background: transparent; box-shadow: none; outline: 1px dashed var(--rule2); outline-offset: -1px; }
+.mgc .mgc-ia__p.is-out .mgc-ia__name { color: #8e8e93; text-decoration: line-through; }
+.mgc .mgc-ia__p.is-out .mgc-ia__acc { opacity: 0.3; }
+.mgc .mgc-ia__p.is-out .mgc-ia__rec b, .mgc .mgc-ia__p.is-out .mgc-ia__rec em { color: #8e8e93; }
+.mgc .mgc-ia__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 16px 0 0; font: 400 0.8125rem/1.4 var(--font); color: var(--body); }
+.mgc .mgc-ia__legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 1199px) { .mgc .mgc-ia { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  .mgc .mgc-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 28px; }
+  .mgc .mgc-flow::before { display: none; }
+  .mgc .mgc-flow__st.is-phase { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 699px) {
+  .mgc .mgc-ia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mgc .mgc-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mgc .mgc-map__bar { padding: 14px; }
+  .mgc .mgc-map__lbl { flex-basis: 100%; margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .mgc .mgc-ia__p, .mgc .mgc-flow__n { transition: none; } }

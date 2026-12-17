@@ -62,7 +62,7 @@
 
     
   <nav class="cx-toc ax-chapters" aria-label="Case study sections" data-chapters>
-    <div class="wrap" data-toc-scroll><ol role="list"><li><a href="#overview">Overview</a></li><li><a href="#role">My role</a></li><li><a href="#research">Research</a></li><li><a href="#structure">Structure</a></li><li><a href="#before-after">Before & after</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#system">Design system</a></li><li><a href="#status">Where it stands</a></li></ol></div>
+    <div class="wrap" data-toc-scroll><ol role="list"><li><a href="#overview">Overview</a></li><li><a href="#role">My role</a></li><li><a href="#research">Research</a></li><li><a href="#structure">Structure</a></li><li><a href="#map">System map</a></li><li><a href="#before-after">Before & after</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#system">Design system</a></li><li><a href="#status">Where it stands</a></li></ol></div>
     <span class="cx-toc__bar" data-progress aria-hidden="true"></span>
   </nav>
 
@@ -106,6 +106,17 @@
   </section>
 
     
+  <section class="mgc-photo" aria-label="The designer">
+    <div class="wrap">
+      <figure class="mgc-photo__fig" data-reveal>
+        <img src="../../assets/images/managem/designer-1080.webp" srcset="../../assets/images/managem/designer-720.webp 720w, ../../assets/images/managem/designer-1080.webp 1080w, ../../assets/images/managem/designer-1440.webp 1440w" sizes="(min-width: 1280px) 1212px, calc(100vw - 32px)" width="1440" height="960" loading="lazy" decoding="async"
+             alt="Sphamandla Xaba in a black beanie and grey T-shirt, sitting at a laptop">
+        <figcaption>Sphamandla Xaba, product designer (UX/UI) on ManaGEM.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+    
   <section class="mgc-sec mgc-sec--paper ax-part ax-part--paper paper" id="research" aria-labelledby="research-h">
     <div class="wrap">
       <header class="mgc-head mgc-head--lead" data-reveal>
@@ -136,6 +147,239 @@
       </header>
       
       <ol class="mgc-groups" role="list" aria-label="The six navigation groups"><li data-reveal style="--i:0"><span class="mgc-groups__n">01</span><strong>Home</strong><span>Dashboard and My tasks, for everyone.</span></li><li data-reveal style="--i:1"><span class="mgc-groups__n">02</span><strong>Sell</strong><span>Enquiries, quotes and customers.</span></li><li data-reveal style="--i:2"><span class="mgc-groups__n">03</span><strong>Deliver</strong><span>Site jobs, factory builds, schedule and inspections.</span></li><li data-reveal style="--i:3"><span class="mgc-groups__n">04</span><strong>Stock</strong><span>Products and inventory.</span></li><li data-reveal style="--i:4"><span class="mgc-groups__n">05</span><strong>Money</strong><span>Invoices and debtors, synced with Sage.</span></li><li data-reveal style="--i:5"><span class="mgc-groups__n">06</span><strong>Insights</strong><span>Reports and targets.</span></li></ol>
+    </div>
+  </section>
+
+    
+  <section class="mgc-sec mgc-sec--dark" id="map" aria-labelledby="map-h">
+    <div class="wrap">
+      <header class="mgc-head mgc-head--lead" data-reveal>
+        <p class="ax-eyebrow">System map</p>
+        <h2 class="mgc-t" id="map-h">The whole system, <i>one job at a time.</i></h2>
+        <p class="mgc-lead">Every page and record in round 2, and the stages a job moves through. Pick a stage to see where it is worked, or a role to see what that person gets.</p>
+      </header>
+      
+      <div class="mgc-map" data-sysmap>
+        <div class="mgc-map__bar" hidden>
+          <div class="mgc-map__roles" role="group" aria-label="See the system as">
+            <span class="mgc-map__lbl" aria-hidden="true">See it as</span>
+            <button type="button" data-role="0" data-blurb="Runs the business. Everything, including settings and users." aria-pressed="true">Owner</button><button type="button" data-role="1" data-blurb="Leads sales: enquiries, quotes, customers, targets. Sees delivery and money read-only." aria-pressed="false">Sales manager</button><button type="button" data-role="2" data-blurb="Works enquiries, quotes and customers. No cost or margin, no invoices or debtors." aria-pressed="false">Sales rep</button><button type="button" data-role="3" data-blurb="Foremen: site jobs, the schedule, inspections and stock on site." aria-pressed="false">Operations</button><button type="button" data-role="4" data-blurb="Bookkeeper: invoices, debtors, the accounting sync, and prices." aria-pressed="false">Finance</button><button type="button" data-role="5" data-blurb="Factory lead: builds, inventory and the products they make." aria-pressed="false">Factory</button>
+          </div>
+          <p class="mgc-map__blurb" data-role-blurb>Runs the business. Everything, including settings and users.</p>
+        </div>
+
+        <div class="mgc-map__flow">
+          <p class="mgc-map__k">The life of a job</p>
+          <ol class="mgc-flow" role="list">
+            <li class="mgc-flow__st mgc-flow__st--pipeline">
+              <button type="button" class="mgc-flow__btn" data-stage="0" data-page="enquiries" data-tab="Overview" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">1</span>
+                <span class="mgc-flow__name">Enquiry</span>
+                <span class="mgc-flow__ph">Pipeline</span>
+              </button>
+              <p class="mgc-flow__d">A lead comes in. From here, every stage sits on one job record.</p>
+            </li>
+            <li class="mgc-flow__st mgc-flow__st--pipeline">
+              <button type="button" class="mgc-flow__btn" data-stage="1" data-page="inspections" data-tab="Inspections" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">2</span>
+                <span class="mgc-flow__name">Inspection</span>
+                <span class="mgc-flow__ph">Pipeline</span>
+              </button>
+              <p class="mgc-flow__d">Someone visits the site and records what the work needs.</p>
+            </li>
+            <li class="mgc-flow__st mgc-flow__st--pipeline">
+              <button type="button" class="mgc-flow__btn" data-stage="2" data-page="quotes" data-tab="Quote" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">3</span>
+                <span class="mgc-flow__name">Quote</span>
+                <span class="mgc-flow__ph">Pipeline</span>
+              </button>
+              <p class="mgc-flow__d">The quote is drafted, versioned and sent.</p>
+            </li>
+            <li class="mgc-flow__st mgc-flow__st--pipeline">
+              <button type="button" class="mgc-flow__btn" data-stage="3" data-page="quotes" data-tab="Quote" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">4</span>
+                <span class="mgc-flow__name">Accepted</span>
+                <span class="mgc-flow__ph">Pipeline</span>
+              </button>
+              <p class="mgc-flow__d">The customer accepts the quote, and the work is ready to book.</p>
+            </li>
+            <li class="mgc-flow__st mgc-flow__st--delivery is-phase">
+              <button type="button" class="mgc-flow__btn" data-stage="4" data-page="schedule" data-tab="Schedule &amp; progress" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">5</span>
+                <span class="mgc-flow__name">Scheduled</span>
+                <span class="mgc-flow__ph">Delivery</span>
+              </button>
+              <p class="mgc-flow__d">The team and dates are booked.</p>
+            </li>
+            <li class="mgc-flow__st mgc-flow__st--delivery">
+              <button type="button" class="mgc-flow__btn" data-stage="5" data-page="site-jobs" data-tab="Schedule &amp; progress" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">6</span>
+                <span class="mgc-flow__name">Completed</span>
+                <span class="mgc-flow__ph">Delivery</span>
+              </button>
+              <p class="mgc-flow__d">The work on site is signed off as done.</p>
+            </li>
+            <li class="mgc-flow__st mgc-flow__st--money is-phase">
+              <button type="button" class="mgc-flow__btn" data-stage="6" data-page="invoices" data-tab="Invoices &amp; payments" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">7</span>
+                <span class="mgc-flow__name">Invoiced</span>
+                <span class="mgc-flow__ph">Money</span>
+              </button>
+              <p class="mgc-flow__d">The invoice is raised and synced with Sage.</p>
+            </li>
+            <li class="mgc-flow__st mgc-flow__st--money">
+              <button type="button" class="mgc-flow__btn" data-stage="7" data-page="invoices" data-tab="Invoices &amp; payments" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">8</span>
+                <span class="mgc-flow__name">Paid</span>
+                <span class="mgc-flow__ph">Money</span>
+              </button>
+              <p class="mgc-flow__d">Payment is recorded. Anything late shows in Debtors.</p>
+            </li>
+          </ol>
+          <p class="mgc-flow__exit">Any open job can leave the flow as lost or cancelled.</p>
+          <p class="mgc-map__live" data-map-live aria-live="polite"></p>
+        </div>
+
+        <div class="mgc-map__ia">
+          <p class="mgc-map__k">Where it lives <span data-map-count>15 pages in six groups, plus Settings</span></p>
+          <div class="mgc-ia">
+            <section class="mgc-ia__g" aria-label="Home">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">01</span>Home</h3>
+              <ul role="list"><li class="mgc-ia__p" data-ia="dashboard" data-acc="vcea,v,v,v,v,v">
+                  <span class="mgc-ia__name">Dashboard</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="tasks" data-acc="vcea,v,v,v,v,v">
+                  <span class="mgc-ia__name">My tasks</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li></ul>
+            </section>
+            <section class="mgc-ia__g" aria-label="Sell">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">02</span>Sell</h3>
+              <ul role="list"><li class="mgc-ia__p" data-ia="enquiries" data-acc="vcea,vcea,vce,v,v,">
+                  <span class="mgc-ia__name">Enquiries</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="quotes" data-acc="vcea,vcea,vce,,v,">
+                  <span class="mgc-ia__name">Quotes</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="customers" data-acc="vcea,vce,vce,v,ve,">
+                  <span class="mgc-ia__name">Customers</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  <span class="mgc-ia__rec"><b>Customer record</b><em data-tab="Overview">Overview</em><em data-tab="Jobs">Jobs</em><em data-tab="Quotes">Quotes</em><em data-tab="Invoices">Invoices</em><em data-tab="Contacts">Contacts</em><em data-tab="Warranties">Warranties</em><em data-tab="Activity">Activity</em></span>
+                </li></ul>
+            </section>
+            <section class="mgc-ia__g" aria-label="Deliver">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">03</span>Deliver</h3>
+              <ul role="list"><li class="mgc-ia__p" data-ia="site-jobs" data-acc="vcea,vc,v,vcea,v,v">
+                  <span class="mgc-ia__name">Site jobs</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  <span class="mgc-ia__rec"><b>Job record</b><em data-tab="Overview">Overview</em><em data-tab="Quote">Quote</em><em data-tab="Inspections">Inspections</em><em data-tab="Schedule &amp; progress">Schedule &amp; progress</em><em data-tab="Stock &amp; costs">Stock &amp; costs</em><em data-tab="Invoices &amp; payments">Invoices &amp; payments</em><em data-tab="Warranty">Warranty</em><em data-tab="Documents">Documents</em><em data-tab="Activity">Activity</em></span>
+                </li><li class="mgc-ia__p" data-ia="factory-builds" data-acc="vcea,v,,v,v,vcea">
+                  <span class="mgc-ia__name">Factory builds</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="schedule" data-acc="vcea,v,v,vcea,,v">
+                  <span class="mgc-ia__name">Schedule</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="inspections" data-acc="vcea,v,v,vcea,,">
+                  <span class="mgc-ia__name">Inspections</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li></ul>
+            </section>
+            <section class="mgc-ia__g" aria-label="Stock">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">04</span>Stock</h3>
+              <ul role="list"><li class="mgc-ia__p" data-ia="products" data-acc="vcea,v,v,v,v,vce">
+                  <span class="mgc-ia__name">Products</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  <span class="mgc-ia__rec"><b>Product record</b><em data-tab="Overview">Overview</em><em data-tab="Pricing">Pricing</em><em data-tab="Stock">Stock</em><em data-tab="Usage">Usage</em></span>
+                </li><li class="mgc-ia__p" data-ia="inventory" data-acc="vcea,,,vce,v,vcea">
+                  <span class="mgc-ia__name">Inventory</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li></ul>
+            </section>
+            <section class="mgc-ia__g" aria-label="Money">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">05</span>Money</h3>
+              <ul role="list"><li class="mgc-ia__p" data-ia="invoices" data-acc="vcea,v,,,vcea,">
+                  <span class="mgc-ia__name">Invoices</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="debtors" data-acc="vcea,v,,,vcea,">
+                  <span class="mgc-ia__name">Debtors</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li></ul>
+            </section>
+            <section class="mgc-ia__g" aria-label="Insights">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">06</span>Insights</h3>
+              <ul role="list"><li class="mgc-ia__p" data-ia="reports" data-acc="vcea,v,v,v,v,v">
+                  <span class="mgc-ia__name">Reports</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="targets" data-acc="vcea,vcea,v,,v,">
+                  <span class="mgc-ia__name">Targets</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li></ul>
+            </section>
+            <section class="mgc-ia__g mgc-ia__g--set" aria-label="Settings">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">⚙</span>Settings</h3>
+              <ul role="list"><li class="mgc-ia__p" data-ia="s-company" data-acc="vcea,,,,v,">
+                  <span class="mgc-ia__name">Company</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="s-users" data-acc="vcea,,,,,">
+                  <span class="mgc-ia__name">Users &amp; roles</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="s-team" data-acc="vcea,v,,v,v,">
+                  <span class="mgc-ia__name">Team</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="s-master" data-acc="vcea,vce,,,ve,">
+                  <span class="mgc-ia__name">Master data</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="s-templates" data-acc="vcea,vce,v,,,">
+                  <span class="mgc-ia__name">Quote templates</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li><li class="mgc-ia__p" data-ia="s-integrations" data-acc="vcea,,,,ve,">
+                  <span class="mgc-ia__name">Integrations</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  
+                </li></ul>
+            </section>
+          </div>
+          <p class="mgc-ia__legend"><span><i>V</i> view</span><span><i>C</i> create</span><span><i>E</i> edit</span><span><i>A</i> approve</span><span data-map-fade hidden>Faded: not in this role’s sidebar</span><span>Search (Ctrl K) reaches any job, quote, invoice, customer or product from every page.</span></p>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -8,7 +8,7 @@
 //    round 1 sidebar, the original navigation crop, one redacted original screen
 //    (legacy-invoices: client details hidden) and the Take-On prototype (sample data).
 //  - The laptop is a CSS frame around a real capture, never a rendered mockup.
-// Order: hero, overview, my role, research, the structure, approach, before and
+// Order: hero, overview, my role, photo, research, the structure, system map, approach, before and
 // after, five decisions, design system, where it stands, next case study.
 // Styles: src/styles/13-case-ax.css (shared AX layer) and 14-case-managem.css.
 
@@ -58,6 +58,110 @@ const film = (ctx) => {
           <button class="mgc-film__toggle" type="button" data-video-toggle data-video-label aria-label="Play video" hidden>Play</button>
         </figcaption>
       </figure>`;
+};
+
+/** The designer, between My role and Research. A 3:2 crop of the uploaded photo
+ *  ("Spha Xaba.jpg", 720×960); the 1080 and 1440 files are resampled from it. */
+const photo = (ctx) => {
+  const f = (w) => url(ctx, `assets/images/managem/designer-${w}.webp`);
+  return `
+  <section class="mgc-photo" aria-label="The designer">
+    <div class="wrap">
+      <figure class="mgc-photo__fig" data-reveal>
+        <img src="${f(1080)}" srcset="${f(720)} 720w, ${f(1080)} 1080w, ${f(1440)} 1440w" sizes="(min-width: 1280px) 1212px, calc(100vw - 32px)" width="1440" height="960" loading="lazy" decoding="async"
+             alt="Sphamandla Xaba in a black beanie and grey T-shirt, sitting at a laptop">
+        <figcaption>Sphamandla Xaba, product designer (UX/UI) on ManaGEM.</figcaption>
+      </figure>
+    </div>
+  </section>`;
+};
+
+/* The whole system, from the round 2 prototype's own data (prototypes/managem.html:
+ * data/config.js STAGES, src/routes.js GROUPS and SETTINGS, src/permissions.js
+ * ROLES and the permission matrix M, the JOB/CUSTOMER/PRODUCT tab lists). */
+const MAP_ROLES = [
+  ['owner', 'Owner', 'Runs the business. Everything, including settings and users.'],
+  ['sales-manager', 'Sales manager', 'Leads sales: enquiries, quotes, customers, targets. Sees delivery and money read-only.'],
+  ['sales-rep', 'Sales rep', 'Works enquiries, quotes and customers. No cost or margin, no invoices or debtors.'],
+  ['operations', 'Operations', 'Foremen: site jobs, the schedule, inspections and stock on site.'],
+  ['finance', 'Finance', 'Bookkeeper: invoices, debtors, the accounting sync, and prices.'],
+  ['factory', 'Factory', 'Factory lead: builds, inventory and the products they make.'],
+];
+// [id, label, access per role in MAP_ROLES order: v view, c create, e edit, a approve]
+const MAP_GROUPS = [
+  ['Home', [['dashboard', 'Dashboard', 'vcea v v v v v'], ['tasks', 'My tasks', 'vcea v v v v v']]],
+  ['Sell', [['enquiries', 'Enquiries', 'vcea vcea vce v v -'], ['quotes', 'Quotes', 'vcea vcea vce - v -'], ['customers', 'Customers', 'vcea vce vce v ve -']]],
+  ['Deliver', [['site-jobs', 'Site jobs', 'vcea vc v vcea v v'], ['factory-builds', 'Factory builds', 'vcea v - v v vcea'], ['schedule', 'Schedule', 'vcea v v vcea - v'], ['inspections', 'Inspections', 'vcea v v vcea - -']]],
+  ['Stock', [['products', 'Products', 'vcea v v v v vce'], ['inventory', 'Inventory', 'vcea - - vce v vcea']]],
+  ['Money', [['invoices', 'Invoices', 'vcea v - - vcea -'], ['debtors', 'Debtors', 'vcea v - - vcea -']]],
+  ['Insights', [['reports', 'Reports', 'vcea v v v v v'], ['targets', 'Targets', 'vcea vcea v - v -']]],
+  ['Settings', [['s-company', 'Company', 'vcea - - - v -'], ['s-users', 'Users & roles', 'vcea - - - - -'], ['s-team', 'Team', 'vcea v - v v -'], ['s-master', 'Master data', 'vcea vce - - ve -'], ['s-templates', 'Quote templates', 'vcea vce v - - -'], ['s-integrations', 'Integrations', 'vcea - - - ve -']]],
+];
+// [stage, phase, the page it is worked from, the job record tab that holds it, what happens]
+const MAP_STAGES = [
+  ['Enquiry', 'Pipeline', 'enquiries', 'Overview', 'A lead comes in. From here, every stage sits on one job record.'],
+  ['Inspection', 'Pipeline', 'inspections', 'Inspections', 'Someone visits the site and records what the work needs.'],
+  ['Quote', 'Pipeline', 'quotes', 'Quote', 'The quote is drafted, versioned and sent.'],
+  ['Accepted', 'Pipeline', 'quotes', 'Quote', 'The customer accepts the quote, and the work is ready to book.'],
+  ['Scheduled', 'Delivery', 'schedule', 'Schedule & progress', 'The team and dates are booked.'],
+  ['Completed', 'Delivery', 'site-jobs', 'Schedule & progress', 'The work on site is signed off as done.'],
+  ['Invoiced', 'Money', 'invoices', 'Invoices & payments', 'The invoice is raised and synced with Sage.'],
+  ['Paid', 'Money', 'invoices', 'Invoices & payments', 'Payment is recorded. Anything late shows in Debtors.'],
+];
+const JOB_TABS = ['Overview', 'Quote', 'Inspections', 'Schedule & progress', 'Stock & costs', 'Invoices & payments', 'Warranty', 'Documents', 'Activity'];
+const RECORDS = [
+  ['site-jobs', 'Job record', JOB_TABS],
+  ['customers', 'Customer record', ['Overview', 'Jobs', 'Quotes', 'Invoices', 'Contacts', 'Warranties', 'Activity']],
+  ['products', 'Product record', ['Overview', 'Pricing', 'Stock', 'Usage']],
+];
+
+const sysmap = () => {
+  const acc = (a) => a.split(' ').map((x) => (x === '-' ? '' : x)).join(',');
+  const phases = ['Pipeline', 'Delivery', 'Money'];
+  return `
+      <div class="mgc-map" data-sysmap>
+        <div class="mgc-map__bar" hidden>
+          <div class="mgc-map__roles" role="group" aria-label="See the system as">
+            <span class="mgc-map__lbl" aria-hidden="true">See it as</span>
+            ${MAP_ROLES.map(([id, l, b], i) => `<button type="button" data-role="${i}" data-blurb="${esc(b)}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('')}
+          </div>
+          <p class="mgc-map__blurb" data-role-blurb>${esc(MAP_ROLES[0][2])}</p>
+        </div>
+
+        <div class="mgc-map__flow">
+          <p class="mgc-map__k">The life of a job</p>
+          <ol class="mgc-flow" role="list">${MAP_STAGES.map(([st, ph, page, tab, d], i) => `
+            <li class="mgc-flow__st mgc-flow__st--${ph.toLowerCase()}${i && MAP_STAGES[i - 1][1] !== ph ? ' is-phase' : ''}">
+              <button type="button" class="mgc-flow__btn" data-stage="${i}" data-page="${page}" data-tab="${esc(tab)}" aria-pressed="false">
+                <span class="mgc-flow__n" aria-hidden="true">${i + 1}</span>
+                <span class="mgc-flow__name">${st}</span>
+                <span class="mgc-flow__ph">${ph}</span>
+              </button>
+              <p class="mgc-flow__d">${d}</p>
+            </li>`).join('')}
+          </ol>
+          <p class="mgc-flow__exit">Any open job can leave the flow as lost or cancelled.</p>
+          <p class="mgc-map__live" data-map-live aria-live="polite"></p>
+        </div>
+
+        <div class="mgc-map__ia">
+          <p class="mgc-map__k">Where it lives <span data-map-count>15 pages in six groups, plus Settings</span></p>
+          <div class="mgc-ia">${MAP_GROUPS.map(([g, items], gi) => `
+            <section class="mgc-ia__g${g === 'Settings' ? ' mgc-ia__g--set' : ''}" aria-label="${g}">
+              <h3 class="mgc-ia__h"><span aria-hidden="true">${g === 'Settings' ? '⚙' : String(gi + 1).padStart(2, '0')}</span>${g}</h3>
+              <ul role="list">${items.map(([id, l, a]) => {
+                const rec = RECORDS.find((r) => r[0] === id);
+                return `<li class="mgc-ia__p" data-ia="${id}" data-acc="${acc(a)}">
+                  <span class="mgc-ia__name">${esc(l)}</span>
+                  <span class="mgc-ia__acc" aria-hidden="true"><i>V</i><i>C</i><i>E</i><i>A</i></span>
+                  <span class="sr-only" data-ia-sr></span>
+                  ${rec ? `<span class="mgc-ia__rec"><b>${rec[1]}</b>${rec[2].map((t) => `<em data-tab="${esc(t)}">${esc(t)}</em>`).join('')}</span>` : ''}
+                </li>`; }).join('')}</ul>
+            </section>`).join('')}
+          </div>
+          <p class="mgc-ia__legend"><span><i>V</i> view</span><span><i>C</i> create</span><span><i>E</i> edit</span><span><i>A</i> approve</span><span data-map-fade hidden>Faded: not in this role’s sidebar</span><span>Search (Ctrl K) reaches any job, quote, invoice, customer or product from every page.</span></p>
+        </div>
+      </div>`;
 };
 
 /** Three sidebars side by side, each labelled, on the dark mat. items: [label, key, alt, on?] */
@@ -121,7 +225,7 @@ export default {
       visual: film(ctx),
     })}
 
-    ${axChapters([['overview', 'Overview'], ['role', 'My role'], ['research', 'Research'], ['structure', 'Structure'], ['before-after', 'Before & after'], ['decisions', 'Decisions'], ['system', 'Design system'], ['status', 'Where it stands']])}
+    ${axChapters([['overview', 'Overview'], ['role', 'My role'], ['research', 'Research'], ['structure', 'Structure'], ['map', 'System map'], ['before-after', 'Before & after'], ['decisions', 'Decisions'], ['system', 'Design system'], ['status', 'Where it stands']])}
 
     ${block('overview', { label: 'Overview', title: ['Twelve modules deep.', 'Hard to find your way.'] }, `
       <div class="mgc-cols" data-reveal>
@@ -154,6 +258,8 @@ export default {
         </div>
       </div>`)}
 
+    ${photo(ctx)}
+
     ${block('research', { label: 'Research', title: ['What clients told me,', 'and what it changed.'], lead: 'Phone calls with six existing clients, plus past complaints and a product audit with the manager and developer. Short conversations, not usability tests.', tone: 'paper' }, `
       ${table(['Finding', 'The problem for users', 'What I designed', 'How we’ll know'], [
         ['Important updates were easy to miss', 'Follow-ups, expiring quotes and sync errors waited inside separate modules. No screen showed what needed action.', 'My tasks: one list of everything waiting for action, grouped by reason, with a count in the sidebar.', 'Overdue follow-ups in My tasks, compared with the current product.'],
@@ -172,6 +278,8 @@ export default {
         ['Money', 'Invoices and debtors, synced with Sage.'],
         ['Insights', 'Reports and targets.'],
       ].map(([t, d], i) => `<li data-reveal style="--i:${i}"><span class="mgc-groups__n">${String(i + 1).padStart(2, '0')}</span><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>`)}
+
+    ${block('map', { label: 'System map', title: ['The whole system,', 'one job at a time.'], lead: 'Every page and record in round 2, and the stages a job moves through. Pick a stage to see where it is worked, or a role to see what that person gets.' }, sysmap())}
 
     ${block('approach', { label: 'Approach', title: ['Shorter sidebar,', 'nothing removed.'] }, `
       <ol class="mgc-cards" role="list" aria-label="Three changes that shortened the sidebar">${[
