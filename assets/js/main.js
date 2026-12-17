@@ -260,6 +260,51 @@
     });
   }
 
+  // ---------------------------------------------------- system map (ManaGEM)
+  // Stage buttons light up the page a stage is worked from and the job-record
+  // tab that holds it; role buttons fade the pages that role does not get and
+  // show its view/create/edit/approve access. Without JS the map is static.
+  document.querySelectorAll('[data-sysmap]').forEach(function (map) {
+    var bar = map.querySelector('.mgc-map__bar'), live = map.querySelector('[data-map-live]');
+    var blurb = map.querySelector('[data-role-blurb]'), count = map.querySelector('[data-map-count]');
+    var roleBtns = map.querySelectorAll('[data-role]'), stageBtns = map.querySelectorAll('[data-stage]');
+    var pages = map.querySelectorAll('[data-ia]'), tabs = map.querySelectorAll('[data-ia="site-jobs"] em[data-tab]');
+    var fade = map.querySelector('[data-map-fade]');
+    if (bar) bar.hidden = false;
+    if (fade) fade.hidden = false;
+    var role = 0, stage = -1;
+    var acc = function (p) { return (p.getAttribute('data-acc').split(',')[role] || ''); };
+    var name = function (p) { return p.querySelector('.mgc-ia__name').textContent; };
+    var LET = { v: 'view', c: 'create', e: 'edit', a: 'approve' };
+    var render = function () {
+      var shown = 0, out = [];
+      pages.forEach(function (p) {
+        var a = acc(p), isSet = !!p.closest('.mgc-ia__g--set');
+        p.classList.toggle('is-out', !a);
+        if (!isSet) { if (a) shown++; else out.push(name(p)); }
+        p.querySelectorAll('.mgc-ia__acc i').forEach(function (i) { var l = i.textContent.toLowerCase(); i.classList.toggle('is-on', a.indexOf(l) > -1); i.classList.toggle('is-off', a.indexOf(l) < 0); });
+        var sr = p.querySelector('[data-ia-sr]');
+        if (sr) sr.textContent = a ? ': ' + a.split('').map(function (l) { return LET[l]; }).join(', ') : ': not in this role’s sidebar';
+      });
+      var rb = roleBtns[role];
+      if (count) count.textContent = rb.textContent + ' sees ' + shown + ' of 15 pages' + (out.length ? ' · not shown: ' + out.join(', ') : '');
+      var hitPage = stage > -1 ? stageBtns[stage].getAttribute('data-page') : '', hitTab = stage > -1 ? stageBtns[stage].getAttribute('data-tab') : '';
+      pages.forEach(function (p) { p.classList.toggle('is-hit', p.getAttribute('data-ia') === hitPage || (!!hitPage && p.getAttribute('data-ia') === 'site-jobs')); });
+      tabs.forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-tab') === hitTab); });
+      if (stage > -1) {
+        var sb = stageBtns[stage], page = map.querySelector('[data-ia="' + hitPage + '"]');
+        var who = acc(page) ? '' : ' ' + rb.textContent + ' does not get this page.';
+        live.textContent = sb.querySelector('.mgc-flow__name').textContent + ': worked in ' + page.closest('section').getAttribute('aria-label') + ' › ' + name(page) + ', kept on the job record under ' + hitTab + '.' + who;
+      } else live.textContent = '';
+    };
+    roleBtns.forEach(function (b, i) { b.addEventListener('click', function () {
+      role = i; roleBtns.forEach(function (x, j) { x.setAttribute('aria-pressed', String(j === i)); });
+      if (blurb) blurb.textContent = b.getAttribute('data-blurb'); render(); }); });
+    stageBtns.forEach(function (b, i) { b.addEventListener('click', function () {
+      stage = stage === i ? -1 : i; stageBtns.forEach(function (x, j) { x.setAttribute('aria-pressed', String(j === stage)); }); render(); }); });
+    render();
+  });
+
   // ------------------------------------------------ before / after compare
   document.querySelectorAll('[data-compare]').forEach(function (fig) {
     var bar = fig.querySelector('.mx-compare__bar');
