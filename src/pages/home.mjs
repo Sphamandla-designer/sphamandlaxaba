@@ -159,13 +159,31 @@ const statement = (ctx) => `
 
 // Screens each card plays through: [image key, short label].
 const SCREENS = {
-  managem: [['mg-dashboard', 'Dashboard'], ['mg-open-enquiries', 'Enquiries'], ['mg-invoices', 'Invoices'], ['mg-stock', 'Stock'], ['to-06-validation', 'Take-On']],
   wastemart: [['06-jobs', 'Jobs'], ['07-job-detail', 'Job'], ['09-capture-top', 'Evidence'], ['12-signoff', 'Sign-off'], ['19-endday-review', 'End of day']],
   gemis: [['live-home', 'Home'], ['live-solutions', 'Solutions'], ['live-work', 'Case studies'], ['live-story', 'Our story'], ['live-contact', 'Contact']],
 };
 const glyph = { pause: '<svg viewBox="0 0 20 20" aria-hidden="true" class="g-pause"><path d="M7 5v10M13 5v10"/></svg>', play: '<svg viewBox="0 0 20 20" aria-hidden="true" class="g-play"><path d="M7 4.5v11l9-5.500z"/></svg>' };
 
+// ManaGEM plays the round 2 prototype click-through (the case study hero film)
+// in a browser window instead of slides. Muted, looping, starts in view.
+const film = (ctx, p) => {
+  const v = (f) => url(ctx, `assets/video/managem/${f}`);
+  return `<div class="pj__media pj__media--film" data-film>
+      <figure class="pj__win">
+        <span class="pj__chrome" aria-hidden="true"><i></i><i></i><i></i></span>
+        <video muted loop playsinline preload="metadata" controls width="2560" height="1600" poster="${v('click-through-poster-1600.webp')}"
+               aria-label="A 10-second click-through of the round 2 ${p.name} prototype with demo data: the dashboard, My tasks, the site jobs list, one job record and the Invoices page.">
+          <source src="${v('click-through-1280.mp4')}" type="video/mp4" media="(max-width: 899px)">
+          <source src="${v('click-through-2560.mp4')}" type="video/mp4">
+        </video>
+      </figure>
+      <p class="pj__cap"><span>Round 2 prototype</span><span>Demo data</span></p>
+      <button class="pj__toggle" type="button" data-film-toggle aria-label="Play" hidden>${glyph.pause}${glyph.play}</button>
+    </div>`;
+};
+
 const player = (ctx, p) => {
+  if (p.slug === 'managem') return film(ctx, p);
   const shots = SCREENS[p.slug];
   return `<div class="pj__media" data-player>
       <div class="pj__stage">${shots.map(([k, l], i) => `<figure class="pj__slide${i === 0 ? ' is-on' : ''}" data-slide>${img(ctx, `${p.slug}/${k}`, `${p.name}: ${l}`, { sizes: p.slug !== 'wastemart' ? '(min-width: 1100px) 760px, 130vw' : '220px' })}</figure>`).join('')}</div>

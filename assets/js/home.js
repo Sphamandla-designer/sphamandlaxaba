@@ -131,6 +131,31 @@
     }
   });
 
+  // Project film (ManaGEM): plays while half on screen, pauses when it
+  // leaves. The button says Pause only once frames are moving, so a blocked
+  // or failed load keeps the poster and Play. Reduced motion, Data Saver and
+  // 2G wait for Play. Without JavaScript the video keeps native controls.
+  $$('[data-film]').forEach(function (root) {
+    var v = $('video', root), btn = $('[data-film-toggle]', root);
+    if (!v || !btn) return;
+    var conn = navigator.connection || {};
+    var still = reduce || !!conn.saveData || /2g/.test(conn.effectiveType || '');
+    var userPaused = false;
+    v.removeAttribute('controls'); btn.hidden = false;
+    var playing = function () { return !v.paused && !v.ended && v.readyState > 2; };
+    var sync = function () { var on = playing(); root.classList.toggle('is-playing', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+    var play = function () { var r = v.play(); if (r && r.catch) r.catch(sync); };
+    var toggle = function () { if (playing()) { userPaused = true; v.pause(); } else { userPaused = false; play(); } };
+    ['playing', 'pause', 'waiting', 'ended', 'error'].forEach(function (ev) { v.addEventListener(ev, sync); });
+    btn.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting && en[0].intersectionRatio >= 0.35) { if (!still && !userPaused) play(); } else if (!v.paused) v.pause();
+    }, { threshold: [0, 0.35, 0.6] }).observe(root);
+    else if (!still) play();
+    document.addEventListener('visibilitychange', function () { if (document.hidden && !v.paused) v.pause(); });
+    sync();
+  });
+
   // Copy email.
   $$('[data-copy]').forEach(function (b) {
     var label = $('[data-copy-label]', b), orig = label.textContent;
