@@ -3322,6 +3322,23 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.045em; }
 .mgc .cx-shot--laptop figcaption span { color: #9a9a9e; }
 .mgc .ax-hero__visual .cx-shot--laptop { max-width: 1100px; }
 
+/* Hero click-through: the FINOS hero on axchannels, in this site's tokens. Full content
+   width, 16:10 (the recording's own ratio, so nothing is cropped), on a #141416 panel
+   with a hairline, and a caption bar holding the Play/Pause text button. */
+.mgc .ax-hero__visual:has(.mgc-film) { padding: 0; background: transparent; box-shadow: none; border-radius: 0; }
+.mgc .mgc-film { margin: 0; overflow: hidden; border-radius: 4px; background: #141416; box-shadow: inset 0 0 0 1px #46464a; }
+.mgc .mgc-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #f4f4f3; cursor: pointer; }
+.mgc .mgc-film__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; padding: 4px 8px 4px 18px; font: 400 0.875rem/1.4 var(--font); color: #9a9a9e; }
+.mgc .mgc-film__k::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--signal); vertical-align: 0.05em; }
+.mgc .mgc-film__bar small { font-size: 0.8125rem; color: #9a9a9e; }
+.mgc .mgc-film__toggle { margin-left: auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: transparent; color: #f2f2f2; font: 500 0.875rem/1 var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.mgc .mgc-film__toggle:hover { color: var(--signal-text); }
+.mgc .mgc-film__toggle:focus-visible { outline: 2px solid #f2f2f2; outline-offset: -2px; }
+@media (max-width: 599px) {
+  .mgc .mgc-film__bar { padding-left: 14px; }
+  .mgc .mgc-film__bar small { display: none; }
+}
+
 .mgc .mgc-mat--sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
 .mgc .mgc-side { min-width: 0; }
 .mgc .mgc-side .cx-shot { opacity: 0.72; transition: opacity 200ms ease; }
