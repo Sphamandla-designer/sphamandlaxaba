@@ -220,16 +220,20 @@
         if (sources.length > 1) { sources[0].removeAttribute('media'); for (var i = 1; i < sources.length; i++) sources[i].remove(); needsLoad = true; }
       }
       var userPaused = false, inView = false;
+      // "Playing" means frames are moving, not just that play() was called:
+      // a stalled or failed load keeps the button on Play.
+      var isPlaying = function () { return !v.paused && !v.ended && v.readyState > 2; };
       var sync = function () {
-        var playing = !v.paused && !v.ended;
+        var playing = isPlaying();
         fig.classList.toggle('is-playing', playing);
         btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        // A text button (data-video-label, the ManaGEM hero) says what it will do
+        if (btn.hasAttribute('data-video-label')) btn.textContent = playing ? 'Pause' : 'Play';
       };
       // Re-run source selection only when the video is first needed.
       var play = function () { if (needsLoad) { needsLoad = false; v.load(); } var p = v.play(); if (p && p.catch) p.catch(sync); };
-      var toggle = function () { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } };
-      v.addEventListener('play', sync);
-      v.addEventListener('pause', sync);
+      var toggle = function () { if (isPlaying()) { userPaused = true; v.pause(); } else { userPaused = false; play(); } };
+      ['playing', 'pause', 'waiting', 'ended', 'error'].forEach(function (ev) { v.addEventListener(ev, sync); });
       btn.addEventListener('click', toggle);
       v.addEventListener('click', toggle);
       fig._setInView = function (visible) {
@@ -242,8 +246,10 @@
 
     if ('IntersectionObserver' in window) {
       var videoIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { e.target._setInView(e.isIntersecting && e.intersectionRatio >= 0.2); });
-      }, { threshold: [0, 0.2, 0.6] });
+        // data-video-threshold: how much must be on screen to play (default 20%;
+        // the ManaGEM hero uses 35%, as the FINOS hero on axchannels does)
+        entries.forEach(function (e) { e.target._setInView(e.isIntersecting && e.intersectionRatio >= (parseFloat(e.target.getAttribute('data-video-threshold')) || 0.2)); });
+      }, { threshold: [0, 0.2, 0.35, 0.6] });
       videoFigs.forEach(function (f) { if (f._setInView) videoIO.observe(f); });
     } else if (!noAutoplay) {
       videoFigs.forEach(function (f) { if (f._setInView) f._setInView(true); });

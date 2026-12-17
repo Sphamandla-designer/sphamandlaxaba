@@ -37,6 +37,29 @@ const block = (id, { label, title, lead = '', tone = 'dark' }, body) => `
 const laptop = (ctx, key, alt, { cap = '', sizes = '(min-width: 1100px) 640px, 92vw', eager = false, bar = '' } = {}) => `
   <div class="mgc-mat">${shot(ctx, `managem/${key}`, alt, { cap, frame: 'laptop', sizes, eager, bar })}</div>`;
 
+/**
+ * The hero click-through: a muted, looping recording of the Round 2 prototype
+ * (tools/managem-video/), presented like the FINOS hero on axchannels: full content
+ * width, 16:10, a caption bar with a text Play/Pause button. Playback is the shared
+ * [data-video] script in main.js (plays while 35% is on screen, Play button for
+ * reduced motion, Data Saver and slow connections; native controls without JS).
+ */
+const film = (ctx) => {
+  const v = (f) => url(ctx, `assets/video/managem/${f}`);
+  return `<figure class="mgc-film" data-video data-video-threshold="0.35">
+        <video muted loop playsinline preload="metadata" controls width="2560" height="1600" poster="${v('click-through-poster-1600.webp')}"
+               aria-label="A 10-second click-through of the round 2 ManaGEM prototype with demo data: the dashboard, My tasks, the site jobs list, one job record with its stages and its invoices and payments, the Invoices page, then back to the dashboard.">
+          <source src="${v('click-through-1280.mp4')}" type="video/mp4" media="(max-width: 899px)">
+          <source src="${v('click-through-2560.mp4')}" type="video/mp4">
+        </video>
+        <figcaption class="mgc-film__bar">
+          <span class="mgc-film__k">Prototype click-through</span>
+          <small>Round 2 prototype · demo data</small>
+          <button class="mgc-film__toggle" type="button" data-video-toggle data-video-label aria-label="Play video" hidden>Play</button>
+        </figcaption>
+      </figure>`;
+};
+
 /** Three sidebars side by side, each labelled, on the dark mat. items: [label, key, alt, on?] */
 const sidebars = (ctx, items, label) => `
   <div class="mgc-mat mgc-mat--sides" role="group" aria-label="${esc(label)}">${items.map(([l, key, alt, on]) => `
@@ -95,7 +118,7 @@ export default {
         ['Deliverables', 'Navigation, roles, interface, design system, prototypes'],
         ['Status', status('Design approved · in development', 'progress')],
       ],
-      visual: shot(ctx, 'managem/r2-dashboard', 'The round 2 ManaGEM dashboard: a sidebar in six groups, four headline figures each compared with the previous period, a sales summary, monthly performance against targets and current project cards', { frame: 'laptop', cap: 'Round 2 dashboard. Prototype, demo data.', eager: true, sizes: '(min-width: 1200px) 1040px, 92vw' }),
+      visual: film(ctx),
     })}
 
     ${axChapters([['overview', 'Overview'], ['role', 'My role'], ['research', 'Research'], ['structure', 'Structure'], ['before-after', 'Before & after'], ['decisions', 'Decisions'], ['system', 'Design system'], ['status', 'Where it stands']])}
