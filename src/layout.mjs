@@ -112,6 +112,7 @@ const TABS = [
   { label: 'Home', href: '', key: 'home' },
   { label: 'Work', href: 'index.html#work', key: 'work' },
   { label: 'Process', href: 'index.html#process', key: 'process' },
+  { label: 'Experience', href: 'index.html#experience', key: 'experience' },
   { label: 'About', href: 'about/', key: 'about' },
 ];
 
