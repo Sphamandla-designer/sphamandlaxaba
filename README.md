@@ -79,9 +79,15 @@ repository root: an app shell with a sidebar and search bar, a welcome banner
 with an ember glow, a bento grid of rounded cards, pill controls and stat
 tiles. The four KPI tiles carry figures supplied by Sphamandla (edit them in
 `overview()` in `home.mjs`). The roles timeline is drawn from the dates in
-`experience.mjs`. The three project cards play through real product screens
-listed in `SCREENS` in `home.mjs`; playback pauses on hover, off screen and on
-the pause button, and never starts with reduced motion. Nothing else is scored
+`experience.mjs`. Each of the three project cards plays an auto-playing
+click-through (`FILMS` in `home.mjs`): ManaGEM and GEMIS in a browser window,
+WasteMart in a phone. ManaGEM is recorded with `tools/managem-video`; WasteMart
+(from `prototypes/wastemart.html`) and GEMIS (from the HTML/CSS reference build in
+the `gemis-site` repository) with `tools/click-through` (`record.js`, then
+`encode.py`), into `assets/video/<slug>/`. Films pause off screen and on the pause
+button, and never start with reduced motion. Gallery cards open the whole mockup
+in a dialog (arrows, arrow keys, Esc); the large images are in
+`assets/images/gallery/full/` and load only when opened. Nothing else is scored
 or measured. It shows exactly three case studies and links to the
 existing routes.
 
