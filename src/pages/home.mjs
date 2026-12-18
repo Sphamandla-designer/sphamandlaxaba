@@ -149,33 +149,38 @@ const overview = (ctx) => `
     <div class="strip"><span>Since <b>${y0}</b></span><a href="#statement">Scroll down <i aria-hidden="true">↓</i></a><span>${esc(site.location)}</span></div>
   </section>`;
 
-// The mockup gallery: tall rounded cards that run right to left without end,
-// after the reference in the brief. Kinds: cover (a finished mockup, cropped),
-// phone (a mobile screen in a device frame) and screen (a desktop screen that
-// runs off the card's edge). bg is the card colour behind the device.
+// The mockup gallery: rounded cards that run right to left without end,
+// after the reference in the brief. One mockup per product, no repeats: the
+// three case studies plus client and studio work from the AX-Channels site
+// (github.com/Sphamandla-designer/ax-channelsweb, assets/raw/mockups and
+// brand/mockups), cropped around the device into assets/images/gallery/.
+// shape: tall (phones) or wide (laptops, print). Cards with a slug link to
+// their case study; the rest are pictures only. The GEMIS card composes its
+// live home page on navy (kind 'screen'), as it has no finished mockup.
 const GALLERY = [
-  { kind: 'cover', key: 'mockups/managem', slug: 'managem', alt: 'ManaGEM dashboard on a laptop', pos: '42% 50%' },
-  { kind: 'phone', key: 'wastemart/06-jobs', slug: 'wastemart', alt: 'WasteMart: the driver’s jobs list', bg: '#f5a524' },
-  { kind: 'screen', key: 'gemis/live-home', slug: 'gemis', alt: 'GEMIS website: home page', bg: '#0d1a36' },
-  { kind: 'cover', key: 'mockups/wastemart', slug: 'wastemart', alt: 'WasteMart app on a phone', pos: '50% 50%' },
-  { kind: 'screen', key: 'managem/r2-dashboard', slug: 'managem', alt: 'ManaGEM round 2 dashboard', bg: '#e8285a' },
-  { kind: 'phone', key: 'gemis/live-m-home', slug: 'gemis', alt: 'GEMIS website on a phone', bg: '#dfe6e6' },
-  { kind: 'screen', key: 'managem/to-05-extraction', slug: 'managem', alt: 'ManaGEM Take-On: reading uploaded documents', bg: '#2f5bff' },
-  { kind: 'phone', key: 'wastemart/12-signoff', slug: 'wastemart', alt: 'WasteMart: customer sign-off', bg: '#127a5b' },
-  { kind: 'screen', key: 'gemis/live-solutions', slug: 'gemis', alt: 'GEMIS website: solutions', bg: '#f5a524' },
-  { kind: 'phone', key: 'wastemart/19-endday-review', slug: 'wastemart', alt: 'WasteMart: end-of-day review', bg: '#e8285a' },
-  { kind: 'screen', key: 'managem/r2-invoices', slug: 'managem', alt: 'ManaGEM round 2 invoices', bg: '#dfe6e6' },
-  { kind: 'phone', key: 'gemis/live-m-solutions', slug: 'gemis', alt: 'GEMIS solutions on a phone', bg: '#f5a524' },
+  { key: 'gallery/managem', shape: 'wide', name: 'ManaGEM', kind: 'ERP', slug: 'managem', alt: 'ManaGEM dashboard on a laptop' },
+  { key: 'gallery/bank-app', shape: 'tall', name: 'Banking app', kind: 'App', alt: 'A banking app on a phone: choose your bank' },
+  { key: 'gallery/cmaxx-web', shape: 'wide', name: 'CMAXX WiFi', kind: 'Web', alt: 'CMAXX WiFi Solutions website on a laptop' },
+  { key: 'gallery/coach-app', shape: 'tall', name: 'Coaching app', kind: 'App', alt: 'A coaching app on a phone' },
+  { key: 'gemis/live-home', shape: 'tall', screen: true, bg: '#0d1a36', name: 'GEMIS', kind: 'Web', slug: 'gemis', alt: 'GEMIS website home page' },
+  { key: 'gallery/fashion-web', shape: 'wide', name: 'Fashion store', kind: 'Web', alt: 'A fashion e-commerce website on a laptop' },
+  { key: 'gallery/fleet-app', shape: 'tall', name: 'LRI Fleet', kind: 'App', alt: 'LRI Fleet driver app on a phone' },
+  { key: 'gallery/logistics-web', shape: 'wide', name: 'Logistics site', kind: 'Web', alt: 'A coal and bulk mineral logistics website on a laptop' },
+  { key: 'gallery/portfolio-app', shape: 'tall', name: 'Portfolio app', kind: 'App', alt: 'A designer profile app on a phone' },
+  { key: 'gallery/wastemart', shape: 'wide', name: 'WasteMart', kind: 'App', slug: 'wastemart', alt: 'WasteMart driver app on a phone' },
+  { key: 'gallery/property-app', shape: 'tall', name: 'Property app', kind: 'App', alt: 'A rental property app on a phone' },
+  { key: 'gallery/ax-brand-book', shape: 'wide', name: 'AX-Channels', kind: 'Brand', alt: 'AX-Channels brand guidelines book' },
 ];
 
 const gallery = (ctx) => {
   const card = (g, copy) => {
-    const p = PROJECTS.find((x) => x.slug === g.slug);
-    const pic = img(ctx, g.key, copy ? '' : g.alt, { sizes: g.kind === 'phone' ? '220px' : '(min-width: 900px) 760px, 90vw' });
-    const inner = g.kind === 'cover' ? `<span class="gal__cover" style="--pos:${g.pos}">${pic}</span>`
-      : g.kind === 'phone' ? `<span class="gal__phone">${pic}</span>`
-      : `<span class="gal__screen">${pic}</span>`;
-    return `<li class="gal__card gal__card--${g.kind}" style="${g.bg ? `--bg:${g.bg}` : ''}"><a href="${caseUrl(ctx, g.slug)}"${copy ? ' tabindex="-1"' : ''}>${inner}<span class="gal__tag">${p.name}<i>${p.kind}</i></span>${copy ? '' : `<span class="sr"> — view the ${p.name} case study</span>`}</a></li>`;
+    const pic = img(ctx, g.key, copy ? '' : g.alt, { sizes: g.shape === 'wide' ? '(min-width: 900px) 650px, 90vw' : '(min-width: 900px) 370px, 60vw' });
+    const inner = g.screen ? `<span class="gal__screen">${pic}</span>` : `<span class="gal__cover">${pic}</span>`;
+    const tag = `<span class="gal__tag"${copy ? '' : ' aria-hidden="true"'}>${g.name}<i>${g.kind}</i></span>`;
+    const body = g.slug
+      ? `<a href="${caseUrl(ctx, g.slug)}"${copy ? ' tabindex="-1"' : ''}>${inner}${tag}${copy ? '' : `<span class="sr">View the ${g.name} case study</span>`}</a>`
+      : `<div class="gal__fig">${inner}${tag}</div>`;
+    return `<li class="gal__card gal__card--${g.shape}"${g.bg ? ` style="--bg:${g.bg}"` : ''}>${body}</li>`;
   };
   return `
     <div class="gal" data-gal role="region" aria-label="Selected mockups">

@@ -1354,5 +1354,82 @@
       1600,
       960
     ]
+  },
+  "gallery/bank-app": {
+    "w": 738,
+    "h": 1040,
+    "sizes": [
+      738
+    ]
+  },
+  "gallery/cmaxx-web": {
+    "w": 1300,
+    "h": 1040,
+    "sizes": [
+      1300
+    ]
+  },
+  "gallery/coach-app": {
+    "w": 738,
+    "h": 1040,
+    "sizes": [
+      738
+    ]
+  },
+  "gallery/fashion-web": {
+    "w": 1300,
+    "h": 1040,
+    "sizes": [
+      1300
+    ]
+  },
+  "gallery/fleet-app": {
+    "w": 738,
+    "h": 1040,
+    "sizes": [
+      738
+    ]
+  },
+  "gallery/logistics-web": {
+    "w": 1300,
+    "h": 1040,
+    "sizes": [
+      1300
+    ]
+  },
+  "gallery/portfolio-app": {
+    "w": 738,
+    "h": 1040,
+    "sizes": [
+      738
+    ]
+  },
+  "gallery/property-app": {
+    "w": 532,
+    "h": 750,
+    "sizes": [
+      532
+    ]
+  },
+  "gallery/ax-brand-book": {
+    "w": 1300,
+    "h": 1040,
+    "sizes": [
+      1300
+    ]
+  },
+  "gallery/managem": {
+    "w": 1300,
+    "h": 1040,
+    "sizes": [
+      1300
+    ]
+  },
+  "gallery/wastemart": {
+    "w": 1300,
+    "h": 1040,
+    "sizes": [
+      1300
+    ]
   }
 }
