@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WasteMart — Case study — Sphamandla Xaba</title>
-<meta name="description" content="Case study: designing the WasteMart driver app — jobs, evidence capture, offline sync and end-of-day review.">
+<title>WasteMart Driver — Mobile Product Design Case Study | Sphamandla Xaba</title>
+<meta name="description" content="Case study: designing the WasteMart Driver Android app — vehicle allocation, a staged job lifecycle, manifests, disposal and fuel records, and visible sync states.">
 <link rel="canonical" href="https://sphamandla-designer.github.io/sphamandlaxaba/work/wastemart/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="WasteMart — Case study — Sphamandla Xaba">
-<meta property="og:description" content="Case study: designing the WasteMart driver app — jobs, evidence capture, offline sync and end-of-day review.">
+<meta property="og:title" content="WasteMart Driver — Mobile Product Design Case Study | Sphamandla Xaba">
+<meta property="og:description" content="Case study: designing the WasteMart Driver Android app — vehicle allocation, a staged job lifecycle, manifests, disposal and fuel records, and visible sync states.">
 <meta property="og:url" content="https://sphamandla-designer.github.io/sphamandlaxaba/work/wastemart/">
 <meta property="og:image" content="https://sphamandla-designer.github.io/sphamandlaxaba/assets/images/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,176 +29,296 @@
   </header>
 <main id="main" tabindex="-1">
 
-  <article class="cx">
+  <article class="cx cx--scan cx--ax mgc wmc">
     
-  <header class="cx-header" aria-labelledby="cx-title">
+  <header class="ax-hero" aria-labelledby="cx-title">
     <div class="wrap">
-      <a class="cx-back" href="../../#work"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Selected work</span></a>
-      <p class="cx-kicker">Mobile app · UX/UI · Interaction design</p>
-      <h1 class="cx-title" id="cx-title">A driver app where the next step is always obvious.</h1>
-      <p class="cx-summary">A waste-collection driver’s day is a chain of jobs done in the cab, on site and often offline. I designed the app so the driver always knows the next step.</p>
-      <div class="cx-actions"><a class="cx-btn cx-btn--primary" href="../../prototypes/wastemart.html" target="_blank" rel="noopener"><span>View prototype</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
-      <dl class="cx-facts"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Platform</dt><dd>Mobile app</dd></div><div><dt>Scope</dt><dd>Jobs, evidence capture, sign-off, end of day</dd></div><div><dt>Status</dt><dd><span class="status status--progress"><span class="status__mark" aria-hidden="true"></span>Design complete · In development</span></dd></div></dl>
+      <nav class="ax-crumbs" aria-label="Breadcrumb"><ol role="list">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../#work">Work</a></li>
+        <li><span aria-current="page">WasteMart Driver</span></li>
+      </ol></nav>
+      <p class="ax-eyebrow">Client project · Android mobile app</p>
+      <h1 class="ax-title" id="cx-title" data-fade>WasteMart Driver. <i>Connecting the driver’s workday.</i></h1>
+      <div class="ax-hero__row">
+        <p class="ax-lede">From vehicle allocation to job completion. A mobile experience designed to bring job execution, vehicle activity and operational record keeping into one structured workflow.</p>
+        <div class="ax-actions"><a class="cx-btn cx-btn--primary" href="../../prototypes/wastemart.html" target="_blank" rel="noopener"><span>Try the prototype</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
+      </div>
+      <dl class="ax-facts"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Platform</dt><dd>Android mobile app</dd></div><div><dt>Deliverables</dt><dd>UX strategy, user flows, wireframes, interface design, interactive prototype and design system</dd></div><div><dt>Collaboration</dt><dd>Client-side operational stakeholders and the engineering team</dd></div><div><dt>Project</dt><dd>Client project</dd></div><div><dt>Status</dt><dd><span class="status status--progress"><span class="status__mark" aria-hidden="true"></span>Interactive prototype · development in progress</span></dd></div></dl>
+      <div class="ax-hero__visual"><figure class="mgc-film wmc-film" data-video data-video-threshold="0.2">
+        <div class="wmc-film__stage">
+          <span class="wmc-film__side"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/06-jobs.webp" data-zoom data-caption="The jobs dashboard: nine assigned jobs in route order under a progress bar" aria-label="Enlarge: The jobs dashboard: nine assigned jobs in route order under a progress bar"><img src="../../assets/images/wastemart/06-jobs.webp" width="600" height="1298" alt="The jobs dashboard: nine assigned jobs in route order under a progress bar" loading="lazy" decoding="async"></a>
+    
+  </figure></span>
+          <div class="wmc-film__phone">
+            <video muted loop playsinline preload="metadata" controls width="720" height="1558" poster="../../assets/video/wastemart/click-through-poster-720.webp"
+                   aria-label="An 11-second click-through of the WasteMart Driver prototype with sample data: the jobs dashboard, a job’s details, checking in, capturing the manifest and the customer’s signature, then checking out.">
+              <source src="../../assets/video/wastemart/click-through-360.mp4" type="video/mp4" media="(max-width: 599px)">
+              <source src="../../assets/video/wastemart/click-through-720.mp4" type="video/mp4">
+            </video>
+          </div>
+          <span class="wmc-film__side"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/18-shift.webp" data-zoom data-caption="Shift controls: shift active, activity, sync status, offline queue and End Day" aria-label="Enlarge: Shift controls: shift active, activity, sync status, offline queue and End Day"><img src="../../assets/images/wastemart/18-shift.webp" width="600" height="1298" alt="Shift controls: shift active, activity, sync status, offline queue and End Day" loading="lazy" decoding="async"></a>
+    
+  </figure></span>
+        </div>
+        <figcaption class="mgc-film__bar">
+          <span class="mgc-film__k">Prototype click-through</span>
+          <small>Interactive prototype · sample data</small>
+          <button class="mgc-film__toggle" type="button" data-video-toggle data-video-label aria-label="Play video" hidden>Play</button>
+        </figcaption>
+      </figure></div>
     </div>
   </header>
-    <div class="cx-cover"><div class="wrap">
-  <div class="cx-stage cx-stage--screen">
-    <div class="cx-stage__in"><figure class="cx-shot cx-shot--plain">
-    <a class="cx-shot__frame zoom" href="../../assets/images/mockups/wastemart-1600.webp" data-zoom data-caption="WasteMart driver app shown on a phone" aria-label="Enlarge: WasteMart driver app shown on a phone"><img src="../../assets/images/mockups/wastemart-1600.webp" srcset="../../assets/images/mockups/wastemart-1600.webp 1600w, ../../assets/images/mockups/wastemart-960.webp 960w" sizes="(min-width: 1200px) 1040px, 92vw" width="1600" height="1200" alt="WasteMart driver app shown on a phone" fetchpriority="high" decoding="async"></a>
+
     
-  </figure></div>
-    
-  </div></div></div>
-    
-  <section class="cx-glance" aria-label="At a glance">
-    <div class="wrap">
-      <dl class="cx-glance__grid"><div><dt>Problem</dt><dd>Drivers must capture detailed records, such as manifests, bins, photos and signatures, while busy doing the work.</dd></div><div><dt>My part</dt><dd>The full driver workflow: start of day, jobs, evidence capture, customer sign-off and end-of-day review.</dd></div><div><dt>Outcome</dt><dd>Design complete, with a working prototype. Development is underway; not yet tested with drivers.</dd></div></dl>
-    </div>
-  </section>
-    
-  <nav class="cx-toc" aria-label="Case study sections" data-chapters>
-    <div class="wrap">
-      <ol role="list"><li><a href="#challenge">Challenge</a></li><li><a href="#journey">Journey</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#status">Status</a></li></ol>
-      <a class="cx-btn cx-btn--primary" href="../../prototypes/wastemart.html" target="_blank" rel="noopener"><span>View prototype</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-    </div>
+  <nav class="cx-toc ax-chapters" aria-label="Case study sections" data-chapters>
+    <div class="wrap" data-toc-scroll><ol role="list"><li><a href="#challenge">Challenge</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#environment">Environment</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#experience">Experience</a></li><li><a href="#records">Records</a></li><li><a href="#system">Design system</a></li><li><a href="#success">Measuring success</a></li></ol></div>
     <span class="cx-toc__bar" data-progress aria-hidden="true"></span>
   </nav>
 
     
-  <section class="cx-sec" id="challenge" aria-labelledby="challenge-h">
+  <section class="mgc-sec mgc-sec--dark" id="challenge" aria-labelledby="challenge-h">
     <div class="wrap">
-      <header class="cx-head">
-        <p class="cx-label">Challenge</p>
-        <div class="cx-head__main">
-          <h2 class="cx-h2" id="challenge-h">Detailed records, captured by people who are busy.</h2>
-          <p class="cx-intro">The app is used between stops, often with no signal. Three constraints shaped every screen.</p>
-        </div>
+      <header class="mgc-head" data-reveal>
+        <p class="ax-eyebrow">01 — The challenge</p>
+        <h2 class="mgc-t" id="challenge-h">One workday, <i>many separate records.</i></h2>
+        
       </header>
-      <div class="cx-body">
-  <ul class="cx-points cx-points--3" role="list"><li><strong>Right first time</strong><span>Manifests, bins, photos and signatures cannot be fixed back at the office.</span></li><li><strong>No time for menus</strong><span>Between stops, a driver should not have to search for the next step.</span></li><li><strong>Work must never feel lost</strong><span>When signal drops, the driver needs to know the record is safe.</span></li></ul></div>
-    </div>
-  </section>
-
-    
-  <section class="cx-sec" id="journey" aria-labelledby="journey-h">
-    <div class="wrap">
-      <header class="cx-head">
-        <p class="cx-label">Journey</p>
-        <div class="cx-head__main">
-          <h2 class="cx-h2" id="journey-h">One day, seven steps, always in the same order.</h2>
-          <p class="cx-intro">The app follows the driver’s day. Each screen answers one question: what do I do now?</p>
-        </div>
-      </header>
-      <div class="cx-body">
-  <ol class="cx-steps" role="list" aria-label="Driver journey"><li><span class="cx-steps__n">01</span><span>Start day</span></li><li><span class="cx-steps__n">02</span><span>Open job</span></li><li><span class="cx-steps__n">03</span><span>Check in</span></li><li><span class="cx-steps__n">04</span><span>Capture</span></li><li><span class="cx-steps__n">05</span><span>Sign-off</span></li><li><span class="cx-steps__n">06</span><span>Check out</span></li><li><span class="cx-steps__n">07</span><span>End day</span></li></ol>
       
-  <div class="cx-stage cx-stage--phones">
-    <div class="cx-stage__in"><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/04-startday-ready.webp" data-zoom data-caption="1 · Start the day" aria-label="Enlarge: Start of day with the truck selected"><img src="../../assets/images/wastemart/04-startday-ready.webp" width="600" height="1298" alt="Start of day with the truck selected" loading="lazy" decoding="async"></a>
-    <figcaption><span>1 · Start the day</span></figcaption>
-  </figure><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/06-jobs.webp" data-zoom data-caption="2 · Jobs in route order" aria-label="Enlarge: The day’s jobs in route order"><img src="../../assets/images/wastemart/06-jobs.webp" width="600" height="1298" alt="The day’s jobs in route order" loading="lazy" decoding="async"></a>
-    <figcaption><span>2 · Jobs in route order</span></figcaption>
-  </figure><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/09-capture-top.webp" data-zoom data-caption="4 · Capture the load" aria-label="Enlarge: Capture screen with manifest and quantity fields"><img src="../../assets/images/wastemart/09-capture-top.webp" width="600" height="1298" alt="Capture screen with manifest and quantity fields" loading="lazy" decoding="async"></a>
-    <figcaption><span>4 · Capture the load</span></figcaption>
-  </figure><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/12-signoff.webp" data-zoom data-caption="5 · Customer signs off" aria-label="Enlarge: Customer sign-off with signature pad"><img src="../../assets/images/wastemart/12-signoff.webp" width="600" height="1298" alt="Customer sign-off with signature pad" loading="lazy" decoding="async"></a>
-    <figcaption><span>5 · Customer signs off</span></figcaption>
-  </figure></div>
-    <p class="cx-stage__note">Design prototype · demo data</p>
-  </div></div>
+      <div class="mgc-cols" data-reveal>
+        <p>A driver’s day produces more than completed jobs. Vehicle details, waste manifests, disposal records and fuel activity all have to be captured, and each one has to be linked to the right job, the right truck and the right part of the day.</p>
+        <p>When these activities sit apart, work becomes harder to track, records get missed and the admin team loses visibility of what actually happened. The aim was one coherent mobile experience that connects them, without making the driver’s routine work more complicated.</p>
+      </div>
     </div>
   </section>
 
     
-  <section class="cx-sec" id="decisions" aria-labelledby="decisions-h">
+  <section class="mgc-sec mgc-sec--paper ax-part ax-part--paper paper" id="workflow" aria-labelledby="workflow-h">
     <div class="wrap">
-      <header class="cx-head">
-        <p class="cx-label">Decisions</p>
-        <div class="cx-head__main">
-          <h2 class="cx-h2" id="decisions-h">Three decisions that keep the driver moving.</h2>
-          
-        </div>
+      <header class="mgc-head mgc-head--lead" data-reveal>
+        <p class="ax-eyebrow">02 — Understanding the workflow</p>
+        <h2 class="mgc-t" id="workflow-h">Built from the brief, <i>checked against the day.</i></h2>
+        <p class="mgc-lead">The workflow was guided by the client’s brief and operational requirements. There was no direct access to drivers, so how drivers behave is an assumption to validate during rollout.</p>
       </header>
-      <div class="cx-body">
-  <div class="cx-split"><div class="cx-split__text">
-  <p class="cx-dec__n">Decision 01</p>
-  <h3 class="cx-h3">One job, one next action</h3>
-  <dl class="cx-rows"><div><dt>Problem</dt><dd>Drivers should not have to remember which step they are on.</dd></div><div><dt>Decision</dt><dd>One primary button whose label follows the job: Check in, Save manifest, Check out.</dd></div><div><dt>Why</dt><dd>The workflow drives the interface, not the driver’s memory.</dd></div></dl></div><div class="cx-split__visual">
-  <div class="cx-stage cx-stage--phones">
-    <div class="cx-stage__in"><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/07-job-detail.webp" data-zoom data-caption="Before work: Check in" aria-label="Enlarge: Job with a Confirm and Check In button"><img src="../../assets/images/wastemart/07-job-detail.webp" width="600" height="1298" alt="Job with a Confirm and Check In button" loading="lazy" decoding="async"></a>
-    <figcaption><span>Before work: Check in</span></figcaption>
-  </figure><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/14-manifest-saved.webp" data-zoom data-caption="After capture: Check out" aria-label="Enlarge: Job with a Check Out button"><img src="../../assets/images/wastemart/14-manifest-saved.webp" width="600" height="1298" alt="Job with a Check Out button" loading="lazy" decoding="async"></a>
-    <figcaption><span>After capture: Check out</span></figcaption>
-  </figure></div>
-    
-  </div></div></div>
       
-  <div class="cx-split"><div class="cx-split__text">
-  <p class="cx-dec__n">Decision 02</p>
-  <h3 class="cx-h3">Separate flows for each kind of evidence</h3>
-  <dl class="cx-rows"><div><dt>Problem</dt><dd>Paperwork, bins, bags and signatures are different kinds of proof.</dd></div><div><dt>Decision</dt><dd>A dedicated flow for each. A manifest cannot be saved without a signature.</dd></div><div><dt>Why</dt><dd>Each record stays clear for whoever checks it later.</dd></div></dl></div><div class="cx-split__visual">
-  <div class="cx-stage cx-stage--phones">
-    <div class="cx-stage__in"><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/10-bin-mismatch.webp" data-zoom data-caption="Bins removed and placed" aria-label="Enlarge: Bin movements with removed and placed tabs"><img src="../../assets/images/wastemart/10-bin-mismatch.webp" width="600" height="1298" alt="Bin movements with removed and placed tabs" loading="lazy" decoding="async"></a>
-    <figcaption><span>Bins removed and placed</span></figcaption>
-  </figure><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/11-scan.webp" data-zoom data-caption="Bags scanned" aria-label="Enlarge: Recycling bag barcode scanner"><img src="../../assets/images/wastemart/11-scan.webp" width="600" height="1298" alt="Recycling bag barcode scanner" loading="lazy" decoding="async"></a>
-    <figcaption><span>Bags scanned</span></figcaption>
-  </figure></div>
-    
-  </div></div></div>
-      
-  <div class="cx-split"><div class="cx-split__text">
-  <p class="cx-dec__n">Decision 03</p>
-  <h3 class="cx-h3">Ending the day is a review</h3>
-  <dl class="cx-rows"><div><dt>Problem</dt><dd>Drivers rush the close-out, when the office needs the most information.</dd></div><div><dt>Decision</dt><dd>End Day shows what is done, left and unsynced, and asks for a reason if work is outstanding.</dd></div><div><dt>Why</dt><dd>The office sees what was missed, and why.</dd></div></dl></div><div class="cx-split__visual">
-  <div class="cx-stage cx-stage--phones">
-    <div class="cx-stage__in"><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/18-shift.webp" data-zoom data-caption="Shift and sync status" aria-label="Enlarge: Shift controls with sync status and End Day"><img src="../../assets/images/wastemart/18-shift.webp" width="600" height="1298" alt="Shift controls with sync status and End Day" loading="lazy" decoding="async"></a>
-    <figcaption><span>Shift and sync status</span></figcaption>
-  </figure><figure class="cx-shot cx-shot--phone">
-    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/19-endday-review.webp" data-zoom data-caption="End-of-day review" aria-label="Enlarge: End workday summary of jobs and syncs"><img src="../../assets/images/wastemart/19-endday-review.webp" width="600" height="1298" alt="End workday summary of jobs and syncs" loading="lazy" decoding="async"></a>
-    <figcaption><span>End-of-day review</span></figcaption>
-  </figure></div>
-    
-  </div></div></div></div>
+      <ol class="mgc-groups wmc-groups" role="list" aria-label="The driver’s workday"><li data-reveal style="--i:0"><span class="mgc-groups__n">01</span><strong>Start the shift</strong><span>Start the shift and select the assigned vehicle.</span></li><li data-reveal style="--i:1"><span class="mgc-groups__n">02</span><strong>Work the jobs</strong><span>Review and complete the assigned jobs.</span></li><li data-reveal style="--i:2"><span class="mgc-groups__n">03</span><strong>Record the job</strong><span>Record job details and waste manifests.</span></li><li data-reveal style="--i:3"><span class="mgc-groups__n">04</span><strong>Disposal and fuel</strong><span>Capture disposal and fuel activity.</span></li><li data-reveal style="--i:4"><span class="mgc-groups__n">05</span><strong>End the shift</strong><span>Review outstanding work and records before ending the shift.</span></li></ol>
+      <p class="mgc-note" data-reveal><strong>What this means.</strong> The flow follows the operation as the client described it. Watching drivers on a real shift is the first thing to do once the app is in use.</p>
     </div>
   </section>
 
     
-  <section class="cx-sec" id="status" aria-labelledby="status-h">
+  <section class="mgc-sec mgc-sec--dark" id="environment" aria-labelledby="environment-h">
     <div class="wrap">
-      <header class="cx-head">
-        <p class="cx-label">Status</p>
-        <div class="cx-head__main">
-          <h2 class="cx-h2" id="status-h">Designed and prototyped. Next: testing with drivers.</h2>
-          <p class="cx-intro">The design is complete and development is underway. It has not launched or been tested with drivers, so no results are claimed.</p>
-        </div>
+      <header class="mgc-head mgc-head--lead" data-reveal>
+        <p class="ax-eyebrow">03 — Designing for the driver’s environment</p>
+        <h2 class="mgc-t" id="environment-h">A phone in the cab, <i>not at a desk.</i></h2>
+        <p class="mgc-lead">Glare, gloves and a moving vehicle were design considerations, not conditions tested in the field.</p>
       </header>
-      <div class="cx-body">
-  <ul class="cx-points cx-points--3" role="list"><li><strong>First shift</strong><span>Can a driver finish a job unaided on their first shift?</span></li><li><strong>The changing button</strong><span>Is the primary button understood as its label changes?</span></li><li><strong>Offline trust</strong><span>Is the sync status noticed, and trusted, when signal drops?</span></li></ul></div>
+      
+      <ol class="mgc-cards wmc-cards" role="list" aria-label="Five design considerations"><li data-reveal style="--i:0"><span class="mgc-cards__n">01</span><h3>Reachability</h3><p>Primary actions sit toward the bottom of the screen, within reach of a thumb.</p></li><li data-reveal style="--i:1"><span class="mgc-cards__n">02</span><h3>Touch interaction</h3><p>Generous touch areas, so a tap lands where it was meant to.</p></li><li data-reveal style="--i:2"><span class="mgc-cards__n">03</span><h3>Status visibility</h3><p>Colour is always paired with text, so status still reads in glare.</p></li><li data-reveal style="--i:3"><span class="mgc-cards__n">04</span><h3>Task focus</h3><p>One dominant action per screen.</p></li><li data-reveal style="--i:4"><span class="mgc-cards__n">05</span><h3>Progress visibility</h3><p>The stages of a job stay visible, so the driver knows where they are.</p></li></ol>
     </div>
   </section>
 
     
-  <footer class="cx-close">
+  <section class="mgc-sec mgc-sec--dark" id="decisions" aria-labelledby="decisions-h">
     <div class="wrap">
-      <div class="cx-actions"><a class="cx-btn cx-btn--primary" href="../../prototypes/wastemart.html" target="_blank" rel="noopener"><span>View prototype</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a></div>
-      <a class="cx-next" href="../../work/gemis/">
-        <span class="cx-next__label">Next case study</span>
-        <span class="cx-next__name">GEMIS Website</span>
-        <span class="cx-next__title">Building a digital identity for GEMIS.</span>
-        <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <header class="mgc-head" data-reveal>
+        <p class="ax-eyebrow">04 — Key product decisions</p>
+        <h2 class="mgc-t" id="decisions-h">Five decisions <i>that hold the day together.</i></h2>
+        
+      </header>
+      
+      <div class="mgc-decs">
+      
+  <article class="mgc-dec" id="vehicle" aria-labelledby="vehicle-h">
+    <div class="mgc-dec__visual" data-reveal>
+  <div class="mgc-mat wmc-phones wmc-phones--one"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/04-startday-ready.webp" data-zoom data-caption="Assigned vehicle" aria-label="Enlarge: Start of day: today’s date, the assigned vehicle CT-WM-417 with a Change button, and a note that the workday must be started first"><img src="../../assets/images/wastemart/04-startday-ready.webp" width="600" height="1298" alt="Start of day: today’s date, the assigned vehicle CT-WM-417 with a Change button, and a note that the workday must be started first" loading="lazy" decoding="async"></a>
+    <figcaption><span>Assigned vehicle</span></figcaption>
+  </figure></div></div>
+    <div class="mgc-dec__text" data-reveal style="--i:1">
+      <p class="ax-eyebrow">Decision 01</p>
+      <h3 class="mgc-dec__t" id="vehicle-h">Vehicle selection<br>before work begins.</h3>
+      <div class="cx-prose"><p>Fuel, disposal and manifests all have to be tied to the correct truck. So the day starts by confirming the assigned vehicle, and nothing else opens until the workday has started.</p><p>Every record after that carries the vehicle with it, so no one has to work out later which truck it came from.</p></div>
+      <ul class="mgc-chips" role="list"><li>Vehicle first</li><li>Start Day required</li><li>Records linked to the truck</li></ul>
+    </div>
+  </article>
+      
+  <article class="mgc-dec mgc-dec--flip" id="lifecycle" aria-labelledby="lifecycle-h">
+    <div class="mgc-dec__visual" data-reveal>
+  <div class="wmc-life" role="group" aria-label="The job lifecycle">
+    <ol class="wmc-life__stages" role="list"><li><span aria-hidden="true">1</span>Assigned</li><li><span aria-hidden="true">2</span>Checked in</li><li><span aria-hidden="true">3</span>Details captured</li><li><span aria-hidden="true">4</span>Manifest saved</li><li class="is-end"><span aria-hidden="true">5</span>Completed</li></ol>
+    <p class="wmc-life__abort"><span aria-hidden="true">↳</span> <strong>Aborted</strong> Any stage before completion, with a reason</p>
+  </div>
+  <div class="mgc-mat wmc-phones"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/16-jobs-progress.webp" data-zoom data-caption="Stages on the jobs list" aria-label="Enlarge: The jobs dashboard: one of nine jobs done, the first job marked Completed and the rest Assigned"><img src="../../assets/images/wastemart/16-jobs-progress.webp" width="600" height="1298" alt="The jobs dashboard: one of nine jobs done, the first job marked Completed and the rest Assigned" loading="lazy" decoding="async"></a>
+    <figcaption><span>Stages on the jobs list</span></figcaption>
+  </figure><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/07-job-detail.webp" data-zoom data-caption="Before check-in" aria-label="Enlarge: A job’s details: client, address, directions, job description and captured details, with Confirm and Check In"><img src="../../assets/images/wastemart/07-job-detail.webp" width="600" height="1298" alt="A job’s details: client, address, directions, job description and captured details, with Confirm and Check In" loading="lazy" decoding="async"></a>
+    <figcaption><span>Before check-in</span></figcaption>
+  </figure></div></div>
+    <div class="mgc-dec__text" data-reveal style="--i:1">
+      <p class="ax-eyebrow">Decision 02</p>
+      <h3 class="mgc-dec__t" id="lifecycle-h">A staged lifecycle,<br>not done or not done.</h3>
+      <div class="cx-prose"><p>A two-state status hides where a job really is. Each job moves through five stages, and an abort path records why a job was stopped instead of letting it quietly disappear.</p><p>The stage shows on the jobs list and on the job itself, so progress is visible at a glance.</p></div>
+      
+    </div>
+  </article>
+      
+  <article class="mgc-dec" id="check-out" aria-labelledby="check-out-h">
+    <div class="mgc-dec__visual" data-reveal>
+  <div class="mgc-mat wmc-phones"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/09-capture-top.webp" data-zoom data-caption="Manifest, still editable" aria-label="Enlarge: Manifest capture: manifest numbers, a photo of the manual manifest, waste description, quantity and disposal site, with Save Manifest"><img src="../../assets/images/wastemart/09-capture-top.webp" width="600" height="1298" alt="Manifest capture: manifest numbers, a photo of the manual manifest, waste description, quantity and disposal site, with Save Manifest" loading="lazy" decoding="async"></a>
+    <figcaption><span>Manifest, still editable</span></figcaption>
+  </figure><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/14-manifest-saved.webp" data-zoom data-caption="Check out commits it" aria-label="Enlarge: The job after the manifest is saved: captured details with an Edit button, and Check Out"><img src="../../assets/images/wastemart/14-manifest-saved.webp" width="600" height="1298" alt="The job after the manifest is saved: captured details with an Edit button, and Check Out" loading="lazy" decoding="async"></a>
+    <figcaption><span>Check out commits it</span></figcaption>
+  </figure></div></div>
+    <div class="mgc-dec__text" data-reveal style="--i:1">
+      <p class="ax-eyebrow">Decision 03</p>
+      <h3 class="mgc-dec__t" id="check-out-h">Check-out as the<br>record commit point.</h3>
+      <div class="cx-prose"><p>Mistakes happen while a job is still open. The manifest stays editable until check-out, so a driver can correct it on site.</p><p>Checking out is the moment the job’s record is committed. After that it is the record of what happened.</p></div>
+      <ul class="mgc-chips" role="list"><li>Editable until check-out</li><li>One clear commit point</li></ul>
+    </div>
+  </article>
+      
+  <article class="mgc-dec mgc-dec--flip" id="confirmation" aria-labelledby="confirmation-h">
+    <div class="mgc-dec__visual" data-reveal>
+  <div class="mgc-mat wmc-phones"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/08-checkin-confirm.webp" data-zoom data-caption="Check-in confirmation" aria-label="Enlarge: Confirm Check-In dialog listing the client, address, time and vehicle, with Cancel and Yes, Check In"><img src="../../assets/images/wastemart/08-checkin-confirm.webp" width="600" height="1298" alt="Confirm Check-In dialog listing the client, address, time and vehicle, with Cancel and Yes, Check In" loading="lazy" decoding="async"></a>
+    <figcaption><span>Check-in confirmation</span></figcaption>
+  </figure><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/19-endday-review.webp" data-zoom data-caption="End of day: always confirmed" aria-label="Enlarge: End Workday dialog: completed and remaining jobs, pending uploads and failed syncs, and a review-required warning"><img src="../../assets/images/wastemart/19-endday-review.webp" width="600" height="1298" alt="End Workday dialog: completed and remaining jobs, pending uploads and failed syncs, and a review-required warning" loading="lazy" decoding="async"></a>
+    <figcaption><span>End of day: always confirmed</span></figcaption>
+  </figure></div></div>
+    <div class="mgc-dec__text" data-reveal style="--i:1">
+      <p class="ax-eyebrow">Decision 04</p>
+      <h3 class="mgc-dec__t" id="confirmation-h">Confirmation versus<br>confirmation fatigue.</h3>
+      <div class="cx-prose"><p>The prototype asks for confirmation at check-in, when saving the manifest and at check-out. Asked too often, confirmations get tapped through without being read.</p><p>Next, I would keep explicit confirmation for check-out, abort and the end of the day, and make routine transitions reversible without a prompt.</p></div>
+      <ul class="mgc-chips" role="list"><li>Confirm what can’t be undone</li><li>Undo for the rest</li></ul>
+    </div>
+  </article>
+      
+  <article class="mgc-dec" id="connectivity" aria-labelledby="connectivity-h">
+    <div class="mgc-dec__visual" data-reveal>
+  <div class="mgc-mat wmc-phones wmc-phones--one"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/18-shift.webp" data-zoom data-caption="Sync status and offline queue" aria-label="Enlarge: Shift controls: shift active, View Activity, Sync Status showing all data synced, an empty Offline Queue and End Day"><img src="../../assets/images/wastemart/18-shift.webp" width="600" height="1298" alt="Shift controls: shift active, View Activity, Sync Status showing all data synced, an empty Offline Queue and End Day" loading="lazy" decoding="async"></a>
+    <figcaption><span>Sync status and offline queue</span></figcaption>
+  </figure></div></div>
+    <div class="mgc-dec__text" data-reveal style="--i:1">
+      <p class="ax-eyebrow">Decision 05</p>
+      <h3 class="mgc-dec__t" id="connectivity-h">Connectivity as part<br>of the experience.</h3>
+      <div class="cx-prose"><p>Signal comes and goes on a route. Instead of hiding it, the app shows the state of each record: synced, queued or failed.</p><p>The driver can see that work is safe on the phone and will upload when signal returns, and the end of the day shows anything still waiting.</p></div>
+      <ul class="mgc-chips" role="list"><li>Synced</li><li>Queued</li><li>Failed</li></ul>
+    </div>
+  </article>
+      </div>
+    </div>
+  </section>
+
+    
+  <section class="mgc-sec mgc-sec--paper ax-part ax-part--paper paper" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <header class="mgc-head" data-reveal>
+        <p class="ax-eyebrow">05 — The experience</p>
+        <h2 class="mgc-t" id="experience-h">Five screens, <i>one workday.</i></h2>
+        
+      </header>
+      
+      <ol class="wmc-flow" role="list" aria-label="The experience, screen by screen"><li data-reveal style="--i:0"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/04-startday-ready.webp" data-zoom data-caption="Start of day with the assigned vehicle" aria-label="Enlarge: Start of day with the assigned vehicle"><img src="../../assets/images/wastemart/04-startday-ready.webp" width="600" height="1298" alt="Start of day with the assigned vehicle" loading="lazy" decoding="async"></a>
+    
+  </figure><p class="wmc-flow__n">01</p><h3>Start workday</h3><p>Confirm the date and the assigned vehicle, then start the day.</p></li><li data-reveal style="--i:1"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/06-jobs.webp" data-zoom data-caption="The jobs dashboard with nine assigned jobs" aria-label="Enlarge: The jobs dashboard with nine assigned jobs"><img src="../../assets/images/wastemart/06-jobs.webp" width="600" height="1298" alt="The jobs dashboard with nine assigned jobs" loading="lazy" decoding="async"></a>
+    
+  </figure><p class="wmc-flow__n">02</p><h3>Jobs dashboard</h3><p>The day’s jobs in route order, with progress and the disposal site.</p></li><li data-reveal style="--i:2"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/07-job-detail.webp" data-zoom data-caption="A job’s details with Confirm and Check In" aria-label="Enlarge: A job’s details with Confirm and Check In"><img src="../../assets/images/wastemart/07-job-detail.webp" width="600" height="1298" alt="A job’s details with Confirm and Check In" loading="lazy" decoding="async"></a>
+    
+  </figure><p class="wmc-flow__n">03</p><h3>Job details</h3><p>Where to go, what to collect and one clear next action.</p></li><li data-reveal style="--i:3"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/09-capture-top.webp" data-zoom data-caption="The manifest capture form" aria-label="Enlarge: The manifest capture form"><img src="../../assets/images/wastemart/09-capture-top.webp" width="600" height="1298" alt="The manifest capture form" loading="lazy" decoding="async"></a>
+    
+  </figure><p class="wmc-flow__n">04</p><h3>Manifest capture</h3><p>Manifest, waste, quantity, bins and bags, in one place.</p></li><li data-reveal style="--i:4"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/18-shift.webp" data-zoom data-caption="Shift controls with sync status and End Day" aria-label="Enlarge: Shift controls with sync status and End Day"><img src="../../assets/images/wastemart/18-shift.webp" width="600" height="1298" alt="Shift controls with sync status and End Day" loading="lazy" decoding="async"></a>
+    
+  </figure><p class="wmc-flow__n">05</p><h3>Activity and shift review</h3><p>Records, sync status and the end-of-day review.</p></li></ol>
+      <p class="wmc-src" data-reveal>Prototype · sample data</p>
+    </div>
+  </section>
+
+    
+  <section class="mgc-sec mgc-sec--dark" id="records" aria-labelledby="records-h">
+    <div class="wrap">
+      <header class="mgc-head" data-reveal>
+        <p class="ax-eyebrow">06 — Traceability and record keeping</p>
+        <h2 class="mgc-t" id="records-h">The job and its records, <i>kept together.</i></h2>
+        
+      </header>
+      
+      <div class="wmc-split">
+        <div data-reveal>
+          <div class="cx-prose"><p>Manifests, disposal records and fuel activity sit in one shared workflow instead of separate tools. Disposal records carry their ticket references, and fuel activity is linked to the vehicle that used it.</p><p>The prototype includes a history of each record type, search across them and the sync state of every record.</p></div>
+          <blockquote class="wmc-quote"><p>A completed job without its supporting records leaves an incomplete operational picture.</p></blockquote>
+        </div>
+        
+  <div class="mgc-mat wmc-phones wmc-phones--one"><figure class="cx-shot cx-shot--phone">
+    <a class="cx-shot__frame zoom" href="../../assets/images/wastemart/17-activity.webp" data-zoom data-caption="Records and search" aria-label="Enlarge: Activity: search dumps, fuel or manifests, then Dump Records, Fuel Activity and Manifests with counts"><img src="../../assets/images/wastemart/17-activity.webp" width="600" height="1298" alt="Activity: search dumps, fuel or manifests, then Dump Records, Fuel Activity and Manifests with counts" loading="lazy" decoding="async"></a>
+    <figcaption><span>Records and search</span></figcaption>
+  </figure></div>
+      </div>
+    </div>
+  </section>
+
+    
+  <section class="mgc-sec mgc-sec--dark" id="system" aria-labelledby="system-h">
+    <div class="wrap">
+      <header class="mgc-head" data-reveal>
+        <p class="ax-eyebrow">07 — Design system and engineering handoff</p>
+        <h2 class="mgc-t" id="system-h">Components first, <i>screens second.</i></h2>
+        
+      </header>
+      
+      <div class="mgc-cols" data-reveal>
+        <p>The screens are built from a small design system, so the engineering team builds from shared components instead of one-off screens.</p>
+        <p>The interactive prototype supports the handoff: engineers can walk through the real flow, see every state and check how one screen leads to the next.</p>
+      </div>
+      <ul class="wmc-ds" role="list" aria-label="What the design system covers"><li data-reveal style="--i:0"><strong>Foundations</strong><span>Colour and typography</span></li><li data-reveal style="--i:1"><strong>Inputs</strong><span>Buttons, form fields and status indicators</span></li><li data-reveal style="--i:2"><strong>Structure</strong><span>Cards, navigation and progress components</span></li><li data-reveal style="--i:3"><strong>Feedback</strong><span>Confirmation dialogs and sync states</span></li></ul>
+    </div>
+  </section>
+
+    
+  <section class="mgc-sec mgc-sec--paper ax-part ax-part--paper paper" id="success" aria-labelledby="success-h">
+    <div class="wrap">
+      <header class="mgc-head mgc-head--lead" data-reveal>
+        <p class="ax-eyebrow">08 — Measuring success</p>
+        <h2 class="mgc-t" id="success-h">How we would know <i>it works.</i></h2>
+        <p class="mgc-lead">These are proposed evaluation measures, not results claimed from the current prototype.</p>
+      </header>
+      
+      <ul class="mgc-status wmc-measures" role="list"><li class="mgc-status__card mgc-status__card--open" data-reveal style="--i:0"><p class="mgc-status__k">Completion</p><h3>Job completion and record-submission rates</h3></li><li class="mgc-status__card mgc-status__card--open" data-reveal style="--i:1"><p class="mgc-status__k">Quality</p><h3>Missing or incomplete manifests</h3></li><li class="mgc-status__card mgc-status__card--open" data-reveal style="--i:2"><p class="mgc-status__k">Speed</p><h3>Time on key tasks</h3></li><li class="mgc-status__card mgc-status__card--open" data-reveal style="--i:3"><p class="mgc-status__k">Sync</p><h3>Records waiting to sync</h3></li><li class="mgc-status__card mgc-status__card--open" data-reveal style="--i:4"><p class="mgc-status__k">Drivers</p><h3>Driver feedback</h3></li></ul>
+      <div class="ax-actions mgc-status__actions"><a class="cx-btn cx-btn--primary" href="../../prototypes/wastemart.html" target="_blank" rel="noopener"><span>Try the prototype</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a class="cx-btn" href="../../contact/"><span>Get in touch</span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+    </div>
+  </section>
+
+    <section class="wmc-end" aria-label="Closing thought">
+      <div class="wrap">
+        <p class="wmc-end__q" data-reveal>The job isn’t finished when the truck leaves the site. <i>It’s finished when the work and its records are properly connected.</i></p>
+      </div>
+    </section>
+
+    
+  <footer class="ax-close">
+    <div class="wrap">
+      <p class="ax-eyebrow">Next case study</p>
+      <a class="ax-next" href="../../work/gemis/">
+        <span class="ax-next__name">GEMIS Website</span>
+        <span class="ax-next__title">Building a digital identity for GEMIS.</span>
+        <span class="ax-next__go" aria-hidden="true"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a>
+      
     </div>
   </footer>
-    
-    
-    
   </article>
 </main>
 

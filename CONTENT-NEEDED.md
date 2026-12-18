@@ -15,9 +15,10 @@ nothing missing is presented as fact. Supply the item, replace the
 
 ## WasteMart
 
-- [ ] **WasteMart: design timeline and when development started**
-- [ ] **WasteMart: the wider product and whether the client can be named**
-- [ ] **WasteMart: which features are implemented, plus build screenshots**
+- [ ] **WasteMart: whether the client can be named** — the page says “Client project” only.
+- [ ] **WasteMart: the design timeline and when development started**
+- [ ] **WasteMart: which features are built, with build screenshots** — the page shows only the prototype.
+- [ ] **WasteMart: findings from drivers once the app is in use** — driver behaviour, glare, gloves and vehicle movement stay described as assumptions until then.
 
 ## GEMIS Website
 

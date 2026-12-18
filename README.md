@@ -84,7 +84,9 @@ click-through (`FILMS` in `home.mjs`): ManaGEM and GEMIS in a browser window,
 WasteMart in a phone. ManaGEM is recorded with `tools/managem-video`; WasteMart
 (from `prototypes/wastemart.html`) and GEMIS (from the HTML/CSS reference build in
 the `gemis-site` repository) with `tools/click-through` (`record.js`, then
-`encode.py`), into `assets/video/<slug>/`. Films pause off screen and on the pause
+`encode.py`), into `assets/video/<slug>/`. The WasteMart case study
+(`case-wastemart.mjs`, styles in `16-case-wastemart.css`) uses the ManaGEM layout
+and plays the same WasteMart film in its hero. Films pause off screen and on the pause
 button, and never start with reduced motion. Gallery cards open the whole mockup
 in a dialog (arrows, arrow keys, Esc); the large images are in
 `assets/images/gallery/full/` and load only when opened. Nothing else is scored
