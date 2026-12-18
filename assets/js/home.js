@@ -180,6 +180,40 @@
     box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) pause(false); });
   });
 
+  // Gallery: select a mockup to see it larger. One dialog serves every card;
+  // arrows and the arrow keys step through the products, Esc or the backdrop closes.
+  // The row holds still while the dialog is open.
+  var zoom = $('[data-zoom]'), gal = $('[data-gal]');
+  if (zoom && typeof zoom.showModal === 'function') {
+    var cards = $$('.gal__set:not(.gal__set--copy) [data-zoom-i]'), zi = 0, opener = null;
+    var zImg = $('[data-zoom-img]', zoom), zName = $('[data-zoom-name]', zoom), zKind = $('[data-zoom-kind]', zoom), zCount = $('[data-zoom-count]', zoom), zCase = $('[data-zoom-case]', zoom);
+    function fill(i) {
+      zi = (i + cards.length) % cards.length;
+      var d = cards[zi].dataset;
+      zImg.width = +d.w; zImg.height = +d.h; zImg.alt = d.alt; zImg.src = d.src;
+      zName.textContent = d.name; zKind.textContent = d.kind; zCount.textContent = (zi + 1) + ' / ' + cards.length;
+      if (d.href) { zCase.href = d.href; zCase.hidden = false; } else { zCase.hidden = true; zCase.removeAttribute('href'); }
+      if (!reduce) { zImg.style.animation = 'none'; zImg.getBoundingClientRect(); zImg.style.animation = ''; }
+    }
+    $$('[data-zoom-i]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.getAttribute('data-zoom-i');
+        opener = b.closest('.gal__set--copy') ? cards[i] : b;
+        fill(i);
+        if (gal) gal.classList.add('is-held');
+        zoom.showModal();
+      });
+    });
+    $$('[data-zoom-step]', zoom).forEach(function (b) { b.addEventListener('click', function () { fill(zi + +b.getAttribute('data-zoom-step')); }); });
+    $('[data-zoom-close]', zoom).addEventListener('click', function () { zoom.close(); });
+    zoom.addEventListener('click', function (e) { if (e.target === zoom || e.target.classList.contains('zoom__fig')) zoom.close(); });
+    zoom.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') fill(zi + 1); else if (e.key === 'ArrowLeft') fill(zi - 1); });
+    zoom.addEventListener('close', function () {
+      if (gal) gal.classList.remove('is-held');
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    });
+  }
+
   // Copy email.
   $$('[data-copy]').forEach(function (b) {
     var label = $('[data-copy-label]', b), orig = label.textContent;

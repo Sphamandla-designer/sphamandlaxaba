@@ -158,37 +158,54 @@ const overview = (ctx) => `
 // their case study; the rest are pictures only. The GEMIS card composes its
 // live home page on navy (kind 'screen'), as it has no finished mockup.
 const GALLERY = [
-  { key: 'gallery/managem', shape: 'wide', name: 'ManaGEM', kind: 'ERP', slug: 'managem', alt: 'ManaGEM dashboard on a laptop' },
+  { key: 'gallery/managem', full: ['mockups/managem-1600.webp', 1600, 1200], shape: 'wide', name: 'ManaGEM', kind: 'ERP', slug: 'managem', alt: 'ManaGEM dashboard on a laptop' },
   { key: 'gallery/bank-app', shape: 'tall', name: 'Banking app', kind: 'App', alt: 'A banking app on a phone: choose your bank' },
   { key: 'gallery/cmaxx-web', shape: 'wide', name: 'CMAXX WiFi', kind: 'Web', alt: 'CMAXX WiFi Solutions website on a laptop' },
   { key: 'gallery/coach-app', shape: 'tall', name: 'Coaching app', kind: 'App', alt: 'A coaching app on a phone' },
-  { key: 'gemis/live-home', shape: 'tall', screen: true, bg: '#0d1a36', name: 'GEMIS', kind: 'Web', slug: 'gemis', alt: 'GEMIS website home page' },
+  { key: 'gemis/live-home', full: ['gemis/live-home-1600.webp', 1600, 800], shape: 'tall', screen: true, bg: '#0d1a36', name: 'GEMIS', kind: 'Web', slug: 'gemis', alt: 'GEMIS website home page' },
   { key: 'gallery/fashion-web', shape: 'wide', name: 'Fashion store', kind: 'Web', alt: 'A fashion e-commerce website on a laptop' },
   { key: 'gallery/fleet-app', shape: 'tall', name: 'LRI Fleet', kind: 'App', alt: 'LRI Fleet driver app on a phone' },
   { key: 'gallery/logistics-web', shape: 'wide', name: 'Logistics site', kind: 'Web', alt: 'A coal and bulk mineral logistics website on a laptop' },
   { key: 'gallery/portfolio-app', shape: 'tall', name: 'Portfolio app', kind: 'App', alt: 'A designer profile app on a phone' },
-  { key: 'gallery/wastemart', shape: 'wide', name: 'WasteMart', kind: 'App', slug: 'wastemart', alt: 'WasteMart driver app on a phone' },
+  { key: 'gallery/wastemart', full: ['mockups/wastemart-1600.webp', 1600, 1200], shape: 'wide', name: 'WasteMart', kind: 'App', slug: 'wastemart', alt: 'WasteMart driver app on a phone' },
   { key: 'gallery/property-app', shape: 'tall', name: 'Property app', kind: 'App', alt: 'A rental property app on a phone' },
   { key: 'gallery/ax-brand-book', shape: 'wide', name: 'AX-Channels', kind: 'Brand', alt: 'AX-Channels brand guidelines book' },
 ];
 
+// The enlarged image: the whole mockup, uncropped, from assets/images/gallery/full/
+// (or the case study's own image), loaded only when a card is opened.
+const FULL = { 'bank-app': [1800, 1350], 'cmaxx-web': [1800, 1350], 'coach-app': [1800, 1511], 'fashion-web': [1800, 1350], 'fleet-app': [1705, 1800], 'logistics-web': [1800, 1350], 'portfolio-app': [1800, 1350], 'property-app': [1000, 750], 'ax-brand-book': [1800, 1200] };
+const fullOf = (g) => {
+  if (g.full) return g.full;
+  const name = g.key.split('/')[1];
+  return [`gallery/full/${name}.webp`, ...FULL[name]];
+};
+
 const gallery = (ctx) => {
-  const card = (g, copy) => {
+  const card = (g, i, copy) => {
     const pic = img(ctx, g.key, copy ? '' : g.alt, { sizes: g.shape === 'wide' ? '(min-width: 900px) 650px, 90vw' : '(min-width: 900px) 370px, 60vw' });
     const inner = g.screen ? `<span class="gal__screen">${pic}</span>` : `<span class="gal__cover">${pic}</span>`;
-    const tag = `<span class="gal__tag"${copy ? '' : ' aria-hidden="true"'}>${g.name}<i>${g.kind}</i></span>`;
-    const body = g.slug
-      ? `<a href="${caseUrl(ctx, g.slug)}"${copy ? ' tabindex="-1"' : ''}>${inner}${tag}${copy ? '' : `<span class="sr">View the ${g.name} case study</span>`}</a>`
-      : `<div class="gal__fig">${inner}${tag}</div>`;
-    return `<li class="gal__card gal__card--${g.shape}"${g.bg ? ` style="--bg:${g.bg}"` : ''}>${body}</li>`;
+    const [src, w, h] = fullOf(g);
+    const data = `data-zoom-i="${i}" data-src="${url(ctx, `assets/images/${src}`)}" data-w="${w}" data-h="${h}" data-name="${esc(g.name)}" data-kind="${g.kind}" data-alt="${esc(g.alt)}"${g.slug ? ` data-href="${caseUrl(ctx, g.slug)}"` : ''}`;
+    return `<li class="gal__card gal__card--${g.shape}"${g.bg ? ` style="--bg:${g.bg}"` : ''}><button class="gal__btn" type="button" ${data}${copy ? ' tabindex="-1"' : ` aria-label="Enlarge: ${esc(g.alt)}"`}>${inner}<span class="gal__tag" aria-hidden="true">${g.name}<i>${g.kind}</i></span><span class="gal__plus" aria-hidden="true"></span></button></li>`;
   };
   return `
-    <div class="gal" data-gal role="region" aria-label="Selected mockups">
+    <div class="gal" data-gal role="region" aria-label="Selected mockups. Select one to see it larger.">
       <div class="gal__track">
-        <ul class="gal__set" role="list">${GALLERY.map((g) => card(g, false)).join('')}</ul>
-        <ul class="gal__set gal__set--copy" role="list" aria-hidden="true">${GALLERY.map((g) => card(g, true)).join('')}</ul>
+        <ul class="gal__set" role="list">${GALLERY.map((g, i) => card(g, i, false)).join('')}</ul>
+        <ul class="gal__set gal__set--copy" role="list" aria-hidden="true">${GALLERY.map((g, i) => card(g, i, true)).join('')}</ul>
       </div>
-    </div>`;
+    </div>
+    <dialog class="zoom" data-zoom aria-labelledby="zoom-t">
+      <div class="zoom__bar">
+        <p class="zoom__t" id="zoom-t"><b data-zoom-name></b><i data-zoom-kind></i><span data-zoom-count></span></p>
+        <a class="btn btn--paper" data-zoom-case hidden><span>View case study</span>${ic.out}</a>
+        <button class="zoom__x" type="button" data-zoom-close aria-label="Close">${svg('<path d="M5 5l10 10M15 5 5 15"/>')}</button>
+      </div>
+      <figure class="zoom__fig"><img data-zoom-img alt=""></figure>
+      <button class="zoom__nav zoom__nav--prev" type="button" data-zoom-step="-1" aria-label="Previous mockup">${svg('<path d="M16 10H4M8.5 5.5 4 10l4.5 4.5"/>')}</button>
+      <button class="zoom__nav zoom__nav--next" type="button" data-zoom-step="1" aria-label="Next mockup">${ic.arrow}</button>
+    </dialog>`;
 };
 
 const statement = (ctx) => `
@@ -211,40 +228,35 @@ const statement = (ctx) => `
     ${gallery(ctx)}
   </section>`;
 
-// Screens each card plays through: [image key, short label].
-const SCREENS = {
-  wastemart: [['06-jobs', 'Jobs'], ['07-job-detail', 'Job'], ['09-capture-top', 'Evidence'], ['12-signoff', 'Sign-off'], ['19-endday-review', 'End of day']],
-  gemis: [['live-home', 'Home'], ['live-solutions', 'Solutions'], ['live-work', 'Case studies'], ['live-story', 'Our story'], ['live-contact', 'Contact']],
-};
 const glyph = { pause: '<svg viewBox="0 0 20 20" aria-hidden="true" class="g-pause"><path d="M7 5v10M13 5v10"/></svg>', play: '<svg viewBox="0 0 20 20" aria-hidden="true" class="g-play"><path d="M7 4.5v11l9-5.500z"/></svg>' };
 
-// ManaGEM plays the round 2 prototype click-through (the case study hero film)
-// in a browser window instead of slides. Muted, looping, starts in view.
-const film = (ctx, p) => {
-  const v = (f) => url(ctx, `assets/video/managem/${f}`);
-  return `<div class="pj__media pj__media--film" data-film>
-      <figure class="pj__win">
-        <span class="pj__chrome" aria-hidden="true"><i></i><i></i><i></i></span>
-        <video muted loop playsinline preload="metadata" controls width="2560" height="1600" poster="${v('click-through-poster-1600.webp')}"
-               aria-label="A 10-second click-through of the round 2 ${p.name} prototype with demo data: the dashboard, My tasks, the site jobs list, one job record and the Invoices page.">
-          <source src="${v('click-through-1280.mp4')}" type="video/mp4" media="(max-width: 899px)">
-          <source src="${v('click-through-2560.mp4')}" type="video/mp4">
-        </video>
-      </figure>
-      <p class="pj__cap"><span>Round 2 prototype</span><span>Demo data</span></p>
-      <button class="pj__toggle" type="button" data-film-toggle aria-label="Play" hidden>${glyph.pause}${glyph.play}</button>
-    </div>`;
+// Each card plays an auto-playing click-through of the product: muted, looping,
+// starts in view, pauses off screen (the [data-film] block in assets/js/home.js).
+// ManaGEM and GEMIS play in a browser window, WasteMart in a phone. Recorded with
+// tools/managem-video (ManaGEM) and tools/click-through (WasteMart, GEMIS).
+const FILMS = {
+  managem: { frame: 'win', big: 2560, small: 1280, w: 2560, h: 1600, poster: 'click-through-poster-1600.webp', cap: ['Round 2 prototype', 'Demo data'],
+    label: 'A 10-second click-through of the round 2 ManaGEM prototype with demo data: the dashboard, My tasks, the site jobs list, one job record and the Invoices page.' },
+  wastemart: { frame: 'phone', big: 720, small: 360, w: 720, h: 1558, poster: 'click-through-poster-720.webp', cap: ['Prototype', 'Sample data'],
+    label: 'An 11-second click-through of the WasteMart driver app prototype with sample data: the jobs list, a job, check-in, capture details, customer sign-off and saving the manifest.' },
+  gemis: { frame: 'win', big: 1920, small: 1280, w: 1920, h: 1200, poster: 'click-through-poster-1600.webp', cap: ['Website', 'HTML/CSS reference'],
+    label: 'A 10-second click-through of the GEMIS website: the home page, the solutions, custom software development, case studies and our story.' },
 };
 
-const player = (ctx, p) => {
-  if (p.slug === 'managem') return film(ctx, p);
-  const shots = SCREENS[p.slug];
-  return `<div class="pj__media" data-player>
-      <div class="pj__stage">${shots.map(([k, l], i) => `<figure class="pj__slide${i === 0 ? ' is-on' : ''}" data-slide>${img(ctx, `${p.slug}/${k}`, `${p.name}: ${l}`, { sizes: p.slug !== 'wastemart' ? '(min-width: 1100px) 760px, 130vw' : '220px' })}</figure>`).join('')}</div>
-      <button class="pj__next" type="button" data-next aria-label="Next ${p.name} screen"></button>
-      <div class="pj__bars" role="group" aria-label="${p.name} screens">${shots.map(([, l], i) => `<button type="button" data-bar aria-label="${l}" aria-pressed="${i === 0}"><i></i></button>`).join('')}</div>
-      <p class="pj__cap"><span data-cap>${shots[0][1]}</span><span data-count>1 / ${shots.length}</span></p>
-      <button class="pj__toggle" type="button" data-toggle aria-label="Pause" hidden>${glyph.pause}${glyph.play}</button>
+const film = (ctx, p) => {
+  const f = FILMS[p.slug];
+  const v = (file) => url(ctx, `assets/video/${p.slug}/${file}`);
+  const video = `<video muted loop playsinline preload="metadata" controls width="${f.w}" height="${f.h}" poster="${v(f.poster)}" aria-label="${f.label}">
+          <source src="${v(`click-through-${f.small}.mp4`)}" type="video/mp4" media="(max-width: 899px)">
+          <source src="${v(`click-through-${f.big}.mp4`)}" type="video/mp4">
+        </video>`;
+  const frame = f.frame === 'phone'
+    ? `<figure class="pj__phone">${video}</figure>`
+    : `<figure class="pj__win"><span class="pj__chrome" aria-hidden="true"><i></i><i></i><i></i></span>${video}</figure>`;
+  return `<div class="pj__media pj__media--film pj__media--${f.frame}" data-film>
+      ${frame}
+      <p class="pj__cap"><span>${f.cap[0]}</span><span>${f.cap[1]}</span></p>
+      <button class="pj__toggle" type="button" data-film-toggle aria-label="Play" hidden>${glyph.pause}${glyph.play}</button>
     </div>`;
 };
 
@@ -268,7 +280,7 @@ const work = (ctx) => `
               ${btn(ext ? ph : url(ctx, ph), `${pl}<span class="sr"> for ${p.name} (opens in a new tab)</span>`, { tone: 'line', attrs: 'target="_blank" rel="noopener"' })}
             </p>
           </div>
-          ${player(ctx, p)}
+          ${film(ctx, p)}
         </article>`; }).join('')}
       </div>
     </div>
