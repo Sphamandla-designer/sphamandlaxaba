@@ -335,20 +335,19 @@ html:not(.js) .pj__bars, html:not(.js) .pj__next, html:not(.js) .pj__cap span:la
 .gal { margin-top: clamp(56px, 8vw, 120px); overflow: hidden; }
 .gal__track { display: flex; width: max-content; }
 .gal__set { display: flex; gap: 12px; padding-right: 12px; }
-.gal__card { flex: none; width: calc(var(--gh) * 0.71); height: var(--gh); --gh: clamp(300px, 34vw, 520px); }
-.gal__card a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 18px; background: var(--bg, var(--card)); color: #fff; text-decoration: none; isolation: isolate; }
+.gal__card { flex: none; height: var(--gh); --gh: clamp(300px, 34vw, 520px); }
+.gal__card--tall { width: calc(var(--gh) * 0.71); }
+.gal__card--wide { width: calc(var(--gh) * 1.25); }
+.gal__card a, .gal__fig { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 18px; background: var(--bg, var(--card)); color: #fff; text-decoration: none; isolation: isolate; }
 .gal__card img { display: block; }
 .gal__cover, .gal__cover img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gal__cover img { object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform 1200ms var(--ease); }
-.gal__phone { position: absolute; left: 50%; top: 9%; width: 62%; padding: 6px; border-radius: 30px; background: #0b0b0c; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55); transform: translateX(-50%) rotate(-4deg); transition: transform 1200ms var(--ease); }
-.gal__phone img { width: 100%; height: auto; border-radius: 24px; }
+.gal__cover img { object-fit: cover; transition: transform 1200ms var(--ease); }
 .gal__screen { position: absolute; left: 12%; top: 14%; width: 210%; padding: 6px; border-radius: 12px; background: rgba(255, 255, 255, 0.14); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5); transition: transform 1200ms var(--ease); }
 .gal__screen img { width: 100%; height: auto; border-radius: 7px; }
-.gal__card a:hover .gal__cover img { transform: scale(1.05); }
-.gal__card a:hover .gal__phone { transform: translateX(-50%) rotate(0deg) translateY(-8px); }
-.gal__card a:hover .gal__screen { transform: translateX(-8%); }
+.gal__card:hover .gal__cover img { transform: scale(1.05); }
+.gal__card:hover .gal__screen { transform: translateX(-8%); }
 .gal__tag { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; border-radius: 999px; background: rgba(10, 10, 10, 0.72); backdrop-filter: blur(8px); font: 600 0.75rem/1 var(--font); }
-.gal__tag i { padding: 4px 7px; border-radius: 999px; background: #fff; color: var(--black); font: 700 0.625rem/1 var(--font); font-style: normal; letter-spacing: 0.04em; }
+.gal__tag i { padding: 4px 7px; border-radius: 999px; background: #fff; color: var(--black); font: 700 0.625rem/1 var(--font); font-style: normal; letter-spacing: 0.04em; text-transform: uppercase; }
 .gal__card a:focus-visible { outline-offset: -4px; outline-color: #fff; }
 /* Without motion the row scrolls by hand and the copy is dropped. */
 html:not(.motion) .gal { overflow-x: auto; scrollbar-width: thin; padding-inline: var(--line); }

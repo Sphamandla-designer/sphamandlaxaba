@@ -86,8 +86,9 @@ or measured. It shows exactly three case studies and links to the
 existing routes.
 
 The hero's featured card slides through ManaGEM (ERP), WasteMart (app) and
-GEMIS (web); the cards in the mockup gallery (right to left, without end) are
-listed in `GALLERY` in `home.mjs`. The Experience section's tool marquee uses
+GEMIS (web). The mockup gallery (right to left, without end) is listed in
+`GALLERY` in `home.mjs`: one mockup per product, from the case studies and the
+AX-Channels site repository, cropped into `assets/images/gallery/`. The Experience section's tool marquee uses
 real logos from `src/content/tool-logos.mjs` (Simple Icons, CC0). Every loop
 pauses on hover and stays still with reduced motion. FINOS is no longer shown
 on the homepage; its case study route still exists.
