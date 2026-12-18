@@ -156,6 +156,30 @@
     sync();
   });
 
+  // Featured case studies: one card that steps through ERP, app and web.
+  // The fill on the active bar is a CSS animation; its end advances the card,
+  // so pausing the animation (hover, focus, hidden tab) pauses the slider.
+  $$('[data-feat]').forEach(function (box) {
+    var slides = $$('[data-feat-slide]', box), bars = $$('[data-feat-bar]', box), cur = 0;
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        var on = k === cur; s.classList.toggle('is-on', on);
+        if (on) { s.removeAttribute('aria-hidden'); s.removeAttribute('tabindex'); } else { s.setAttribute('aria-hidden', 'true'); s.setAttribute('tabindex', '-1'); }
+      });
+      bars.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === cur)); });
+    }
+    bars.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+    if (reduce) return;
+    box.setAttribute('data-auto', '');
+    bars.forEach(function (b) { $('i', b).addEventListener('animationend', function () { show(cur + 1); }); });
+    var pause = function (p) { box.classList.toggle('is-paused', p); };
+    box.addEventListener('mouseenter', function () { pause(true); });
+    box.addEventListener('mouseleave', function () { pause(box.contains(document.activeElement)); });
+    box.addEventListener('focusin', function () { pause(true); });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) pause(false); });
+  });
+
   // Copy email.
   $$('[data-copy]').forEach(function (b) {
     var label = $('[data-copy-label]', b), orig = label.textContent;

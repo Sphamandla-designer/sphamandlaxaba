@@ -12,7 +12,8 @@
 // src/content/experience.mjs. Nothing else on the page is scored or measured.
 
 import { esc, url, img, site } from '../shared.mjs';
-import { experience, education, tools } from '../content/experience.mjs';
+import { experience, education, learning } from '../content/experience.mjs';
+import { toolLogos } from '../content/tool-logos.mjs';
 
 const caseUrl = (ctx, slug) => url(ctx, `work/${slug}/`);
 const pad = (n) => String(n).padStart(2, '0');
@@ -44,9 +45,9 @@ const NAV = [
 ];
 
 const PROJECTS = [
-  { slug: 'managem', name: 'ManaGEM', type: 'Enterprise resource planning', role: 'Product Designer (UX/UI)', text: 'ERP redesign: 12 modules reorganised into six groups that follow the job, six role-based views and a design system GEMIS adopted.' },
-  { slug: 'wastemart', name: 'WasteMart', type: 'Mobile application', role: 'Product design', text: 'A driver’s working day in one app: jobs, evidence, sign-off and end of day.' },
-  { slug: 'gemis', name: 'GEMIS', type: 'Brand and website design', role: 'UI/UX design lead', text: 'A brand identity, design system and corporate website for a South African software company.' },
+  { slug: 'managem', name: 'ManaGEM', kind: 'ERP', type: 'Enterprise resource planning', role: 'Product Designer (UX/UI)', text: 'ERP redesign: 12 modules reorganised into six groups that follow the job, six role-based views and a design system GEMIS adopted.' },
+  { slug: 'wastemart', name: 'WasteMart', kind: 'APP', type: 'Mobile application', role: 'Product design', text: 'A driver’s working day in one app: jobs, evidence, sign-off and end of day.' },
+  { slug: 'gemis', name: 'GEMIS', kind: 'WEB', type: 'Brand and website design', role: 'UI/UX design lead', text: 'A brand identity, design system and corporate website for a South African software company.' },
 ];
 
 const CAPABILITIES = [
@@ -70,7 +71,7 @@ const AREAS = ['Product design', 'UI/UX design', 'Graphic design', 'Product coor
 
 // Roles on a year axis, from the dates in experience.mjs ("2023 — 2025").
 const year = new Date().getFullYear();
-const span = experience.map((e) => { const [a, b] = e.dates.split('—').map((s) => s.trim()); return { ...e, from: +a, to: /present/i.test(b) ? year : +b }; });
+const span = experience.map((e) => { const [a, b = a] = e.dates.split('—').map((s) => s.trim()); return { ...e, from: +a, to: /present/i.test(b) ? year : +b }; });
 const y0 = Math.min(...span.map((s) => s.from));
 const YEARS = Array.from({ length: year - y0 + 1 }, (_, i) => y0 + i);
 
@@ -87,13 +88,28 @@ const glyphs = {
   star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.800 12.800M18.400 5.600 5.600 18.400"/></svg>',
   mark: '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M4 4h7v7H7.500A3.500 3.500 0 0 1 4 7.500zM13 4h3.500A3.500 3.500 0 0 1 20 7.500V11h-7zM4 13h7v7H7.500A3.500 3.500 0 0 1 4 16.500zM13 13h7v3.500A3.500 3.500 0 0 1 16.500 20H13z"/></svg>',
 };
-const TABS = [['overview', 'Home'], ['work', 'Work'], ['process', 'Process'], ['experience', 'About']];
-const TOOLS6 = Object.values(tools).flat().slice(0, 6);
+const TABS = [['overview', 'Home'], ['work', 'Work'], ['process', 'Process'], ['experience', 'Experience']];
+const TOOLS6 = ['Figma', 'FigJam', 'Figma Make', 'Framer', 'Maze', 'Hotjar'];
 
-const topnav = () => `
+const topnav = (ctx) => `
   <nav class="tabs" aria-label="Sections">
-    <ul role="list">${TABS.map(([id, l]) => `<li><a href="#${id}" data-nav="${id}">${l}</a></li>`).join('')}</ul>
+    <ul role="list">${TABS.map(([id, l]) => `<li><a href="#${id}" data-nav="${id}">${l}</a></li>`).join('')}<li><a href="${url(ctx, 'about/')}">About</a></li></ul>
   </nav>`;
+
+// Featured case studies: one card that slides through all three products
+// (ERP, app, web). assets/js/home.js advances it; it pauses on hover and focus
+// and never moves on its own with reduced motion.
+const featured = (ctx) => `
+        <div class="now" data-rise data-feat aria-roledescription="carousel" aria-label="Featured case studies">
+          <p class="now__k"><span>Featured case study</span><b>UI/UX</b></p>
+          <div class="now__stage">
+            ${PROJECTS.map((p, i) => `<a class="now__slide${i === 0 ? ' is-on' : ''}" href="${caseUrl(ctx, p.slug)}" data-feat-slide aria-roledescription="slide" aria-label="${i + 1} of ${PROJECTS.length}: ${p.name}, ${p.type}"${i ? ' tabindex="-1" aria-hidden="true"' : ''}>
+              <span class="now__row"><b>${p.name}</b><em>${p.kind}</em></span>
+              <span class="now__art" aria-hidden="true"><span>${p.kind}</span><i>${ic.out}</i><u></u></span>
+            </a>`).join('')}
+          </div>
+          <div class="now__bars" role="group" aria-label="Choose a case study">${PROJECTS.map((p, i) => `<button type="button" data-feat-bar aria-label="${p.name} (${p.kind})" aria-pressed="${i === 0}"><i></i></button>`).join('')}</div>
+        </div>`;
 
 const overview = (ctx) => `
   <section class="hero" id="overview" aria-labelledby="hero-h" data-sec data-scroll>
@@ -101,7 +117,6 @@ const overview = (ctx) => `
       <div class="hero__fig" aria-hidden="false">
         <div class="hero__photo">${img(ctx, 'about/sphamandla-xaba', 'Sphamandla Xaba, in a straw hat and a checked shirt, looking up to the left', { sizes: '(min-width: 900px) 36vw, 92vw', eager: true })}</div>
         <p class="plate"><span class="plate__mark">${glyphs.mark}</span><span class="plate__name">${esc(site.name)}</span><span class="plate__bars" aria-hidden="true"></span></p>
-        <ul class="hero__names" role="list" aria-label="Case studies">${PROJECTS.map((p) => `<li><a href="${caseUrl(ctx, p.slug)}">${p.name}</a></li>`).join('')}</ul>
       </div>
 
       <div class="hero__left">
@@ -128,15 +143,48 @@ const overview = (ctx) => `
         </div>
         <p class="pill" data-rise><i>${glyphs.check}</i>Design system adopted</p>
         <p class="hero__base" data-rise>Based in<span class="dot">${esc(site.location.split(',')[0])}</span></p>
-        <a class="now" href="${caseUrl(ctx, 'managem')}" data-rise>
-          <span class="now__k">Featured case study</span>
-          <span class="now__row"><b>ManaGEM</b><em>${year}</em></span>
-          <span class="now__art" aria-hidden="true"><span>ERP</span><i>${ic.out}</i><u></u></span>
-        </a>
+        ${featured(ctx)}
       </div>
     </div>
     <div class="strip"><span>Since <b>${y0}</b></span><a href="#statement">Scroll down <i aria-hidden="true">↓</i></a><span>${esc(site.location)}</span></div>
   </section>`;
+
+// The mockup gallery: tall rounded cards that run right to left without end,
+// after the reference in the brief. Kinds: cover (a finished mockup, cropped),
+// phone (a mobile screen in a device frame) and screen (a desktop screen that
+// runs off the card's edge). bg is the card colour behind the device.
+const GALLERY = [
+  { kind: 'cover', key: 'mockups/managem', slug: 'managem', alt: 'ManaGEM dashboard on a laptop', pos: '42% 50%' },
+  { kind: 'phone', key: 'wastemart/06-jobs', slug: 'wastemart', alt: 'WasteMart: the driver’s jobs list', bg: '#f5a524' },
+  { kind: 'screen', key: 'gemis/live-home', slug: 'gemis', alt: 'GEMIS website: home page', bg: '#0d1a36' },
+  { kind: 'cover', key: 'mockups/wastemart', slug: 'wastemart', alt: 'WasteMart app on a phone', pos: '50% 50%' },
+  { kind: 'screen', key: 'managem/r2-dashboard', slug: 'managem', alt: 'ManaGEM round 2 dashboard', bg: '#e8285a' },
+  { kind: 'phone', key: 'gemis/live-m-home', slug: 'gemis', alt: 'GEMIS website on a phone', bg: '#dfe6e6' },
+  { kind: 'screen', key: 'managem/to-05-extraction', slug: 'managem', alt: 'ManaGEM Take-On: reading uploaded documents', bg: '#2f5bff' },
+  { kind: 'phone', key: 'wastemart/12-signoff', slug: 'wastemart', alt: 'WasteMart: customer sign-off', bg: '#127a5b' },
+  { kind: 'screen', key: 'gemis/live-solutions', slug: 'gemis', alt: 'GEMIS website: solutions', bg: '#f5a524' },
+  { kind: 'phone', key: 'wastemart/19-endday-review', slug: 'wastemart', alt: 'WasteMart: end-of-day review', bg: '#e8285a' },
+  { kind: 'screen', key: 'managem/r2-invoices', slug: 'managem', alt: 'ManaGEM round 2 invoices', bg: '#dfe6e6' },
+  { kind: 'phone', key: 'gemis/live-m-solutions', slug: 'gemis', alt: 'GEMIS solutions on a phone', bg: '#f5a524' },
+];
+
+const gallery = (ctx) => {
+  const card = (g, copy) => {
+    const p = PROJECTS.find((x) => x.slug === g.slug);
+    const pic = img(ctx, g.key, copy ? '' : g.alt, { sizes: g.kind === 'phone' ? '220px' : '(min-width: 900px) 760px, 90vw' });
+    const inner = g.kind === 'cover' ? `<span class="gal__cover" style="--pos:${g.pos}">${pic}</span>`
+      : g.kind === 'phone' ? `<span class="gal__phone">${pic}</span>`
+      : `<span class="gal__screen">${pic}</span>`;
+    return `<li class="gal__card gal__card--${g.kind}" style="${g.bg ? `--bg:${g.bg}` : ''}"><a href="${caseUrl(ctx, g.slug)}"${copy ? ' tabindex="-1"' : ''}>${inner}<span class="gal__tag">${p.name}<i>${p.kind}</i></span>${copy ? '' : `<span class="sr"> — view the ${p.name} case study</span>`}</a></li>`;
+  };
+  return `
+    <div class="gal" data-gal role="region" aria-label="Selected mockups">
+      <div class="gal__track">
+        <ul class="gal__set" role="list">${GALLERY.map((g) => card(g, false)).join('')}</ul>
+        <ul class="gal__set gal__set--copy" role="list" aria-hidden="true">${GALLERY.map((g) => card(g, true)).join('')}</ul>
+      </div>
+    </div>`;
+};
 
 const statement = (ctx) => `
   <section class="say" id="statement" aria-label="Approach" data-scroll>
@@ -155,6 +203,7 @@ const statement = (ctx) => `
         </ul>
       </div>
     </div>
+    ${gallery(ctx)}
   </section>`;
 
 // Screens each card plays through: [image key, short label].
@@ -217,15 +266,6 @@ const work = (ctx) => `
           ${player(ctx, p)}
         </article>`; }).join('')}
       </div>
-      <article class="concept" aria-labelledby="p-finos">
-        <div class="concept__text">
-          <p class="concept__k"><span>Concept</span>Self-initiated · not client work</p>
-          <p id="p-finos" role="heading" aria-level="3" class="concept__name">FINOS</p>
-          <p class="concept__desc">A personal financial operating system that explains what changed, shows its reasoning and confidence, and never applies a change without your approval.</p>
-          <p class="pj__acts">${btn(caseUrl(ctx, 'finos'), 'View case study<span class="sr"> for FINOS</span>', { tone: 'paper' })}${btn(url(ctx, 'prototypes/finos.html'), 'Open prototype<span class="sr"> for FINOS (opens in a new tab)</span>', { tone: 'line', attrs: 'target="_blank" rel="noopener"' })}</p>
-        </div>
-        <div class="concept__media">${img(ctx, 'mockups/finos', 'FINOS dashboard concept shown on a laptop', { sizes: '(min-width: 900px) 560px, 100vw' })}</div>
-      </article>
     </div>
   </section>`;
 
@@ -276,6 +316,10 @@ const process = (ctx) => `
     </div>
   </section>`;
 
+const logo = (t) => t.d
+  ? `<li class="logo" style="--brand:#${t.hex}"><svg viewBox="0 0 24 24" role="img" aria-label="${esc(t.name)}"><path d="${t.d}"/></svg><span aria-hidden="true">${esc(t.name)}</span></li>`
+  : `<li class="logo logo--word"><span>${esc(t.name)}</span></li>`;
+
 const profile = (ctx) => `
   <section class="about" id="experience" aria-labelledby="experience-h" data-sec>
     <div class="about__panel">
@@ -287,12 +331,22 @@ const profile = (ctx) => `
         ${btn(url(ctx, 'about/'), 'Full profile')}
       </header>
       <ol class="roles" role="list">
-        ${span.map((e, i) => `<li data-rise style="--i:${i}"><span class="roles__d">${esc(e.dates)}</span><span class="roles__r">${esc(e.role)}</span><span class="roles__o">${esc(e.org)}${e.current ? '<i>Current</i>' : ''}</span></li>`).join('')}
+        ${span.map((e, i) => `<li data-rise style="--i:${i}"><span class="roles__d">${esc(e.dates)}</span><span class="roles__r">${esc(e.role)}${e.project ? `<small>${esc(e.project)}</small>` : ''}</span><span class="roles__o">${esc(e.org)}${e.current ? '<i>Current</i>' : ''}</span></li>`).join('')}
         <li data-rise style="--i:${span.length}"><span class="roles__d">Education</span><span class="roles__r">${esc(education.qualification)}</span><span class="roles__o">${esc(education.school)}</span></li>
       </ol>
+      <div class="certs" data-rise>
+        <p class="certs__k">Certificates &amp; courses</p>
+        <ul role="list">${learning.map((c) => `<li>${esc(c.name)}<span>${esc(c.by)}</span></li>`).join('')}</ul>
+      </div>
       <div class="about__cols">
         <div data-rise><p class="dot">(Experience includes)</p><ul class="tags" role="list">${AREAS.map((a) => `<li>${a}</li>`).join('')}</ul></div>
-        <div data-rise><p class="dot">(Tools)</p><dl class="toolset">${Object.entries(tools).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.map(esc).join(' · ')}</dd></div>`).join('')}</dl></div>
+      </div>
+      <div class="tools" role="region" aria-labelledby="tools-h">
+        <p class="dot tools__k" id="tools-h">(Tools)</p>
+        <div class="tools__run">
+          <ul class="tools__set" role="list">${toolLogos.map(logo).join('')}</ul>
+          <ul class="tools__set" role="list" aria-hidden="true">${toolLogos.map(logo).join('').replace(/role="img" aria-label="[^"]*"/g, 'aria-hidden="true"')}</ul>
+        </div>
       </div>
     </div>
   </section>`;

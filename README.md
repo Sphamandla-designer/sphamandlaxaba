@@ -26,7 +26,7 @@ node src/build.mjs
 | --- | --- |
 | Email, LinkedIn, CV path, site URL | `src/site.mjs` |
 | Project titles, status, summaries, roles, “More work” | `src/content/projects.mjs` |
-| Experience, education, tools | `src/content/experience.mjs` |
+| Experience, education, certificates, tools | `src/content/experience.mjs` (tool logos: `tool-logos.mjs`) |
 | A case study's sections | `src/content/case-managem.mjs`, `case-wastemart.mjs`, `case-gemis.mjs` |
 | The ManaGEM case study's layout and styles | `render()` in `src/content/case-managem.mjs` (the concise page, laid out from `ManaGEM case study preview (1).jpg`), `src/content/cs-ax.mjs`, `src/styles/13-case-ax.css` and `14-case-managem.css` |
 | Homepage, About, Contact | `src/pages/*.mjs` |
@@ -84,6 +84,17 @@ listed in `SCREENS` in `home.mjs`; playback pauses on hover, off screen and on
 the pause button, and never starts with reduced motion. Nothing else is scored
 or measured. It shows exactly three case studies and links to the
 existing routes.
+
+The hero's featured card slides through ManaGEM (ERP), WasteMart (app) and
+GEMIS (web); the cards in the mockup gallery (right to left, without end) are
+listed in `GALLERY` in `home.mjs`. The Experience section's tool marquee uses
+real logos from `src/content/tool-logos.mjs` (Simple Icons, CC0). Every loop
+pauses on hover and stays still with reduced motion. FINOS is no longer shown
+on the homepage; its case study route still exists.
+
+The About page (`src/pages/about.mjs`, styles in `src/styles/15-about.css`) is
+the full profile, written from the CV: story, numbers, every role in full,
+selected work, beliefs, skills, tools, education and certificates.
 
 ## ManaGEM case study
 
