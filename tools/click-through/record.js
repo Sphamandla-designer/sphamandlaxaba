@@ -127,7 +127,7 @@ const POINTER = (touch) => `
 
   if (FLOW === 'wastemart') {
     await hold(0.7);                                           // the day's jobs, in order
-    await tap(txt(/Pick n Pay — Bellville/)); await hold(0.75); // the job: site, what to collect
+    await tap(txt(/Parkview Grocers — Bellville/)); await hold(0.75); // the job: site, what to collect
     await tap(btn(/Confirm & Check In/)); await hold(0.25);
     await tap(btn(/Yes, Check In/), 0.25); await hold(0.45);
     await tap(btn(/^Capture Details/)); await hold(0.7);       // manifest, bins, evidence
