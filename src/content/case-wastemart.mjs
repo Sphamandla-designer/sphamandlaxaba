@@ -128,7 +128,7 @@ export default {
         <p>When these activities sit apart, work becomes harder to track, records get missed and the admin team loses visibility of what actually happened. The aim was one coherent mobile experience that connects them, without making the driver’s routine work more complicated.</p>
       </div>`)}
 
-    ${block('workflow', { label: '02 — Understanding the workflow', title: ['Built from the brief,', 'checked against the day.'], lead: 'The workflow was guided by the client’s brief and operational requirements. There was no direct access to drivers, so how drivers behave is an assumption to validate during rollout.', tone: 'paper' }, `
+    ${block('workflow', { label: '02 — Understanding the workflow', title: ['Built from the brief,', 'ready to test against the day.'], lead: 'The workflow was guided by the client’s brief and operational requirements. There was no direct access to drivers, so how drivers behave is an assumption to validate during rollout.', tone: 'paper' }, `
       <ol class="mgc-groups wmc-groups" role="list" aria-label="The driver’s workday">${[
         ['Start the shift', 'Start the shift and select the assigned vehicle.'],
         ['Work the jobs', 'Review and complete the assigned jobs.'],
@@ -138,7 +138,7 @@ export default {
       ].map(([t, d], i) => `<li data-reveal style="--i:${i}"><span class="mgc-groups__n">${String(i + 1).padStart(2, '0')}</span><strong>${t}</strong><span>${d}</span></li>`).join('')}</ol>
       <p class="mgc-note" data-reveal><strong>What this means.</strong> The flow follows the operation as the client described it. Watching drivers on a real shift is the first thing to do once the app is in use.</p>`)}
 
-    ${block('environment', { label: '03 — Designing for the driver’s environment', title: ['A phone in the cab,', 'not at a desk.'], lead: 'Glare, gloves and a moving vehicle were design considerations, not conditions tested in the field.' }, `
+    ${block('environment', { label: '03 — Designing for the driver’s environment', title: ['A phone in the cab,', 'not at a desk.'], lead: 'Glare, gloves and a moving vehicle shaped these choices.' }, `
       <ol class="mgc-cards wmc-cards" role="list" aria-label="Five design considerations">${[
         ['Reachability', 'Primary actions sit toward the bottom of the screen, within reach of a thumb.'],
         ['Touch interaction', 'Generous touch areas, so a tap lands where it was meant to.'],
@@ -153,7 +153,7 @@ export default {
         label: 'Decision 01',
         title: ['Vehicle selection', 'before work begins.'],
         text: [
-          'Fuel, disposal and manifests all have to be tied to the correct truck. So the day starts by confirming the assigned vehicle, and nothing else opens until the workday has started.',
+          'Fuel, disposal and manifests all have to be tied to the correct truck. So rather than opening straight to the job list, the day starts by confirming the assigned vehicle, and nothing else opens until the workday has started.',
           'Every record after that carries the vehicle with it, so no one has to work out later which truck it came from.',
         ],
         chips: ['Vehicle first', 'Start Day required', 'Records linked to the truck'],
@@ -163,7 +163,7 @@ export default {
       })}
       ${decision('lifecycle', 1, {
         label: 'Decision 02',
-        title: ['A staged lifecycle,', 'not done or not done.'],
+        title: ['Five stages,', 'not just done or not done.'],
         text: [
           'A two-state status hides where a job really is. Each job moves through five stages, and an abort path records why a job was stopped instead of letting it quietly disappear.',
           'The stage shows on the jobs list and on the job itself, so progress is visible at a glance.',
@@ -203,7 +203,7 @@ export default {
         label: 'Decision 05',
         title: ['Connectivity as part', 'of the experience.'],
         text: [
-          'Signal comes and goes on a route. Instead of hiding it, the app shows the state of each record: synced, queued or failed.',
+          'Signal comes and goes on a route. Rather than a single online/offline indicator, the app shows the state of each record: synced, queued or failed.',
           'The driver can see that work is safe on the phone and will upload when signal returns, and the end of the day shows anything still waiting.',
         ],
         chips: ['Synced', 'Queued', 'Failed'],
@@ -249,7 +249,7 @@ export default {
         ['Feedback', 'Confirmation dialogs and sync states'],
       ].map(([k, d], i) => `<li data-reveal style="--i:${i}"><strong>${k}</strong><span>${d}</span></li>`).join('')}</ul>`)}
 
-    ${block('success', { label: '08 — Measuring success', title: ['How we would know', 'it works.'], lead: 'These are proposed evaluation measures, not results claimed from the current prototype.', tone: 'paper' }, `
+    ${block('success', { label: '08 — Measuring success', title: ['How we would know', 'it works.'], tone: 'paper' }, `
       <ul class="mgc-status wmc-measures" role="list">${[
         ['Completion', 'Job completion and record-submission rates'],
         ['Quality', 'Missing or incomplete manifests'],
