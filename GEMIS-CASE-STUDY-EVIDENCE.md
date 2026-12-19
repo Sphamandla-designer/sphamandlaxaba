@@ -1,8 +1,9 @@
 # GEMIS case study — evidence inventory
 
 Source: `src/content/case-gemis.mjs` (route `work/gemis/`), built on the shared
-case-study system (`src/content/cs.mjs`, `src/styles/09-case.css`). Seven numbered
-chapters (01–07). Every image is a real asset; every figure carries a short source
+AX-Channels case-study system that ManaGEM and WasteMart use (`src/content/cs-ax.mjs`,
+`src/styles/13-case-ax.css`, `14-case-managem.css`; GEMIS parts in `08-case-gemis.css`).
+Seven numbered chapters (01–07). Every image is a real asset; every figure carries a short source
 label. Reconstructed diagrams are labelled as such and never presented as
 original artefacts.
 
