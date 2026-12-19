@@ -19,18 +19,24 @@
 //   that is on screen, in step with the pointer.
 // gemis: the GEMIS HTML/CSS reference build (gemis-site repository), desktop.
 //   Home → scroll → Solutions → Custom software → Case studies → Our story → Home.
+// gemis-hero: the same build, longer, for the case-study hero (work/gemis/).
+//   Home → scroll the services and how-we-work → Solutions → Custom software →
+//   Case studies → Our story → Contact → the enquiry form: a work email checked as
+//   the visitor leaves it, corrected, a choice made → back Home. Nothing is sent.
+//   Stays above the client, testimonial and team sections (no client or staff names).
 const { chromium } = require('playwright');
 const fs = require('fs');
 
 const [FLOW, OUT] = process.argv.slice(2);
-const K = 8; // slow-motion factor; must match encode.py
-if (!['wastemart', 'gemis'].includes(FLOW) || !OUT) { console.error('usage: node record.js <wastemart|gemis> <empty output folder>'); process.exit(1); }
+const K = FLOW === 'gemis-hero' ? 14 : 8; // slow-motion factor; must match encode.py
+if (!['wastemart', 'gemis', 'gemis-hero'].includes(FLOW) || !OUT) { console.error('usage: node record.js <wastemart|gemis|gemis-hero> <empty output folder>'); process.exit(1); }
 fs.mkdirSync(OUT, { recursive: true });
 if (fs.readdirSync(OUT).length) { console.error(OUT + ' is not empty; pass a new folder'); process.exit(1); }
 
 const CFG = {
   wastemart: { url: process.env.PROTO || 'http://localhost:8765/prototypes/wastemart.html', viewport: { width: 390, height: 844 }, touch: true },
   gemis: { url: process.env.SITE || 'http://localhost:8091/', viewport: { width: 1440, height: 900 }, touch: false },
+  'gemis-hero': { url: process.env.SITE || 'http://localhost:8091/', viewport: { width: 1440, height: 900 }, touch: false },
 }[FLOW];
 
 // A visible pointer: an arrow for the desktop site, a soft dot for the phone, and a ring on press.
@@ -66,6 +72,9 @@ const POINTER = (touch) => `
   const ctx = await b.newContext({ viewport: CFG.viewport, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
   await p.addInitScript(POINTER(CFG.touch));
+  // gemis-hero: the client-logo row under the home hero is left out, as in the
+  // case study's other captures (this repository is public: no client names).
+  if (FLOW === 'gemis-hero') await p.addInitScript(() => { const st = () => { const e = document.createElement('style'); e.textContent = '.hx-num{display:none!important}'; document.head.append(e); }; if (document.head) st(); else addEventListener('DOMContentLoaded', st); });
   await p.goto(CFG.url, { waitUntil: 'networkidle' });
   await p.waitForTimeout(1500);
 
@@ -82,16 +91,30 @@ const POINTER = (touch) => `
     await btn(/Yes, Start Day/).click(); await p.waitForTimeout(6000); // let the toast go
   }
 
-  const cdp = await ctx.newCDPSession(p);
-  await cdp.send('Animation.enable');
-  await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 / K });
+  // A navigation can swap the page's renderer and drop the session; reattach and
+  // slow the animations again when that happens.
+  let cdp;
+  const attach = async () => {
+    cdp = await ctx.newCDPSession(p);
+    await cdp.send('Animation.enable');
+    await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 / K });
+  };
+  await attach();
+  p.on('load', () => { attach().catch(() => {}); });
 
+  // gemis-hero is captured at full device resolution (2x); the others at CSS size.
+  const SHOT = FLOW === 'gemis-hero'
+    ? { format: 'png', optimizeForSpeed: true, clip: { x: 0, y: 0, ...CFG.viewport, scale: 2 } }
+    : { format: 'png', optimizeForSpeed: true };
   let n = 0, rec = false, loop = null; const frames = [];
   const startRec = () => { rec = true; loop = (async () => {
     while (rec) {
       const t0 = Date.now();
       // A capture in flight when the page navigates can stall for good; skip it.
-      const s = await Promise.race([cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true }), new Promise((r) => setTimeout(() => r(null), 2500))]);
+      // A clip is in document coordinates, so it follows the scroll position.
+      let opt = SHOT;
+      if (SHOT.clip) { const m = await cdp.send('Page.getLayoutMetrics').catch(() => null); if (!m) continue; opt = { ...SHOT, clip: { ...SHOT.clip, x: m.cssVisualViewport.pageX, y: m.cssVisualViewport.pageY } }; }
+      const s = await Promise.race([cdp.send('Page.captureScreenshot', opt).catch(() => null), new Promise((r) => setTimeout(() => r(null), 2500))]);
       if (!s) continue;
       const file = `${OUT}/f${String(n++).padStart(5, '0')}.png`;
       fs.writeFile(file, Buffer.from(s.data, 'base64'), () => {});
@@ -153,6 +176,28 @@ const POINTER = (touch) => `
     await tap(btn(/^Save Manifest/), 0.3); await hold(0.2);
     await tap(btn(/Yes, Save Manifest/), 0.25); await hold(0.8); // ready to check out
     await tap(p.locator('button').filter({ visible: true }).first(), 0.35); await hold(0.6); // back to Jobs
+  } else if (FLOW === 'gemis-hero') {
+    const nav = (name) => p.locator('#nav').getByRole(/^(Solutions|Products)$/.test(name) ? 'button' : 'link', { name: new RegExp('^' + name) }).filter({ visible: true }).first();
+    const type = async (text, vs) => { for (const ch of text) { await p.keyboard.type(ch); await p.waitForTimeout((vs * K * 1000) / text.length); } };
+    await hold(1.1);                                             // proposition, proof, two actions
+    await glide(720, 600, 0.3); await wheel(1050, 0.9); await hold(0.8);   // nine disciplines
+    await wheel(760, 0.8); await hold(0.8);                      // how GEMIS works, four stages
+    await tap(nav('Solutions'), 0.4); await hold(0.45);
+    await tap(nav('Custom software development'), 0.35); await hold(1.0);
+    await glide(720, 600, 0.25); await wheel(700, 0.7); await hold(0.7);
+    await tap(nav('Case Studies'), 0.45); await hold(1.0);
+    await tap(nav('Our Story'), 0.4); await hold(0.9);
+    await tap(nav('Contact'), 0.4); await hold(0.6);
+    const field = (id) => p.locator('#' + id);
+    await reveal(field('d-name')); await wheel(160, 0.3); await hold(0.3);
+    await tap(field('d-name'), 0.35); await type('Jane Dlamini', 0.6);
+    await tap(field('d-email'), 0.3); await type('jane@company', 0.5);
+    await tap(field('d-company'), 0.3); await hold(0.7);          // the email is flagged as the visitor leaves it
+    await tap(field('d-email'), 0.3); await p.keyboard.press('End'); await type('.co.za', 0.35);
+    await tap(field('d-company'), 0.3); await type('Company name', 0.5); await hold(0.2);
+    await tap(field('d-goal'), 0.3); await field('d-goal').selectOption('Replace a legacy system'); await hold(0.9);
+    await glide(720, 450, 0.25); await wheel(-4000, 0.8); await hold(0.2);
+    await tap(nav('Home'), 0.4); await p.waitForLoadState('networkidle'); await hold(1.0);
   } else {
     await hold(0.8);                                            // hero
     await glide(720, 560, 0.25); await wheel(1100, 0.7); await hold(0.6);          // nine disciplines
