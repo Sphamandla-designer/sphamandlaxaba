@@ -1431,5 +1431,86 @@
     "sizes": [
       1300
     ]
+  },
+  "gemis/ref-home": {
+    "w": 2880,
+    "h": 1620,
+    "sizes": [
+      2400,
+      1600,
+      960
+    ]
+  },
+  "gemis/ref-solutions": {
+    "w": 2880,
+    "h": 1800,
+    "sizes": [
+      2400,
+      1600,
+      960
+    ]
+  },
+  "gemis/ref-work": {
+    "w": 2880,
+    "h": 1800,
+    "sizes": [
+      2400,
+      1600,
+      960
+    ]
+  },
+  "gemis/ref-story": {
+    "w": 2880,
+    "h": 1800,
+    "sizes": [
+      2400,
+      1600,
+      960
+    ]
+  },
+  "gemis/ref-contact": {
+    "w": 2880,
+    "h": 1800,
+    "sizes": [
+      2400,
+      1600,
+      960
+    ]
+  },
+  "gemis/ref-m-home": {
+    "w": 1170,
+    "h": 1992,
+    "sizes": [
+      780
+    ]
+  },
+  "gemis/ref-m-menu": {
+    "w": 1170,
+    "h": 1992,
+    "sizes": [
+      780
+    ]
+  },
+  "gemis/ref-m-solutions": {
+    "w": 1170,
+    "h": 1992,
+    "sizes": [
+      780
+    ]
+  },
+  "gemis/ref-m-contact": {
+    "w": 1170,
+    "h": 1992,
+    "sizes": [
+      780
+    ]
+  },
+  "gemis/ref-form-errors": {
+    "w": 1524,
+    "h": 2364,
+    "sizes": [
+      1500,
+      900
+    ]
   }
 }

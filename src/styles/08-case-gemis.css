@@ -14,6 +14,21 @@
 .gx-fig figcaption, .gx-board__cap { display: flex; justify-content: space-between; gap: var(--cx-s2); padding-top: var(--cx-s2); border-top: 1px solid var(--cx-line); font-size: 0.875rem; line-height: 1.45; }
 .gx-fig figcaption small, .gx-board__cap small { flex: none; font-size: 0.8125rem; color: var(--body); }
 
+/* The opening click-through: full content width, no mat, browser chrome, a
+   caption bar with a text Play/Pause button (playback: [data-video] in main.js) */
+.gx-film { margin: 0; }
+.gx-film__frame { overflow: hidden; border-radius: var(--cx-r); background: var(--g-navy); box-shadow: 0 0 0 1px var(--cx-line), 0 28px 60px -32px rgba(16, 24, 40, 0.45); }
+.gx-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-navy); cursor: pointer; }
+.gx-film__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; margin-top: 8px; font-size: 0.875rem; line-height: 1.4; color: var(--ink); }
+.gx-film__k::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--g-navy); vertical-align: 0.05em; }
+.gx-film.is-playing .gx-film__k::before { background: var(--cx-accent); }
+.gx-film__bar small { font-size: 0.8125rem; color: var(--body); }
+.gx-film__toggle { margin-left: auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); font: 500 0.875rem/1 var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.gx-film__toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 599px) {
+  .gx-film__bar small { flex-basis: 100%; order: 3; }
+}
+
 /* 01 · journeys */
 .gx-journeys { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--cx-s4); }
 .gx-journeys > div { display: grid; align-content: start; gap: 12px; }
@@ -35,7 +50,7 @@
 /* 03 · first build vs final direction, and the IA diagrams */
 .gx-versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cx-s4); }
 .gx-versus__col { display: grid; align-content: start; gap: var(--cx-s3); }
-.gx-versus .cx-shot--crop .cx-shot__frame { aspect-ratio: 2 / 1; }
+.gx-versus .cx-shot--crop .cx-shot__frame { aspect-ratio: 16 / 9; }
 .gx-versus__col:first-child .cx-shot__frame img { filter: saturate(0.5); }
 .gx-versus__col--new .cx-shot__frame { box-shadow: 0 0 0 2px var(--cx-accent), 0 18px 40px -24px rgba(16, 24, 40, 0.28); }
 .gx-weight { display: flex; align-items: baseline; gap: 12px; padding-top: var(--cx-s2); border-top: 1px solid var(--cx-line); font-size: 0.9375rem; color: var(--body); }

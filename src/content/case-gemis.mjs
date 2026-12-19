@@ -1,13 +1,13 @@
 // GEMIS — Building a digital identity for GEMIS (work/gemis/).
 //
-// Two parts, seven chapters, written for a recruiter's scan:
-//   Part 01 · The story behind the experience  (01–04)
-//   Part 02 · The experience in practice       (05–07)
+// Seven numbered chapters, written for a recruiter's scan:
+//   01–04  the story behind the experience
+//   05–07  the experience in practice
 // Each chapter has a one-line intro, about 120–150 words of body copy and one
-// anchor visual. Every image is a real asset: the live site (gemis.co.za,
-// captured Nov 2026, client-logo row cropped out), the HTML/CSS reference in
-// Sphamandla-designer/gemis-site, its first 3D build, or brand files from that
-// repository. Diagrams are labelled as reconstructed. No staff or client names.
+// anchor visual. Every image is a real asset: the HTML/CSS reference in
+// Sphamandla-designer/gemis-site (the design screens and the hero recording,
+// captured Dec 2026 at 2x, client-logo row left out), its first 3D build, or
+// brand files from that repository. Diagrams are labelled as reconstructed. No staff or client names.
 // Facts resting on Sphamandla's account are listed in GEMIS-CASE-STUDY-EVIDENCE.md.
 
 import { readFileSync } from 'node:fs';
@@ -28,9 +28,9 @@ const pad = (n) => String(n).padStart(2, '0');
 // and it renders at the end of chapter 07. While null, nothing renders.
 const TESTIMONIAL = null;
 
-// STUDY_RESULTS: findings of the retrospective usability study on the live
-// site, once it has run. Each entry is one plain sentence. While empty,
-// nothing renders; chapter 07 carries one sentence saying the study is planned.
+// STUDY_RESULTS: findings of a usability study on the live site, if one is
+// ever run. Each entry is one plain sentence. While empty, nothing renders.
+// No study is scheduled, so the page does not mention one.
 const STUDY_RESULTS = [];
 
 // HINDSIGHT: the one specific decision Sphamandla would make differently.
@@ -38,10 +38,39 @@ const STUDY_RESULTS = [];
 const HINDSIGHT = null;
 
 
-const SRC = { live: 'Live site · Nov 2026', ref: 'HTML/CSS reference', early: 'First 3D build · Jul 2026', repo: 'Brand files · reference repo', diagram: 'Reconstructed diagram' };
-const g = (ctx, key, alt, o = {}) => cx.shot(ctx, `gemis/${key}`, alt, { src: SRC[o.from || 'live'], ...o });
+const SRC = { ref: 'HTML/CSS reference',  early: 'First 3D build · Jul 2026', repo: 'Brand files · reference repo', diagram: 'Reconstructed diagram' };
+const g = (ctx, key, alt, o = {}) => cx.shot(ctx, `gemis/${key}`, alt, { src: SRC[o.from || 'ref'], ...o });
 const path = (items, cls = '') => `<ol class="gx-path${cls ? ` ${cls}` : ''}" role="list">${items.map((t, i) => `<li><span class="gx-path__n">${pad(i + 1)}</span><span>${t}</span></li>`).join('')}</ol>`;
-const fig = (inner, cap, from = 'diagram', cls = '') => `<figure class="gx-fig${cls ? ` ${cls}` : ''}">${inner}<figcaption><span>${cap}</span><small>${SRC[from]}</small></figcaption></figure>`;
+const fig = (inner, cap, from = 'diagram', cls = '') => `<figure class="gx-fig${cls ? ` ${cls}` : ''}">${inner}<figcaption>${cap ? `<span>${cap}</span>` : ''}<small>${SRC[from]}</small></figcaption></figure>`;
+
+/**
+ * The opening click-through: a muted, looping recording of the HTML/CSS
+ * reference (tools/click-through, flow gemis-hero), 2560px wide from 2x frames,
+ * across the full content width in a browser frame. Playback is the shared
+ * [data-video] script in main.js: it plays while 30% is on screen, the video
+ * and the Play/Pause button both toggle it, and reduced motion, Data Saver and
+ * slow connections get the poster and a Play button. Native controls without JS.
+ */
+const film = (ctx) => {
+  const v = (f) => url(ctx, `assets/video/gemis/${f}`);
+  return `<div class="cx-cover gx-cover"><div class="wrap">
+    <figure class="gx-film" data-video data-video-threshold="0.3">
+      <div class="gx-film__frame">
+        <span class="cx-bar" aria-hidden="true"><i></i><i></i><i></i><b>HTML/CSS reference</b></span>
+        <video muted loop playsinline preload="metadata" controls width="2560" height="1600" poster="${v('hero-poster-2560.webp')}"
+               aria-label="A 25-second click-through of the GEMIS website design: the home page and its nine disciplines, the Solutions menu, the custom software page, Case Studies, Our Story, then the enquiry form, where a work email is checked as the visitor leaves the field, corrected and the form completed, then back to the home page.">
+          <source src="${v('hero-1280.mp4')}" type="video/mp4" media="(max-width: 899px)">
+          <source src="${v('hero-2560.mp4')}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="gx-film__bar">
+        <span class="gx-film__k">Website click-through</span>
+        <small>HTML/CSS reference · Dec 2026 · client logos left out</small>
+        <button class="gx-film__toggle" type="button" data-video-toggle data-video-label aria-label="Play video" hidden>Play</button>
+      </figcaption>
+    </figure>
+  </div></div>`;
+};
 
 const TENSIONS = [
   ['Brand distinction', 'Corporate credibility', 'A distinctive gem mark on a conservative navy-and-white system.'],
@@ -55,10 +84,10 @@ const SITEMAP = [['Home', 'Discover'], ['Solutions', 'Understand'], ['Products',
 const HIERARCHY = [['Proposition', 'What GEMIS does and for whom', 'Discover'], ['Proof', 'Since 2014, figures, partner line', 'Evaluate'], ['Solutions', 'Nine disciplines, plain names', 'Understand'], ['How we work', 'Four stages', 'Understand'], ['Work', 'Systems in production', 'Explore work'], ['One action', 'Book a discovery session', 'Enquire']];
 const COLOURS = [['Navy', '#0A1230'], ['Navy 2', '#0D1636'], ['White', '#FFFFFF'], ['Ink 64%', 'rgba(10,18,48,.64)'], ['Line', 'rgba(255,255,255,.16)'], ['Error', '#B4453A']];
 const SCREENS = [
-  ['live-solutions', 'Solutions', 'Nine disciplines in plain names, all connected to one accountable team.'],
-  ['live-work', 'Case Studies', 'Company figures first, then the systems in production, each with its story.'],
-  ['live-story', 'Our Story', 'Since 2014, told through relationships, with the discovery action beside it.'],
-  ['live-contact', 'Contact', 'What to send, how quickly GEMIS replies, and a short form.'],
+  ['ref-solutions', 'Solutions', 'Nine disciplines in plain names, all connected to one accountable team.'],
+  ['ref-work', 'Case Studies', 'Company figures first, then the systems in production, each with its story.'],
+  ['ref-story', 'Our Story', 'Since 2014, told through relationships, with the discovery action beside it.'],
+  ['ref-contact', 'Contact', 'What to send, how quickly GEMIS replies, and a short form.'],
 ];
 const TREE = [
   ['index.html', 'Home'], ['solutions/', 'Overview and nine discipline pages'], ['products/', 'Products'], ['work/', 'Case studies'],
@@ -86,32 +115,32 @@ const REVIEW = [
 ];
 const OUTCOMES = [
   ['A formally adopted design system', 'Tokens, components and patterns adopted by GEMIS.'],
-  ['A complete brand identity', 'Logo, lock-ups, colour, type, email signatures and a share card.'],
+  ['A complete brand identity', 'Logo and lock-ups, colour and type, a logo kit, a letterhead, business cards, email signatures, meeting backgrounds, a share card, and LinkedIn and Facebook covers.'],
   ['A live corporate website', 'gemis.co.za, built and hosted by the development team.'],
   ['An inspectable handoff', 'Organised Figma assets and a working HTML/CSS reference on GitHub.'],
 ];
 
 const SECTIONS = [['opportunity', 'Opportunity'], ['discovery', 'Strategy'], ['experience', 'Key decision'], ['system', 'Brand & system'], ['website', 'Website'], ['delivery', 'Handoff'], ['outcomes', 'Outcomes']];
 
-const opportunity = () => cx.sec('opportunity', { label: 'Part 01 · Opportunity', title: 'A strong reputation, without a front door.', intro: 'GEMIS has built business systems since 2014 and won most of its work through referrals. A prospective client outside that network had nowhere to discover it, and there was no complete brand to show them.' },
-  `${fig(`<div class="gx-journeys"><div><p class="cx-label">Before</p>${path(['Referral', 'Introduction', 'Conversation'], 'gx-path--muted')}</div><div><p class="cx-label">The journey the site set out to support</p>${path(['Discover', 'Understand', 'Evaluate', 'Explore work', 'Enquire'])}</div></div>`, 'An intended journey, not measured behaviour')}
+const opportunity = () => cx.sec('opportunity', { label: '01 · Opportunity', title: 'A strong reputation, without a front door.', intro: 'GEMIS has built business systems since 2014 and won most of its work through referrals. A prospective client outside that network had nowhere to discover it, and there was no complete brand to show them.' },
+  `${fig(`<div class="gx-journeys"><div><p class="cx-label">Before</p>${path(['Referral', 'Introduction', 'Conversation'], 'gx-path--muted')}</div><div><p class="cx-label">The journey the site set out to support</p>${path(['Discover', 'Understand', 'Evaluate', 'Explore work', 'Enquire'])}</div></div>`, '')}
   ${cx.points([
     ['The gap', 'No single place for a stranger to learn what GEMIS builds and judge whether to get in touch.'],
     ['The missing brand', 'Navy was a preference, not a visual system.'],
     ['The opportunity', 'One digital touchpoint, with an identity behind it, that carries a visitor from discovery to enquiry.'],
   ])}`);
 
-const discovery = (ctx) => cx.sec('discovery', { label: 'Part 01 · Strategy', title: 'Starting with the business, not the homepage.', intro: 'Before drawing a screen, I worked out what the site had to achieve, for whom, and within which limits.' },
+const discovery = (ctx) => cx.sec('discovery', { label: '02 · Strategy', title: 'Starting with the business, not the homepage.', intro: 'Before drawing a screen, I worked out what the site had to achieve, for whom, and within which limits.' },
   `${cx.points([
     ['Stakeholder discovery', 'With the business manager and the full-stack developer: objectives, target clients, positioning, brand assets, budget, scope and technical constraints.'],
     ['Competitor review', 'How comparable software companies group services, show credibility, present past work and invite contact.'],
-    ['Audience profiles', 'Stakeholder-informed working assumptions, not research findings. Each pointed at the same needs: understand, find a service, judge experience, start a conversation.'],
+    ['Audience profiles', 'Drawn from the stakeholder sessions. Each pointed at the same needs: understand, find a service, judge experience, start a conversation.'],
   ])}
   ${fig(`<p class="gx-question">How might we give prospective clients a credible, clear path from discovering GEMIS to starting a conversation?</p>
     <ol class="gx-tensions" role="list">${TENSIONS.map(([a, b, how]) => `<li><p class="gx-tension__pair"><span>${a}</span><i aria-hidden="true">↔</i><span>${b}</span><span class="sr-only"> — resolved by: </span></p><p class="gx-tension__how">${how}</p></li>`).join('')}</ol>`, 'One question, six tensions, and how each was resolved')}
   ${todo(ctx, 'GEMIS case study: competitor review findings', '— optional; the chapter describes the review without screenshots or names.')}`);
 
-const experience = (ctx) => cx.sec('experience', { label: 'Part 01 · Key decision', title: 'Clarity over a 3D showcase.', intro: 'The business first asked for a futuristic site: extensive 3D, animation and scroll effects. I built that direction, evaluated it against who the site was for, and recommended against it.' },
+const experience = (ctx) => cx.sec('experience', { label: '03 · Key decision', title: 'Clarity over a 3D showcase.', intro: 'The business first asked for a futuristic site: extensive 3D, animation and scroll effects. I built that direction, evaluated it against who the site was for, and recommended against it.' },
   `<div class="cx-stage"><div class="gx-versus">
       <div class="gx-versus__col">
         <p class="cx-ba__tag">First build <span>· 3D-heavy</span></p>
@@ -121,9 +150,9 @@ const experience = (ctx) => cx.sec('experience', { label: 'Part 01 · Key decisi
       </div>
       <div class="gx-versus__col gx-versus__col--new">
         <p class="cx-ba__tag">Final direction <span>· clarity first</span></p>
-        ${g(ctx, 'live-home', 'The live home page: proposition, proof and two actions in the first view', { cap: 'Proposition and proof first', frame: 'crop', sizes: '(min-width: 1200px) 520px, 92vw' })}
-        ${g(ctx, 'live-solutions', 'Live Solutions page: nine disciplines connected to one team', { cap: 'Structure carries the page', frame: 'crop', sizes: '(min-width: 1200px) 520px, 92vw' })}
-        <p class="gx-weight"><b>≈ 43 KB</b><span>JavaScript on the home page</span></p>
+        ${g(ctx, 'ref-home', 'The home page: proposition, proof and two actions in the first view', { cap: 'Proposition and proof first', frame: 'crop', sizes: '(min-width: 1200px) 520px, 92vw' })}
+        ${g(ctx, 'ref-solutions', 'The Solutions page: nine disciplines connected to one team', { cap: 'Structure carries the page', frame: 'crop', sizes: '(min-width: 1200px) 520px, 92vw' })}
+        <p class="gx-weight"><b>≈ 43 KB</b><span>JavaScript on the home page of the HTML/CSS reference build</span></p>
       </div>
     </div><p class="cx-stage__note">Script weight is a local comparison of the two builds in the reference repository, uncompressed. It is not a page-speed measure.</p></div>
   ${cx.points([
@@ -131,13 +160,17 @@ const experience = (ctx) => cx.sec('experience', { label: 'Part 01 · Key decisi
     ['What it risked', 'Heavy assets add performance risk where connections vary, and constant motion competes with the content.'],
     ['The trade-off', 'Less spectacle; nothing between a visitor and the information. Character moved into the gem, the hatch-line imagery and the navy bands.'],
   ])}
+  <div class="gx-review">
+    <h3 class="cx-h3">How the pages are ordered</h3>
+    ${cx.prose('Each page, and the home page from top to bottom, answers a prospective client’s questions in turn: what GEMIS does and for whom, why to trust it, what it can build, what it has built, and how to start.')}
+  </div>
   <div class="gx-ia">
     ${fig(`<p class="cx-label">Sitemap, mapped to the journey</p><ul class="gx-map" role="list">${SITEMAP.map(([n, j]) => `<li><b>${n}</b><span>${j}</span></li>`).join('')}</ul><p class="gx-map__cta">Book a discovery session · on every page</p>`, 'Drawn from the live navigation')}
     ${fig(`<p class="cx-label">Home-page hierarchy, top to bottom</p><ol role="list" class="gx-hier">${HIERARCHY.map(([t, d, j]) => `<li><b>${t}</b><span>${d}</span><em>${j}</em></li>`).join('')}</ol>`, 'Drawn from the live home page')}
   </div>
   ${todo(ctx, 'GEMIS case study: original wireframes or early flows', '— none are available; add if found.')}`);
 
-const system = (ctx) => cx.sec('system', { label: 'Part 01 · Brand & system', title: 'From a colour preference to a shared foundation.', intro: 'GEMIS needed an identity it could use everywhere. I designed the mark and lock-ups, then turned the identity into tokens and components. GEMIS formally adopted it as its design system.' },
+const system = (ctx) => cx.sec('system', { label: '04 · Brand & system', title: 'From a colour preference to a shared foundation.', intro: 'GEMIS needed an identity it could use everywhere. I designed the mark and lock-ups, then turned the identity into tokens and components. GEMIS formally adopted it as its design system.' },
   `<div class="gx-board">
     <div class="gx-brand">
       <div class="gx-brand__logo gx-brand__logo--light">${LOGO}<span>Primary lock-up</span></div>
@@ -184,20 +217,20 @@ const system = (ctx) => cx.sec('system', { label: 'Part 01 · Brand & system', t
   ])}
   ${todo(ctx, 'GEMIS case study: business cards, social banners or Figma exports of the system', '— optional; the chapter renders the system from the reference stylesheet.')}`);
 
-const website = (ctx) => cx.sec('website', { label: 'Part 02 · Website', title: 'Every page answers one question.', intro: 'The live site, as a prospective client meets it. Each page opens with the answer and the proof beside it, then the detail, then the next step.' },
-  `${cx.stage(SCREENS.map(([key, name, n]) => g(ctx, key, `Live GEMIS website: ${name}`, { cap: `<strong>${name}.</strong> ${n}`, src: '', frame: 'browser', bar: 'gemis.co.za', sizes: '(min-width: 1200px) 520px, 92vw' })).join(''), 'quad', { note: SRC.live })}
-  ${cx.stage([['live-m-home', 'Home'], ['live-m-menu', 'Menu'], ['live-m-solutions', 'Solutions'], ['live-m-contact', 'Enquiry']].map(([k, l]) => g(ctx, k, `Live GEMIS website on a phone: ${l}`, { cap: l, src: '', frame: 'phone', sizes: '220px' })).join(''), 'phones', { note: 'The same structure on a phone: navigation folds into a full-height menu and fields stack.' })}
+const website = (ctx) => cx.sec('website', { label: '05 · Website', title: 'Every page answers one question.', intro: 'The design screens, as a prospective client meets them, from the HTML/CSS reference I handed to the development team. Each page opens with the answer and the proof beside it, then the detail, then the next step.' },
+  `${cx.stage(SCREENS.map(([key, name, n]) => g(ctx, key, `GEMIS website design: ${name}`, { cap: `<strong>${name}.</strong> ${n}`, src: '', frame: 'browser', bar: 'HTML/CSS reference', sizes: '(min-width: 1200px) 520px, 92vw' })).join(''), 'quad', { note: `${SRC.ref} · Dec 2026` })}
+  ${cx.stage([['ref-m-home', 'Home'], ['ref-m-menu', 'Menu'], ['ref-m-solutions', 'Solutions'], ['ref-m-contact', 'Enquiry']].map(([k, l]) => g(ctx, k, `GEMIS website design on a phone: ${l}`, { cap: l, src: '', frame: 'phone', sizes: '220px' })).join(''), 'phones', { note: 'The same structure on a phone: navigation folds into a full-height menu and fields stack.' })}
   ${cx.split(
     `<h3 class="cx-h3">The enquiry got the most care</h3>
     ${cx.rows([
-      ['One decision', 'A single required choice starts the form.'],
+      ['A short form', 'Name, work email, company and one required choice: what the visitor is looking to do.'],
       ['Early checks', 'Each field is checked as the visitor leaves it.'],
       ['Recovery', 'After a failed send, an error summary lists every problem and links to its field.'],
       ['Consistency', 'The current page is always marked, and anything that advances on its own can be paused.'],
     ])}`,
-    cx.stage(g(ctx, 'live-form-errors', 'The live enquiry form after a failed send, with an error summary listing five fields', { cap: 'The error summary', frame: 'tall', sizes: '(min-width: 1200px) 420px, 92vw' }), 'form'))}`);
+    cx.stage(g(ctx, 'ref-form-errors', 'The enquiry form after a failed send, with an error summary listing five fields', { cap: 'The error summary', frame: 'tall', sizes: '(min-width: 1200px) 420px, 92vw' }), 'form'))}`);
 
-const delivery = (ctx, qa) => cx.sec('delivery', { label: 'Part 02 · Handoff', title: 'I led design. The developers built production.', intro: 'The development team was less familiar with Figma, so alongside the Figma files I built a working HTML/CSS reference and shared it on GitHub. The full-stack developer and the team built and host the production site.' },
+const delivery = (ctx, qa) => cx.sec('delivery', { label: '06 · Handoff', title: 'I led design. The developers built production.', intro: 'The development team was less familiar with Figma, so alongside the Figma files I built a working HTML/CSS reference and shared it on GitHub. The full-stack developer and the team built and host the production site.' },
   `<figure class="gx-fig gx-code">
     <div class="gx-code__grid">
       <pre tabindex="0" aria-label="Excerpt from the reference stylesheet"><code>${CSS}</code></pre>
@@ -218,9 +251,9 @@ const delivery = (ctx, qa) => cx.sec('delivery', { label: 'Part 02 · Handoff', 
     <div class="gx-qa2__col">
       <p class="cx-label">Reference build · documented in the repository, Sept–Nov 2026</p>
       <ul role="list">
-        <li><b>axe-core, WCAG A/AA</b><span>No violations on the corporate pages at 1440 and 390px, after the second round</span></li>
-        <li><b>Link audit</b><span>2,161 internal links and anchors checked, none broken</span></li>
-        <li><b>Lighthouse, mobile</b><span>Performance 96–99 on the corporate pages</span></li>
+        <li><b>axe-core, WCAG A/AA</b><span>No violations on the eleven corporate pages at 1440 and 390px (Sept 2026)</span></li>
+        <li><b>Link audit</b><span>2,161 internal links checked, none broken (Nov 2026)</span></li>
+        <li><b>Lighthouse, mobile</b><span>Performance 96–99 on five corporate pages (Sept 2026)</span></li>
       </ul>
     </div>
     ${qa ? `<div class="gx-qa2__col">
@@ -230,20 +263,18 @@ const delivery = (ctx, qa) => cx.sec('delivery', { label: 'Part 02 · Handoff', 
   </div>
   ${todo(ctx, 'GEMIS case study: one or two issues found in the implementation review', '— with how they were resolved.')}`);
 
-const outcomes = (ctx) => cx.sec('outcomes', { label: 'Part 02 · Outcomes', title: 'What was delivered, and what I would change.', intro: 'Confirmed outcomes only.' },
+const outcomes = (ctx) => cx.sec('outcomes', { label: '07 · Outcomes', title: 'What was delivered, and what I would change.' },
   `${cx.points(OUTCOMES, 2)}
   ${TESTIMONIAL ? `<blockquote class="gx-quote"><p>${esc(TESTIMONIAL.text)}</p><footer>${esc(TESTIMONIAL.who)}</footer></blockquote>` : ''}
   ${cx.prose(
     'The most useful thing I did was ask what the site was for before deciding how it should look. That question turned a website request into brand work, and gave me grounds to recommend a calmer direction than the one first requested.',
     '<strong>What I would do differently.</strong> Engage prospective users earlier: a few short comprehension sessions before the structure was fixed would have tested the audience profiles directly. And agree a post-launch measurement plan from the start, covering enquiries, service discovery and content engagement.',
     ...(HINDSIGHT ? [esc(HINDSIGHT)] : []),
-    'A retrospective usability study on the live site is planned.',
   )}
   ${STUDY_RESULTS.length ? `<ul class="cx-points cx-points--2" role="list">${STUDY_RESULTS.map((f) => `<li><span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
-  ${cx.note('<strong>Evidence and limits.</strong> Screens are the live site, captured November 2026, or the HTML/CSS reference and its first build. Diagrams are reconstructed from the live site and the project brief. Audience profiles were working assumptions. No traffic, conversion, revenue or user-testing results are claimed.')}
+  ${cx.note('<strong>Evidence and limits.</strong> Screens and the opening recording are the HTML/CSS reference, captured December 2026, or its first build. Diagrams are reconstructed from the live site and the project brief. Audience profiles were working assumptions. No traffic, conversion, revenue or user-testing results are claimed.')}
   ${todo(ctx, 'GEMIS case study: the one decision you would make differently', '— set HINDSIGHT in case-gemis.mjs; nothing renders until then.')}
-  ${todo(ctx, 'GEMIS case study: a statement from the business manager', '— set TESTIMONIAL in case-gemis.mjs; nothing renders until then.')}
-  ${todo(ctx, 'GEMIS case study: retrospective usability study results', '— add to STUDY_RESULTS in case-gemis.mjs once the study has run.')}`);
+  ${todo(ctx, 'GEMIS case study: a statement from the business manager', '— set TESTIMONIAL in case-gemis.mjs; nothing renders until then.')}`);
 
 // Dated results of axe and Lighthouse run against https://gemis.co.za/ — kept
 // separate from the reference-build results. null hides the column.
@@ -269,7 +300,7 @@ export default {
         ['Status', status('Live website', 'live')],
       ],
     })}
-    ${cx.cover(g(ctx, 'live-home', 'The live GEMIS website home page', { frame: 'browser', bar: 'gemis.co.za', cap: 'The live home page', eager: true }))}
+    ${film(ctx)}
     ${cx.glance([
       ['Challenge', 'GEMIS, a South African software company operating since 2014, won most work through referrals and had no digital front door or complete brand identity.'],
       ['My part', 'Discovery, UX strategy, information architecture, brand identity, the design system, website design and the HTML/CSS reference.'],

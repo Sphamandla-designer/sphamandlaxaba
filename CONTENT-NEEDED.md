@@ -28,7 +28,6 @@ nothing missing is presented as fact. Supply the item, replace the
 - [ ] **GEMIS case study: one or two issues found in the implementation review** — with how they were resolved.
 - [ ] **GEMIS case study: the one decision you would make differently** — set HINDSIGHT in case-gemis.mjs; nothing renders until then.
 - [ ] **GEMIS case study: a statement from the business manager** — set TESTIMONIAL in case-gemis.mjs; nothing renders until then.
-- [ ] **GEMIS case study: retrospective usability study results** — add to STUDY_RESULTS in case-gemis.mjs once the study has run.
 
 ## FINOS
 
