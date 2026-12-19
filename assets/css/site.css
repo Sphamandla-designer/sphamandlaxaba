@@ -492,6 +492,7 @@ html:not(.js) .hero__grid-fallback { display: block; }
 .contact li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--md); padding: var(--lg); background: var(--canvas-soft); border-radius: var(--r-md); }
 .contact__link { display: inline-flex; align-items: center; gap: var(--sm); font: var(--body-md-strong); text-decoration: none; overflow-wrap: anywhere; }
 .contact__link:hover { text-decoration: underline; }
+.contact__meta { font: var(--caption); color: var(--ink-60, currentColor); opacity: .7; }
 .contact__link, .row__links a, .more__name a { color: var(--accent); }
 .card--dark .contact li { background: var(--band-soft); }
 .card--dark .contact .btn--subtle { background: var(--band); color: var(--on-band); box-shadow: 0 0 0 1px var(--hairline-mid); }
@@ -3603,6 +3604,8 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.045em; }
 .ab-hero__text { display: grid; gap: 26px; }
 .ab-hero__text .hero__title { max-width: 12em; }
 .ab-hero__lead { max-width: 34rem; font: var(--body-lg); color: var(--ink-80); }
+.ab-cvs { margin: -4px 0 0; font: var(--body-sm); color: var(--ink-80); }
+.ab-cvs a { color: var(--ink); text-underline-offset: 3px; }
 .ab-facts { display: grid; margin-top: 10px; border-top: 1px solid var(--rule2); }
 .ab-facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
 .ab-facts dt { font: 600 0.75rem/1.5 var(--font); text-transform: uppercase; color: var(--mute); }

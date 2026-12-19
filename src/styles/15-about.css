@@ -9,6 +9,8 @@
 .ab-hero__text { display: grid; gap: 26px; }
 .ab-hero__text .hero__title { max-width: 12em; }
 .ab-hero__lead { max-width: 34rem; font: var(--body-lg); color: var(--ink-80); }
+.ab-cvs { margin: -4px 0 0; font: var(--body-sm); color: var(--ink-80); }
+.ab-cvs a { color: var(--ink); text-underline-offset: 3px; }
 .ab-facts { display: grid; margin-top: 10px; border-top: 1px solid var(--rule2); }
 .ab-facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
 .ab-facts dt { font: 600 0.75rem/1.5 var(--font); text-transform: uppercase; color: var(--mute); }

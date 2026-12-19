@@ -377,7 +377,7 @@ const contact = (ctx) => `
       <ul class="talk__rows box" role="list">
         <li><span>Email</span><a href="mailto:${site.email}">${site.email}</a><button class="btn btn--line" type="button" data-copy="${site.email}"><span data-copy-label>Copy</span></button></li>
         <li><span>LinkedIn</span><a href="${site.linkedin}" target="_blank" rel="noopener">Sphamandla Xaba<span class="sr"> (opens in a new tab)</span></a>${btn(site.linkedin, 'Open', { tone: 'line', attrs: 'target="_blank" rel="noopener" aria-label="Open LinkedIn in a new tab"' })}</li>
-        <li><span>CV</span><a href="${url(ctx, site.cv)}" download>Curriculum vitae (PDF)</a>${btn(url(ctx, site.cv), 'Download', { tone: 'line', icon: ic.down, attrs: 'download aria-label="Download CV as PDF"' })}</li>
+        ${site.cvs.map((c, i) => `<li><span>${i ? '' : 'CV'}</span><a href="${url(ctx, c.file)}" download>${c.label} CV (PDF)</a>${btn(url(ctx, c.file), 'Download', { tone: 'line', icon: ic.down, attrs: `download aria-label="Download the ${c.label} CV as PDF"` })}</li>`).join('')}
       </ul>
     </div>
   </section>`;
