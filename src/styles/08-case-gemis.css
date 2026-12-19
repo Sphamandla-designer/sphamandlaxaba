@@ -1,33 +1,98 @@
 /* ==========================================================================
-   GEMIS case study — the pieces only this page has: reconstructed diagrams,
-   the brand board (shown on GEMIS's own navy and white, in Montserrat), the
-   code excerpt and the QA panels. Layout, type and colour come from the
-   shared case-study system in 09-case.css.
+   GEMIS case study (.gx) — work/gemis/. Markup: src/content/case-gemis.mjs.
+   Built on the AX-Channels layer (13-case-ax.css) and the ManaGEM pieces
+   (14-case-managem.css), as WasteMart is. Only the pieces this page has live
+   here: reconstructed diagrams, the brand board (on GEMIS's own navy and white,
+   in Montserrat), the code excerpt and the QA panels.
    ========================================================================== */
 
 @font-face { font-family: 'Montserrat'; src: url('../fonts/montserrat-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 .page-case--gemis { --g-navy: #0a1230; --g-navy2: #0d1636; --g-slate: #4a5170; --g-slate2: #5d6480; --g-err: #b4453a; --g-font: 'Montserrat', system-ui, sans-serif; }
 
+/* The AX tokens, as on ManaGEM and WasteMart (13-case-ax.css scopes them to ManaGEM) */
+.page-case--gemis {
+  --signal: #e0301e; --signal-text: #e4402d; --signal-deep: #b8200f; --signal-ink: #a3190d;
+  --ax-paper: #f4f4f3; --ax-paper-ink: #1b1b20; --ax-paper-ink2: #55555a;
+  --ax-pad: clamp(18px, 2.4vw, 34px);
+}
+.page-case--gemis .tabs a[aria-current]::before { content: ''; flex: none; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: var(--signal); }
+.page-case--gemis .tabs-cta { background: var(--signal); color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 32px -12px rgba(0, 0, 0, 0.5); }
+.page-case--gemis .tabs-cta:hover { background: var(--signal-deep); color: #fff; }
+
+/* The GEMIS pieces read the shared case-study variables; map them to the AX
+   surfaces, on the dark ground and again inside each paper panel. */
+.gx, .gx .mgc-sec--paper {
+  --cx-mat: var(--card); --canvas: var(--card2); --cx-line: var(--rule); --cx-accent: var(--signal-text); --cx-on-accent: #fff; --cx-rail: 0px;
+}
+.gx .mgc-sec--paper { --canvas: #fff; }
+
+/* Hero film: the ManaGEM film panel, with the reference build's navy behind it */
+.gx .mgc-film video { background: var(--g-navy); }
+
+/* Mats: the ManaGEM dark mat, with a note under its contents */
+.gx .gx-mat + .gx-mat, .gx .gx-mat + .gx-cards, .gx .gx-fig + .gx-cards, .gx .gx-groups + .gx-fig,
+.gx .gx-board + .gx-duo, .gx .gx-duo + .gx-groups, .gx .gx-fig + .gx-groups, .gx .gx-groups + .gx-review,
+.gx .gx-mat + .gx-enq, .gx .gx-cards + .gx-reflect, .gx .gx-cards + .gx-quote { margin-top: clamp(24px, 3vw, 40px); }
+.gx .gx-mat__note { margin-top: 20px; font: 400 0.8125rem/1.45 var(--font); color: #9a9a9e; text-align: center; }
+.gx .gx-mat .cx-shot figcaption, .gx .gx-mat .cx-shot figcaption span { color: #b4b4b8; }
+.gx .gx-mat .cx-shot figcaption small { color: #8e8e93; }
+.gx .gx-mat .gx-weight { border-top-color: #2e2e31; color: #9a9a9e; }
+.gx .gx-mat .gx-weight b { color: #f2f2f2; }
+.gx .gx-mat .mgc-ba__tag { margin-bottom: 0; color: #9a9a9e; }
+.gx .gx-mat .mgc-ba__col--after .mgc-ba__tag { color: var(--signal-text); }
+.gx .gx-versus__col--new .cx-shot__frame { box-shadow: 0 0 0 2px var(--signal), 0 18px 40px -24px rgba(0, 0, 0, 0.5); }
+
+/* Cards and groups in three (four for the outcomes) */
+.gx .gx-cards li:nth-child(2) { background: var(--card); color: inherit; }
+.gx .gx-cards li:nth-child(2) p { color: var(--body); }
+.gx .mgc-cards.gx-cards--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gx .mgc-groups.gx-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* 03 · review heading on the content column */
+.gx .gx-review { margin-left: 0; margin-top: clamp(48px, 6vw, 88px); }
+.gx .gx-review .cx-prose { margin-top: 16px; }
+.gx .gx-review + .gx-ia { margin-top: clamp(24px, 3vw, 40px); }
+
+/* 04 · signature and share card side by side */
+.gx .gx-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); align-items: start; }
+
+/* 05 · four screens, four phones, the enquiry beside the form capture */
+.gx .gx-quad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px) clamp(16px, 2.4vw, 32px); align-items: start; }
+.gx .gx-quad .cx-shot figcaption strong { color: #f2f2f2; }
+.gx .gx-phones { display: grid; grid-template-columns: repeat(4, minmax(0, 220px)); justify-content: center; gap: clamp(16px, 3vw, 40px); }
+.gx .gx-phones .cx-shot { margin: 0; }
+.gx .gx-phones figcaption { justify-content: center; }
+.gx .gx-enq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
+.gx .gx-enq .cx-rows { margin-top: 20px; }
+.gx .gx-enq .gx-mat .cx-shot { max-width: 480px; margin-inline: auto; }
+
+/* 06 · the QA panels on the content column */
+.gx .gx-qa2 { margin-left: 0; margin-top: clamp(40px, 5vw, 64px); }
+
+/* 07 · reflection and the note */
+.gx .gx-quote { margin-left: 0; border-left-color: var(--signal); }
+.gx .gx-reflect strong { color: var(--text); font-weight: 600; }
+
+@media (max-width: 1099px) {
+  .gx .mgc-cards.gx-cards--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gx .gx-phones { grid-template-columns: repeat(2, minmax(0, 220px)); }
+}
+@media (max-width: 899px) {
+  .gx .gx-enq, .gx .gx-duo { grid-template-columns: minmax(0, 1fr); }
+  .gx .mgc-groups.gx-groups { grid-template-columns: minmax(0, 1fr); }
+  .gx .mgc-groups.gx-groups li, .gx .mgc-groups.gx-groups li + li { padding: 16px 0 20px; border-left: 0; }
+  .gx .mgc-groups.gx-groups li + li { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 680px) {
+  .gx .gx-quad, .gx .mgc-cards.gx-cards--four { grid-template-columns: minmax(0, 1fr); }
+  .gx .gx-phones { gap: 12px; }
+}
+
 /* A diagram or artefact on the neutral mat, with a caption and its source */
 .gx-fig { display: grid; gap: var(--cx-s3); padding: clamp(20px, 3vw, 40px); border-radius: calc(var(--cx-r) + 8px); background: var(--cx-mat); }
 .gx-fig figcaption, .gx-board__cap { display: flex; justify-content: space-between; gap: var(--cx-s2); padding-top: var(--cx-s2); border-top: 1px solid var(--cx-line); font-size: 0.875rem; line-height: 1.45; }
 .gx-fig figcaption small, .gx-board__cap small { flex: none; font-size: 0.8125rem; color: var(--body); }
-
-/* The opening click-through: full content width, no mat, browser chrome, a
-   caption bar with a text Play/Pause button (playback: [data-video] in main.js) */
-.gx-film { margin: 0; }
-.gx-film__frame { overflow: hidden; border-radius: var(--cx-r); background: var(--g-navy); box-shadow: 0 0 0 1px var(--cx-line), 0 28px 60px -32px rgba(16, 24, 40, 0.45); }
-.gx-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--g-navy); cursor: pointer; }
-.gx-film__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; margin-top: 8px; font-size: 0.875rem; line-height: 1.4; color: var(--ink); }
-.gx-film__k::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--g-navy); vertical-align: 0.05em; }
-.gx-film.is-playing .gx-film__k::before { background: var(--cx-accent); }
-.gx-film__bar small { font-size: 0.8125rem; color: var(--body); }
-.gx-film__toggle { margin-left: auto; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: transparent; color: var(--ink); font: 500 0.875rem/1 var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.gx-film__toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (max-width: 599px) {
-  .gx-film__bar small { flex-basis: 100%; order: 3; }
-}
 
 /* 01 · journeys */
 .gx-journeys { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--cx-s4); }
