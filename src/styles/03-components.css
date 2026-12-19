@@ -270,6 +270,7 @@ html:not(.js) .hero__grid-fallback { display: block; }
 .contact li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--md); padding: var(--lg); background: var(--canvas-soft); border-radius: var(--r-md); }
 .contact__link { display: inline-flex; align-items: center; gap: var(--sm); font: var(--body-md-strong); text-decoration: none; overflow-wrap: anywhere; }
 .contact__link:hover { text-decoration: underline; }
+.contact__meta { font: var(--caption); color: var(--ink-60, currentColor); opacity: .7; }
 .contact__link, .row__links a, .more__name a { color: var(--accent); }
 .card--dark .contact li { background: var(--band-soft); }
 .card--dark .contact .btn--subtle { background: var(--band); color: var(--on-band); box-shadow: 0 0 0 1px var(--hairline-mid); }

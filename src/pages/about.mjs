@@ -1,5 +1,5 @@
 // About: the full profile. Every fact comes from the supplied CV
-// (Sphamandla-Xaba-Product-Designer-CV.pdf) or from the case studies on this
+// (assets/docs/Sphamandla-Xaba-*-CV.pdf) or from the case studies on this
 // site; percentages without evidence on the site are left out, as elsewhere.
 // Styles: src/styles/15-about.css, scoped to .page-about.
 
@@ -78,6 +78,7 @@ export default {
         <h1 class="hero__title" id="about-h">Designing with clarity, structure and purpose.</h1>
         <p class="ab-hero__lead">I’m Sphamandla Xaba, a product designer in Johannesburg. I design enterprise software, ERP workflows, mobile apps and websites, from discovery and user research through prototyping and developer handoff.</p>
         <div class="btn-row">${cvButton(ctx, 'primary')}${button(ctx, { label: 'Contact', href: 'contact/', variant: 'subtle' })}</div>
+        <p class="ab-cvs">CV for: ${site.cvs.map((c) => `<a href="${url(ctx, c.file)}" download>${c.label}</a>`).join('<span aria-hidden="true"> · </span>')}</p>
         <dl class="ab-facts">${FACTS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div>
       <figure class="ab-hero__photo">

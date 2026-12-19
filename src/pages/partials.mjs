@@ -30,7 +30,7 @@ export const contactLinks = (ctx) => `
       <button class="btn btn--subtle btn--sm" type="button" data-copy="${site.email}">${icon.copy}<span data-copy-label>Copy</span></button>
     </li>
     <li><a class="contact__link" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn ${icon.external}<span class="sr-only"> (opens in a new tab)</span></a></li>
-    <li><a class="contact__link" href="${url(ctx, site.cv)}" download>Download CV ${icon.download}</a></li>
+    ${site.cvs.map((c) => `<li><a class="contact__link" href="${url(ctx, c.file)}" download>${c.label} CV ${icon.download}</a><span class="contact__meta">PDF</span></li>`).join('')}
   </ul>
   <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>`;
 

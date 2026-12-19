@@ -16,8 +16,15 @@ export const site = {
   email: 'sphamandaxaba@gmail.com',
   phone: '+27 60 102 0774',
   linkedin: 'https://www.linkedin.com/in/sphamandla-xaba-ba1602287/',
-  cv: 'assets/docs/Sphamandla-Xaba-CV.pdf',
+  // Three versions of the CV, one per kind of role. The first is the default
+  // that every single "Download CV" link points to.
+  cvs: [
+    { label: 'Product Designer', file: 'assets/docs/Sphamandla-Xaba-Product-Designer-CV.pdf' },
+    { label: 'UI/UX Designer', file: 'assets/docs/Sphamandla-Xaba-UI-UX-Designer-CV.pdf' },
+    { label: 'Web Designer', file: 'assets/docs/Sphamandla-Xaba-Web-Designer-CV.pdf' },
+  ],
 };
+site.cv = site.cvs[0].file;
 
 export const nav = [
   { label: 'Work', href: 'index.html#work', key: 'work' },
