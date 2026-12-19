@@ -226,7 +226,7 @@ export default {
             ['The six roles and their permissions', 'What each role sees, creates, edits and approves.'],
             ['One record per job and per customer', 'Their stages, tabs and what lives where.'],
             ['My tasks and totals-first lists', 'Including Invoices and Debtors.'],
-            ['The design system', 'Foundations, components and every state.'],
+            ['The design system', 'Foundations, components and every state. Formally adopted by GEMIS.'],
             ['Take-On’s flow and interface', 'Within the AI requirements the AI strategist set.'],
           ].map(([t, d], i) => `<li><span class="mgc-owned__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><strong>${t}</strong><span>${d}</span></div></li>`).join('')}</ol>
         </div>
@@ -369,13 +369,13 @@ export default {
       })}
       </div>`)}
 
-    ${block('system', { label: 'Design system', title: ['One system,', 'adopted by GEMIS.'] }, `
+    ${block('system', { label: 'Design system', title: ['One system,', 'adopted by GEMIS.'], lead: 'GEMIS formally adopted the system for the product, Take-On and the ManaGEM marketing site. Design and development now work from one reference.' }, `
       <div class="mgc-cols" data-reveal>
-        <p>Each module had been built at a different time and looked like it. I set foundations (navy and slate with a sky-blue accent, four status colour pairs, a monospaced face for figures) and documented every component in its default, hover, focus, disabled, loading and empty states.</p>
-        <p>Every text colour pair is checked against the WCAG 4.5:1 contrast ratio. GEMIS adopted the system for the product, Take-On and the ManaGEM marketing site, and the developer builds from components rather than one-off screens.</p>
+        <p>Each module had been built at a different time and looked like it. I set the foundations once: typography, colour (navy and slate with a sky-blue accent, four status colour pairs), spacing, visual hierarchy and a monospaced face for figures. Every component is documented with its behaviour in default, hover, focus, disabled, loading and empty states.</p>
+        <p>Type, colour, spacing and states are decided in the system, not screen by screen, so the same decisions are no longer made again for each product. The developer builds from the same components I design with, and every status and sync state reads the same from one module to the next. Every text colour pair meets the WCAG 4.5:1 contrast ratio.</p>
       </div>
       <div class="mgc-sys-foot" data-reveal>
-        ${chips(['Tables, KPI cards, filters, drawers', 'Every state documented', 'WCAG 4.5:1 text contrast'])}
+        ${chips(['Formally adopted by GEMIS', 'One reference for design and build', 'Every state documented', 'WCAG 4.5:1 text contrast'])}
         ${action(ds)}
       </div>`)}
 
@@ -384,7 +384,7 @@ export default {
         ['done', 'Approved', 'By the GEMIS manager', ['The round 2 design: navigation, roles, records and interface', 'The design system']],
         ['done', 'Adopted', 'By GEMIS, beyond this redesign', ['The design system, for the product, Take-On and the ManaGEM marketing site']],
         ['done', 'Built', 'Working prototypes', ['Round 2 prototype, with demo data', 'Take-On prototype, with simulated processing and sample data', 'Checked by our tester for navigation, flows and data sync']],
-        ['open', 'In progress', 'Not done yet', ['Core development of the product, underway', 'Five moderated usability sessions with existing and first-time users', 'Measures after release: time to find records, overdue follow-ups, onboarding time, Take-On corrections']],
+        ['open', 'In progress', 'Not done yet', ['Core development of the product, underway', 'Five moderated usability sessions with existing and first-time users', 'Measures after release: time to find records, overdue follow-ups, onboarding time, Take-On corrections, and support requests about navigation, invoices, saves and duplicates']],
       ].map(([kind, k, t, items], i) => `<li class="mgc-status__card mgc-status__card--${kind}" data-reveal style="--i:${i}"><p class="mgc-status__k">${k}</p><h3>${t}</h3><ul role="list">${items.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('')}</ul>
       <p class="mgc-earlier" data-reveal><strong>What I’d do earlier.</strong> Test new page names with existing clients before the structure is settled. Renaming has a cost.</p>
       <div class="ax-actions mgc-status__actions">${[proto, ds, contact].map(action).join('')}</div>`)}

@@ -249,14 +249,15 @@ export default {
         ['Feedback', 'Confirmation dialogs and sync states'],
       ].map(([k, d], i) => `<li data-reveal style="--i:${i}"><strong>${k}</strong><span>${d}</span></li>`).join('')}</ul>`)}
 
-    ${block('success', { label: '08 — Measuring success', title: ['How we would know', 'it works.'], tone: 'paper' }, `
+    ${block('success', { label: '08 — Measuring success', title: ['How we would know', 'it works.'], lead: 'The prototype streamlines the driver’s workflows, with clearer task progression, action feedback and operational confirmations, so there is less ambiguity across the key delivery tasks. Whether drivers complete those tasks more reliably is the first thing to measure.', tone: 'paper' }, `
       <ul class="mgc-status wmc-measures" role="list">${[
-        ['Completion', 'Job completion and record-submission rates'],
+        ['Task success', 'Tasks completed without help, from check-in to check-out'],
         ['Quality', 'Missing or incomplete manifests'],
         ['Speed', 'Time on key tasks'],
         ['Sync', 'Records waiting to sync'],
         ['Drivers', 'Driver feedback'],
       ].map(([k, t], i) => `<li class="mgc-status__card mgc-status__card--open" data-reveal style="--i:${i}"><p class="mgc-status__k">${k}</p><h3>${t}</h3></li>`).join('')}</ul>
+      <p class="mgc-note" data-reveal><strong>How task success would be measured.</strong> Drivers complete five core tasks in the prototype, then on live shifts: start the day, check in, save a manifest, check out and abort a job. Each attempt is scored as completed unaided, completed with help or not completed, and the first scores become the baseline for later releases.</p>
       <div class="ax-actions mgc-status__actions">${[proto, contact].map(action).join('')}</div>`)}
 
     <section class="wmc-end" aria-label="Closing thought">
