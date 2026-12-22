@@ -3850,3 +3850,286 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -0.045em; }
   .wmc .wmc-phones { gap: 12px; }
   .wmc .wmc-life__stages li + li::before { display: none; }
 }
+
+/* 17-case-neura.css */
+/* ==========================================================================
+   Case studies in the NeuraUX design system (ManaGEM, WasteMart, GEMIS).
+
+   Source: github.com/Sphamandla-designer/neuraux, css/main.css. A near-black
+   canvas with surfaces that lift instead of borders; Mona Sans for display
+   type, Inter for text; sentence-case headlines in white whose second clause
+   is muted grey; small muted labels; white and grey pill buttons; 20px
+   cards; blue only as a signal (focus, the active stage, selection); and one
+   gradient spotlight card per page, the next case study.
+
+   This file loads last and only restyles: the markup, the copy, the films
+   and every product screen stay as they are. Product screens, the ManaGEM
+   design-system board and the GEMIS brand board keep their own colours.
+   ========================================================================== */
+
+@font-face { font-family: 'Mona Sans'; src: url('../fonts/mona-sans-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 200 900; font-style: normal; font-display: swap; }
+
+/* --- Tokens ------------------------------------------------------------- */
+.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis {
+  --nx-canvas: #0d0c0b; --nx-s1: #1a1a1a; --nx-s2: #262626; --nx-s3: #303030;
+  --nx-line: rgba(255, 255, 255, 0.10); --nx-line-soft: rgba(255, 255, 255, 0.06);
+  --nx-ink: #ffffff; --nx-muted: #999999; --nx-blue: #0099ff; --nx-green: #00c767;
+  --nx-display: 'Mona Sans', 'Inter', -apple-system, sans-serif;
+  --nx-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.10), 0 10px 30px rgba(0, 0, 0, 0.25);
+  --nx-ring: 0 0 0 1px rgba(0, 153, 255, 0.6), 0 0 0 4px rgba(0, 153, 255, 0.15);
+  --nx-violet: radial-gradient(140% 150% at 18% 0%, #b79cff 0%, #7c3aed 42%, #2e1065 100%);
+  --nx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nx-r: 20px; --nx-r-lg: 15px; --nx-r-sm: 6px; --nx-r-xxl: 30px;
+
+  /* the site tokens the case-study components read */
+  --black: var(--nx-canvas); --canvas: var(--nx-canvas); --card: var(--nx-s1); --card2: var(--nx-s2);
+  --rule: var(--nx-line); --rule2: rgba(255, 255, 255, 0.18);
+  --text: var(--nx-ink); --ink: var(--nx-ink); --ink-80: #c7c7c7; --body: var(--nx-muted); --mute: var(--nx-muted);
+  --signal: var(--nx-blue); --signal-deep: #007ad1; --signal-text: var(--nx-muted); --signal-ink: var(--nx-ink);
+  --cx-r: var(--nx-r-lg);
+  background: var(--nx-canvas);
+}
+.page-case--managem:not(.page-case--ds) ::selection, .page-case--wastemart ::selection, .page-case--gemis ::selection { background: rgba(0, 153, 255, 0.35); color: #fff; }
+
+/* --- Header and footer on these pages ------------------------------------- */
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs {
+  border-radius: 999px; background: rgba(26, 26, 26, 0.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--nx-edge);
+}
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs a { border-radius: 999px; color: var(--nx-muted); }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs a:hover { color: var(--nx-ink); }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs a[aria-current] { background: var(--nx-ink); color: var(--nx-canvas); }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs a[aria-current]::before { display: none; }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs-cta,
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs-cta:hover {
+  border-radius: 999px; background: var(--nx-ink); color: var(--nx-canvas); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .tabs-cta:hover { opacity: 0.92; }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .foot { border-top-color: var(--nx-line-soft); }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .foot__name { font-family: var(--nx-display); font-weight: 600; letter-spacing: -0.04em; text-transform: none; }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .strip { border-top-color: var(--nx-line-soft); font: 500 0.8125rem/1 var(--font); letter-spacing: -0.01em; text-transform: none; color: var(--nx-muted); }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) :focus-visible { outline: none; box-shadow: var(--nx-ring); border-radius: var(--nx-r-sm); }
+
+/* --- Type ----------------------------------------------------------------- */
+.cx--ax { letter-spacing: -0.01em; font-feature-settings: 'cv01', 'cv05', 'cv09', 'cv11', 'ss03'; }
+/* Labels: small, muted, sentence case; no brackets, no dot */
+.cx--ax .ax-eyebrow { font: 500 0.8125rem/1.3 var(--font); letter-spacing: -0.01em; text-transform: none; color: var(--nx-muted); }
+.cx--ax .ax-eyebrow::before, .cx--ax .ax-eyebrow::after { content: none; }
+/* Headlines: Mona Sans 500, tight, white; the second clause muted */
+.cx--ax .ax-title, .cx--ax .ax-part__t, .cx--ax.mgc .mgc-t, .cx--ax.mgc .mgc-dec__t, .cx--ax .ax-sec__t, .cx--ax .cx-pull {
+  font-family: var(--nx-display); font-weight: 500; text-transform: none; color: var(--nx-ink); text-wrap: balance;
+}
+.cx--ax .ax-title { max-width: 13em; font-size: clamp(2.375rem, 1.3rem + 3.6vw, 4.75rem); line-height: 0.95; letter-spacing: -0.05em; }
+.cx--ax.mgc .mgc-t { max-width: 16em; font-size: clamp(2.125rem, 1.2rem + 3vw, 3.875rem); line-height: 1; letter-spacing: -0.05em; }
+.cx--ax.mgc .mgc-dec__t { font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.375rem); line-height: 1.05; letter-spacing: -0.04em; }
+.cx--ax .ax-title i, .cx--ax .ax-part__t i, .cx--ax.mgc .mgc-t i,
+.cx--ax.mgc .mgc-sec--paper .mgc-t i, .cx--ax .ax-part--paper .ax-part__t i { font-style: normal; color: var(--nx-muted); }
+.cx--ax.mgc .mgc-sec--paper .mgc-t, .cx--ax .ax-part--paper .ax-part__t { color: var(--nx-ink); }
+.cx--ax.mgc .mgc-lead, .cx--ax .ax-sec__lead, .cx--ax .ax-lede { color: var(--nx-muted); letter-spacing: -0.01em; line-height: 1.4; }
+.cx--ax .ax-lede { color: #b3b3b3; }
+.cx--ax.mgc .mgc-cols p, .cx--ax .cx-prose p { color: var(--nx-muted); }
+.cx--ax .cx-h3, .cx--ax.mgc .mgc-cards h3, .cx--ax.mgc .mgc-status__card h3 { font-family: var(--nx-display); font-weight: 500; letter-spacing: -0.03em; }
+/* Big figures in the display face, muted like the NeuraUX stage numbers */
+.cx--ax .ax-glance__n, .cx--ax.mgc .mgc-groups__n, .cx--ax.mgc .mgc-cards__n { font-family: var(--nx-display); font-weight: 500; letter-spacing: -0.04em; }
+.cx--ax.mgc .mgc-groups__n, .cx--ax.mgc .mgc-cards__n { color: var(--nx-muted); }
+/* Small labels that were uppercase */
+.cx--ax .ax-facts dt, .cx--ax .cx-table thead th, .cx--ax.mgc .mgc-k, .cx--ax.mgc .mgc-side__l, .cx--ax.mgc .mgc-ba__tag,
+.cx--ax.mgc .mgc-status__k, .cx--ax .cx-compare__tag, .wmc.cx--ax .wmc-ds strong, .wmc.cx--ax .wmc-life__stages li, .wmc.cx--ax .wmc-life__abort strong {
+  font-weight: 500; letter-spacing: -0.01em; text-transform: none;
+}
+
+/* --- Buttons: pills. White is the primary action, grey the rest ------------ */
+.cx--ax .cx-btn { min-height: 44px; padding: 0 20px; gap: 10px; justify-content: center; border-radius: 999px; background: var(--nx-s1); color: var(--nx-ink); box-shadow: none; font: 500 0.875rem/1 var(--font); letter-spacing: -0.01em; transition: background-color 250ms ease, transform 180ms var(--nx-ease), opacity 200ms ease; }
+.cx--ax .cx-btn:hover { background: var(--nx-s2); color: var(--nx-ink); box-shadow: none; }
+.cx--ax .cx-btn--primary, .cx--ax .cx-btn--primary:hover { background: var(--nx-ink); color: var(--nx-canvas); }
+.cx--ax .cx-btn--primary:hover { opacity: 0.92; }
+.cx--ax .cx-btn:active { transform: scale(0.97); }
+.cx--ax .cx-btn:focus-visible { border-radius: 999px; }
+.cx--ax .ax-actions { gap: 10px; }
+.cx--ax .ax-part--paper .cx-btn, .cx--ax.mgc .mgc-sec--paper .cx-btn { background: var(--nx-s2); color: var(--nx-ink); }
+.cx--ax .ax-part--paper .cx-btn:hover, .cx--ax.mgc .mgc-sec--paper .cx-btn:hover { background: var(--nx-s3); }
+.cx--ax .ax-part--paper .cx-btn--primary, .cx--ax.mgc .mgc-sec--paper .cx-btn--primary,
+.cx--ax .ax-part--paper .cx-btn--primary:hover, .cx--ax.mgc .mgc-sec--paper .cx-btn--primary:hover { background: var(--nx-ink); color: var(--nx-canvas); }
+.cx--ax .cx-link { text-decoration-color: rgba(255, 255, 255, 0.3); }
+.cx--ax .cx-link:hover { text-decoration-color: var(--nx-ink); }
+
+/* --- Hero ------------------------------------------------------------------ */
+.cx--ax .ax-crumbs ol { color: var(--nx-muted); }
+.cx--ax .ax-crumbs li + li::before { color: rgba(255, 255, 255, 0.25); }
+.cx--ax .ax-hero__row { border-top-color: var(--nx-line-soft); }
+.cx--ax .ax-facts { gap: 0 clamp(14px, 1.8vw, 24px); border-top: 0; }
+.cx--ax .ax-facts > div { border-bottom-color: var(--nx-line-soft); }
+.cx--ax .ax-facts > div:nth-child(-n + 2) { border-top: 1px solid var(--nx-line-soft); }
+.cx--ax .ax-facts dt { font-size: 0.8125rem; color: var(--nx-muted); }
+.cx--ax .ax-facts dd { color: var(--nx-ink); }
+/* The film keeps its recording; it sits on a lifted surface with a quiet bar */
+.cx--ax.mgc .mgc-film { border-radius: var(--nx-r); background: var(--nx-s1); box-shadow: var(--nx-edge); }
+.cx--ax.mgc .mgc-film__bar { min-height: 56px; padding: 6px 8px 6px 20px; color: var(--nx-muted); font-size: 0.8125rem; font-weight: 500; }
+.cx--ax.mgc .mgc-film__bar small { color: var(--nx-muted); }
+.cx--ax.mgc .mgc-film__k { color: var(--nx-ink); }
+.cx--ax.mgc .mgc-film__k::before { width: 7px; height: 7px; background: var(--nx-green); }
+.cx--ax.mgc .mgc-film__toggle { min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--nx-s2); color: var(--nx-ink); text-decoration: none; }
+.cx--ax.mgc .mgc-film__toggle:hover { background: var(--nx-s3); color: var(--nx-ink); }
+.cx--ax.mgc .mgc-film__toggle:focus-visible { outline: none; box-shadow: var(--nx-ring); }
+.cx--ax .ax-hero__visual:not(:has(.mgc-film)) { border-radius: var(--nx-r); background: var(--nx-s1); box-shadow: var(--nx-edge); }
+
+/* --- Chapters: a dark pill holder with a blue progress line ---------------- */
+.cx--ax .ax-chapters { border-radius: 999px; background: rgba(26, 26, 26, 0.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--nx-edge); overflow: hidden; }
+.cx--ax .ax-chapters a { border-radius: 999px; color: var(--nx-muted); }
+.cx--ax .ax-chapters a:hover { color: var(--nx-ink); }
+.cx--ax .ax-chapters a[aria-current] { background: var(--nx-ink); color: var(--nx-canvas); }
+.cx--ax .ax-chapters a[aria-current]::before { display: none; }
+.cx--ax .ax-chapters a:focus-visible { outline: none; box-shadow: var(--nx-ring); }
+.cx--ax .ax-chapters .cx-toc__bar { background: var(--nx-blue); }
+
+/* --- Sections ------------------------------------------------------------ */
+/* What was a paper panel is a lifted surface: the page stays dark throughout */
+.cx--ax .ax-part--paper, .cx--ax.mgc .mgc-sec--paper {
+  border-radius: var(--nx-r-xxl); background: var(--nx-s1); color: var(--nx-ink); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+  --text: var(--nx-ink); --ink: var(--nx-ink); --ink-80: #c7c7c7; --body: var(--nx-muted); --mute: var(--nx-muted);
+  --rule: var(--nx-line); --rule2: rgba(255, 255, 255, 0.18);
+  --card: var(--nx-s2); --card2: var(--nx-s3); --black: var(--nx-s1); --primary-focus: #fff; --signal-text: var(--nx-muted); --paper-ink: var(--nx-canvas);
+}
+.gx.cx--ax .mgc-sec--paper { --canvas: var(--nx-s2); --cx-mat: var(--nx-s2); }
+.cx--ax.mgc .mgc-head, .cx--ax .ax-sec__head { align-items: end; }
+.cx--ax.mgc .mgc-cols { border-top-color: var(--nx-line-soft); }
+.cx--ax .ax-sec + .ax-sec > .wrap > .ax-sec__head { border-top-color: var(--nx-line-soft); }
+
+/* --- Cards: 20px surfaces that lift, no outlines --------------------------- */
+.cx--ax.mgc .mgc-cards li { border-radius: var(--nx-r); background: var(--nx-s1); box-shadow: var(--nx-edge); transition: transform 500ms var(--nx-ease); }
+.cx--ax.mgc .mgc-cards li:hover { transform: translateY(-5px); }
+.cx--ax.mgc .mgc-cards li:nth-child(2) { background: var(--nx-s1); color: var(--nx-ink); }
+.cx--ax.mgc .mgc-cards li:nth-child(2) p { color: var(--nx-muted); }
+.cx--ax.mgc .mgc-aside { border-radius: var(--nx-r-lg); background: var(--nx-s1); color: var(--nx-muted); }
+.cx--ax .cx-callout, .cx--ax .cx-nextstep, .cx--ax .cx-lessons li { border-radius: var(--nx-r); background: var(--nx-s1); box-shadow: none; }
+.cx--ax .cx-callout__k::before, .cx--ax .cx-nextstep__k::before { content: none; }
+.cx--ax .cx-callout__k::after, .cx--ax .cx-nextstep__k::after { content: none; }
+.cx--ax .cx-lessons li:nth-child(2), .cx--ax .ax-part--paper .cx-lessons li:nth-child(2) { background: var(--nx-ink); }
+.cx--ax .cx-lessons li:nth-child(2) .cx-lessons__t, .cx--ax .ax-part--paper .cx-lessons li:nth-child(2) .cx-lessons__t { color: var(--nx-canvas); }
+.cx--ax .cx-lessons li:nth-child(2) p, .cx--ax .ax-part--paper .cx-lessons li:nth-child(2) p { color: rgba(13, 12, 11, 0.65); }
+
+/* Status: green when it is done, a muted ring while it is open */
+.cx--ax.mgc .mgc-status { gap: clamp(10px, 1.4vw, 16px); }
+.cx--ax.mgc .mgc-status__card { border-radius: var(--nx-r); background: var(--nx-s1); box-shadow: var(--nx-edge); }
+.cx--ax.mgc .mgc-sec--paper .mgc-status__card { background: var(--nx-s2); box-shadow: none; }
+.cx--ax.mgc .mgc-status__card--open, .cx--ax.mgc .mgc-sec--paper .mgc-status__card--open { background: transparent; box-shadow: inset 0 0 0 1px var(--nx-line); }
+.cx--ax.mgc .mgc-status__k { font-size: 0.8125rem; color: var(--nx-muted); }
+.cx--ax.mgc .mgc-status__k::before { background: var(--nx-green); }
+.cx--ax.mgc .mgc-status__card--open .mgc-status__k::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--nx-muted); }
+.cx--ax.mgc .mgc-status__card li { border-top-color: var(--nx-line-soft); }
+
+/* --- Lists, tables and figures on hairlines -------------------------------- */
+.cx--ax.mgc .mgc-k { padding-bottom: 12px; border-bottom-color: var(--nx-line); color: var(--nx-muted); }
+.cx--ax.mgc .mgc-owned li, .cx--ax.mgc .mgc-team li { border-bottom-color: var(--nx-line-soft); }
+.cx--ax.mgc .mgc-owned__n { color: var(--nx-muted); font-weight: 500; }
+.cx--ax .cx-table th, .cx--ax .cx-table td { border-top-color: var(--nx-line-soft); }
+.cx--ax .cx-table tbody tr:last-child > * { border-bottom-color: var(--nx-line-soft); }
+.cx--ax .cx-table thead th { font-size: 0.8125rem; color: var(--nx-muted); }
+.cx--ax.mgc .mgc-table thead th { border-top-color: var(--nx-line); }
+.cx--ax.mgc .mgc-table thead th + th::before { color: var(--nx-muted); }
+.cx--ax.mgc .mgc-groups, .cx--ax .ax-glance__grid, .cx--ax.mgc .mgc-vs { border-top-color: var(--nx-line); }
+.cx--ax.mgc .mgc-groups li + li, .cx--ax .ax-glance__grid li + li { border-left-color: var(--nx-line-soft); }
+.cx--ax.mgc .mgc-vs__row { border-bottom-color: var(--nx-line-soft); }
+.cx--ax .cx-num li { border-top-color: var(--nx-line-soft); }
+.cx--ax .cx-num__n { color: var(--nx-muted); font-weight: 500; }
+.cx--ax .cx-bul li::before { width: 5px; height: 5px; top: 0.7em; background: var(--nx-muted); }
+.cx--ax.mgc .mgc-steps li > span { box-shadow: inset 0 0 0 1px var(--nx-line); font-weight: 500; }
+.cx--ax.mgc .mgc-steps--after li > span { background: var(--nx-ink); color: var(--nx-canvas); }
+.cx--ax.mgc .mgc-note strong, .cx--ax.mgc .mgc-earlier strong { font-weight: 500; }
+
+/* Chips: the NeuraUX tags */
+.cx--ax.mgc .mgc-chips { gap: 6px; }
+.cx--ax.mgc .mgc-chips li, .cx--ax .cx-chips li, .cx--ax .cx-chain__shared li { padding: 5px 10px; border-radius: var(--nx-r-sm); background: rgba(255, 255, 255, 0.06); box-shadow: none; font: 500 0.75rem/1.3 var(--font); letter-spacing: -0.01em; color: var(--nx-muted); }
+
+/* --- Screens: mats are lifted surfaces ------------------------------------- */
+.cx--ax.mgc .mgc-mat { border-radius: var(--nx-r); background: var(--nx-s1); box-shadow: var(--nx-edge); }
+.cx--ax.mgc .mgc-sec--paper .mgc-mat { background: var(--nx-canvas); box-shadow: none; }
+.cx--ax.mgc .cx-shot--laptop figcaption, .cx--ax.mgc .cx-shot--laptop figcaption span, .cx--ax .cx-shot figcaption span { color: var(--nx-muted); }
+.cx--ax.mgc .mgc-side__l { color: var(--nx-muted); }
+.cx--ax.mgc .mgc-side.is-on .mgc-side__l { color: var(--nx-ink); }
+.cx--ax.mgc .mgc-side.is-on .mgc-side__l::before { background: var(--nx-blue); }
+.cx--ax.mgc .cx-shot--side .cx-shot__frame { border-radius: var(--nx-r-lg); box-shadow: 0 0 0 1px var(--nx-line); }
+
+/* Before and after: a dark segmented switch */
+.cx--ax.mgc .mgc-ba__switch { border-radius: 999px; background: var(--nx-s2); box-shadow: none; }
+.cx--ax.mgc .mgc-ba__switch button { border-radius: 999px; color: var(--nx-muted); }
+.cx--ax.mgc .mgc-ba__switch button:hover { color: var(--nx-ink); }
+.cx--ax.mgc .mgc-ba__switch button[aria-pressed='true'] { background: var(--nx-ink); color: var(--nx-canvas); }
+.cx--ax.mgc .mgc-ba__switch button:focus-visible { outline: none; box-shadow: var(--nx-ring); }
+.cx--ax.mgc .mgc-ba__tag { color: var(--nx-muted); }
+.cx--ax.mgc .mgc-ba__col--after .mgc-ba__tag { color: var(--nx-ink); }
+.cx--ax.mgc .mgc-ba__col--after .mgc-ba__tag::before { background: var(--nx-blue); }
+.cx--ax .cx-compare__side--after .cx-compare__tag { color: var(--nx-ink); }
+.cx--ax .cx-compare__side--after .cx-compare__tag::before { background: var(--nx-blue); }
+@media (max-width: 767px) { .cx--ax.mgc .mgc-vs__row > [data-ba-col='after']::before { color: var(--nx-ink); } }
+
+/* Tabs inside sections (roles, pages): dark pills */
+.cx--ax .cx-tabs__list, .cx--ax .cx-tri__tabs:not([hidden]) { border-radius: 999px; background: var(--nx-s2); box-shadow: none; }
+.cx--ax .cx-tabs__list button { border-radius: 999px; color: var(--nx-muted); }
+.cx--ax .cx-tabs__list button[aria-selected='true'], .cx--ax .ax-part--paper .cx-tabs__list button[aria-selected='true'],
+.cx--ax .ax-part--paper .cx-tri__tabs button[aria-current='true'] { background: var(--nx-ink); color: var(--nx-canvas); }
+.cx--ax .cx-tabs__list button[aria-selected='true']::before { display: none; }
+
+/* --- System map (ManaGEM): blue marks the selected stage ------------------- */
+.cx--ax.mgc .mgc-map__bar { border-radius: var(--nx-r); background: var(--nx-s1); }
+.cx--ax.mgc .mgc-map__roles button { background: var(--nx-s2); box-shadow: none; color: var(--nx-muted); }
+.cx--ax.mgc .mgc-map__roles button:hover { box-shadow: none; color: var(--nx-ink); }
+.cx--ax.mgc .mgc-map__roles button[aria-pressed='true'] { background: var(--nx-ink); color: var(--nx-canvas); }
+.cx--ax.mgc .mgc-flow::before { background: var(--nx-line); }
+.cx--ax.mgc .mgc-flow__n { background: var(--nx-s1); box-shadow: inset 0 0 0 1px var(--nx-line); font-weight: 500; }
+.cx--ax.mgc .mgc-flow__btn[aria-pressed='true'] .mgc-flow__n { background: var(--nx-blue); color: #fff; }
+.cx--ax.mgc .mgc-flow__btn[aria-pressed='true'] .mgc-flow__name { color: var(--nx-ink); }
+.cx--ax.mgc .mgc-ia__g { border-radius: var(--nx-r-lg); background: var(--nx-s1); }
+.cx--ax.mgc .mgc-ia__g--set { background: transparent; box-shadow: inset 0 0 0 1px var(--nx-line); }
+.cx--ax.mgc .mgc-ia__p { border-radius: 10px; background: var(--nx-s2); box-shadow: none; }
+.cx--ax.mgc .mgc-ia__p.is-hit { box-shadow: inset 0 0 0 1.5px var(--nx-blue); }
+.cx--ax.mgc .mgc-ia__rec { border-top-color: var(--nx-line-soft); }
+.cx--ax.mgc .mgc-ia__rec em { background: rgba(255, 255, 255, 0.06); }
+.cx--ax.mgc .mgc-ia__rec em.is-on { background: var(--nx-blue); color: #fff; }
+.cx--ax.mgc .mgc-ia__acc i.is-on, .cx--ax.mgc .mgc-ia__legend i { background: var(--nx-s3); }
+
+/* --- WasteMart ------------------------------------------------------------ */
+.wmc.cx--ax .wmc-life { border-radius: var(--nx-r); background: var(--nx-s1); }
+.wmc.cx--ax .wmc-life__stages li { border-radius: 999px; background: var(--nx-s2); font-size: 0.8125rem; }
+.wmc.cx--ax .wmc-life__stages li + li::before { color: var(--nx-muted); }
+.wmc.cx--ax .wmc-life__stages li span { box-shadow: inset 0 0 0 1px var(--nx-line); }
+.wmc.cx--ax .wmc-life__stages li.is-end span { background: var(--nx-ink); color: var(--nx-canvas); }
+.wmc.cx--ax .wmc-life__abort strong { font-size: 0.8125rem; color: var(--nx-ink); }
+.wmc.cx--ax .wmc-quote { border-left-color: var(--nx-line); }
+.wmc.cx--ax .wmc-ds strong { font-size: 0.8125rem; color: var(--nx-muted); }
+
+/* --- GEMIS ---------------------------------------------------------------- */
+.gx.cx--ax { background: var(--nx-canvas); --cx-mat: var(--nx-s1); --cx-line: var(--nx-line); --cx-accent: var(--nx-ink); --cx-on-accent: var(--nx-canvas); }
+.gx.cx--ax .gx-fig, .gx.cx--ax .gx-board { border-radius: var(--nx-r); }
+.gx.cx--ax .gx-tensions li, .gx.cx--ax .gx-map li, .gx.cx--ax .gx-hier li { border-radius: var(--nx-r-lg); }
+.gx.cx--ax .gx-path li { border-color: var(--nx-line); }
+.gx.cx--ax .gx-quote { border-left-color: var(--nx-line); }
+.gx.cx--ax .gx-versus__col--new .cx-shot__frame { box-shadow: 0 0 0 1.5px var(--nx-blue), 0 18px 40px -24px rgba(0, 0, 0, 0.5); }
+.gx.cx--ax .gx-mat .mgc-ba__col--after .mgc-ba__tag { color: var(--nx-ink); }
+
+/* --- Close: the next case study is the page's one spotlight card ----------- */
+.cx--ax .ax-next {
+  gap: 10px 32px; margin-top: 20px; padding: clamp(28px, 3.4vw, 44px) clamp(24px, 3.4vw, 48px); border: 0;
+  border-radius: var(--nx-r-xxl); background: var(--nx-violet); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  transition: transform 500ms var(--nx-ease);
+}
+.cx--ax .ax-next:hover { transform: translateY(-4px); }
+.cx--ax .ax-next__name { font-family: var(--nx-display); font-weight: 500; font-size: clamp(2.75rem, 1.4rem + 4.4vw, 5.25rem); line-height: 0.95; letter-spacing: -0.05em; text-transform: none; color: #fff; }
+.cx--ax .ax-next:hover .ax-next__name { color: #fff; }
+.cx--ax .ax-next__title { color: rgba(255, 255, 255, 0.82); }
+.cx--ax .ax-next__go, .cx--ax .ax-next:hover .ax-next__go { border-radius: 50%; background: #fff; color: var(--nx-canvas); }
+.cx--ax .ax-next:focus-visible { outline: none; box-shadow: var(--nx-ring), 0 20px 60px rgba(0, 0, 0, 0.4); border-radius: var(--nx-r-xxl); }
+
+@media (max-width: 599px) {
+  .cx--ax .ax-actions .cx-btn { flex: 1 1 100%; }
+  .cx--ax .ax-part--paper, .cx--ax.mgc .mgc-sec--paper { border-radius: var(--nx-r); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx--ax.mgc .mgc-cards li, .cx--ax .ax-next, .cx--ax .cx-btn { transition: none; }
+  .cx--ax.mgc .mgc-cards li:hover, .cx--ax .ax-next:hover { transform: none; }
+}
+
+/* --- Leftover labels from the shared layer -------------------------------- */
+.cx--ax .cx-label, .cx--ax .cx-kicker { font: 500 0.8125rem/1.3 var(--font); letter-spacing: -0.01em; text-transform: none; color: var(--nx-muted); }
+.cx--ax .cx-label::before, .cx--ax .cx-kicker::before, .cx--ax .cx-label::after, .cx--ax .cx-kicker::after { content: none; }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .foot .dot { font: 500 0.8125rem/1.3 var(--font); letter-spacing: -0.01em; text-transform: none; color: var(--nx-muted); }
+:is(.page-case--managem:not(.page-case--ds), .page-case--wastemart, .page-case--gemis) .foot .dot::before { content: none; }

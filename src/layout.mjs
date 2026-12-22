@@ -182,7 +182,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="${url(ctx, 'assets/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${url(ctx, 'assets/fonts/inter-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${url(ctx, 'assets/css/site.css')}">
+${['work/managem/index.html', 'work/wastemart/index.html', 'work/gemis/index.html'].includes(ctx.path) ? `<link rel="preload" href="${url(ctx, 'assets/fonts/mona-sans-latin-wght-normal.woff2')}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="stylesheet" href="${url(ctx, 'assets/css/site.css')}">
 <script>${THEME_BOOT}</script>
 <script src="${url(ctx, 'assets/js/main.js')}" defer></script>
 </head>
