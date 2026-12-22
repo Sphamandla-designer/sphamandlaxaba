@@ -147,13 +147,30 @@
     var play = function () { var r = v.play(); if (r && r.catch) r.catch(sync); };
     var toggle = function () { if (playing()) { userPaused = true; v.pause(); } else { userPaused = false; play(); } };
     ['playing', 'pause', 'waiting', 'ended', 'error'].forEach(function (ev) { v.addEventListener(ev, sync); });
-    btn.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    btn.addEventListener('click', toggle);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
       if (en[0].isIntersecting && en[0].intersectionRatio >= 0.35) { if (!still && !userPaused) play(); } else if (!v.paused) v.pause();
     }, { threshold: [0, 0.35, 0.6] }).observe(root);
     else if (!still) play();
     document.addEventListener('visibilitychange', function () { if (document.hidden && !v.paused) v.pause(); });
     sync();
+  });
+
+  // Selected work: the whole card opens its case study, not only the button.
+  // Links and buttons inside it (prototype, play/pause) keep their own job,
+  // selecting text does nothing, and Ctrl/Cmd or middle click opens a new tab.
+  // Keyboard and screen-reader users have the View case study link itself.
+  $$('.pj').forEach(function (card) {
+    var link = $('[data-case]', card);
+    if (!link) return;
+    card.classList.add('is-linked');
+    var go = function (e) {
+      if (e.target.closest('a, button') || (window.getSelection && String(window.getSelection()))) return;
+      if (e.button === 1 || e.ctrlKey || e.metaKey) window.open(link.href, '_blank', 'noopener');
+      else if (e.button === 0) window.location.href = link.href;
+    };
+    card.addEventListener('click', go);
+    card.addEventListener('auxclick', go);
   });
 
   // Featured case studies: one card that steps through ERP, app and web.
