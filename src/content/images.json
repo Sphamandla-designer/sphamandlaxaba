@@ -1359,77 +1359,109 @@
     "w": 738,
     "h": 1040,
     "sizes": [
-      738
+      738,
+      540,
+      370,
+      270
     ]
   },
   "gallery/cmaxx-web": {
     "w": 1300,
     "h": 1040,
     "sizes": [
-      1300
+      1300,
+      960,
+      650,
+      480
     ]
   },
   "gallery/coach-app": {
     "w": 738,
     "h": 1040,
     "sizes": [
-      738
+      738,
+      540,
+      370,
+      270
     ]
   },
   "gallery/fashion-web": {
     "w": 1300,
     "h": 1040,
     "sizes": [
-      1300
+      1300,
+      960,
+      650,
+      480
     ]
   },
   "gallery/fleet-app": {
     "w": 738,
     "h": 1040,
     "sizes": [
-      738
+      738,
+      540,
+      370,
+      270
     ]
   },
   "gallery/logistics-web": {
     "w": 1300,
     "h": 1040,
     "sizes": [
-      1300
+      1300,
+      960,
+      650,
+      480
     ]
   },
   "gallery/portfolio-app": {
     "w": 738,
     "h": 1040,
     "sizes": [
-      738
+      738,
+      540,
+      370,
+      270
     ]
   },
   "gallery/property-app": {
     "w": 532,
     "h": 750,
     "sizes": [
-      532
+      532,
+      370,
+      270
     ]
   },
   "gallery/ax-brand-book": {
     "w": 1300,
     "h": 1040,
     "sizes": [
-      1300
+      1300,
+      960,
+      650,
+      480
     ]
   },
   "gallery/managem": {
     "w": 1300,
     "h": 1040,
     "sizes": [
-      1300
+      1300,
+      960,
+      650,
+      480
     ]
   },
   "gallery/wastemart": {
     "w": 1300,
     "h": 1040,
     "sizes": [
-      1300
+      1300,
+      960,
+      650,
+      480
     ]
   },
   "gemis/ref-home": {

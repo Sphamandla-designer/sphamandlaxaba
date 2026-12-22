@@ -174,16 +174,24 @@ const GALLERY = [
 
 // The enlarged image: the whole mockup, uncropped, from assets/images/gallery/full/
 // (or the case study's own image), loaded only when a card is opened.
-const FULL = { 'bank-app': [1800, 1350], 'cmaxx-web': [1800, 1350], 'coach-app': [1800, 1511], 'fashion-web': [1800, 1350], 'fleet-app': [1705, 1800], 'logistics-web': [1800, 1350], 'portfolio-app': [1800, 1350], 'property-app': [1000, 750], 'ax-brand-book': [1800, 1200] };
+const FULL = { 'bank-app': [1800, 1350], 'cmaxx-web': [1800, 1350], 'coach-app': [1600, 1343], 'fashion-web': [1600, 1200], 'fleet-app': [1705, 1800], 'logistics-web': [1800, 1350], 'portfolio-app': [1600, 1200], 'property-app': [1000, 750], 'ax-brand-book': [1800, 1200] };
 const fullOf = (g) => {
   if (g.full) return g.full;
   const name = g.key.split('/')[1];
   return [`gallery/full/${name}.webp`, ...FULL[name]];
 };
 
+// Card widths, from --gh: clamp(300px, 34vw, 520px) in home.css: wide cards
+// are 1.25 × that height, tall ones 0.71 ×. Each thumbnail has four widths,
+// so a phone loads a 540–960px file instead of the 1300px one. Below 883px
+// the cards are 375px and 213px wide; the phone values are two thirds of that,
+// which caps a 3x phone at about 2x for cards that are always moving.
+const WIDE = '(min-width: 1530px) 650px, (min-width: 883px) 42.5vw, 250px';
+const TALL = '(min-width: 1530px) 370px, (min-width: 883px) 24.2vw, 142px';
+
 const gallery = (ctx) => {
   const card = (g, i, copy) => {
-    const pic = img(ctx, g.key, copy ? '' : g.alt, { sizes: g.shape === 'wide' ? '(min-width: 900px) 650px, 90vw' : '(min-width: 900px) 370px, 60vw' });
+    const pic = img(ctx, g.key, copy ? '' : g.alt, { sizes: g.shape === 'wide' ? WIDE : TALL });
     const inner = g.screen ? `<span class="gal__screen">${pic}</span>` : `<span class="gal__cover">${pic}</span>`;
     const [src, w, h] = fullOf(g);
     const data = `data-zoom-i="${i}" data-src="${url(ctx, `assets/images/${src}`)}" data-w="${w}" data-h="${h}" data-name="${esc(g.name)}" data-kind="${g.kind}" data-alt="${esc(g.alt)}"${g.slug ? ` data-href="${caseUrl(ctx, g.slug)}"` : ''}`;
